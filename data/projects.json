@@ -1,8 +1,8 @@
 [
   {
-    "id": "porpoise", "name": "Porpoise", "icon": "wave", "repo": "https://github.com/LukeTowers/gckit", "public": false,
+    "id": "porpoise", "name": "Porpoise", "icon": "wave", "shareAlt": "Porpoise, with a porpoise that looks out of the water", "repo": "https://github.com/PorpoiseGC/framework", "public": true,
     "local": "../gckit", "commit": "768c29bc1d1cbc6ae24d6c14cd8a56a0f5460cf5", "date": "2026-12-28",
-    "note": "Porpoise is an early preview, and you cannot download it yet. In the code it is still called \"the kit\", with `./kit.sh` as its command. It has run in the Dolphin emulator, not yet on a real GameCube.",
+    "note": "Porpoise is an early preview, and it needs a Mac. It has run in the Dolphin emulator, not yet on a real GameCube.",
     "pictures": {
       "star-catcher.png": "games/star-catcher/flows/approved/looks/later.png",
       "block-world.png": "games/block-world/flows/approved/looks/in-the-world.png",
@@ -19,9 +19,9 @@
     }
   },
   {
-    "id": "gcdev", "name": "gcdev", "icon": "bench", "repo": "https://github.com/LukeTowers/gcdev", "public": false,
-    "local": "../gcdev", "commit": "b1c4503bbe5509b896ca10ce9478ef6faec9b09d", "date": "2026-12-28",
-    "note": "gcdev is an early preview, and you cannot download it yet. It needs a Mac. Everything here was checked in the Dolphin emulator. It has not yet run anything on a real GameCube.",
+    "id": "gcdev", "name": "gcdev", "icon": "bench", "shareAlt": "gcdev, with a small monitor that smiles", "repo": "https://github.com/PorpoiseGC/gcdev", "public": true,
+    "local": "../gcdev", "commit": "51c1c9eb38d7d640ea92c6c499e9d06c492f74b5", "date": "2026-12-28",
+    "note": "gcdev is an early preview, and it needs a Mac. Everything here was checked in the Dolphin emulator. It has not yet run anything on a real GameCube.",
     "pictures": {}
   }
 ]

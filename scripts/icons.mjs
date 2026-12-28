@@ -20,8 +20,8 @@ const SHAPES = {
   code: '<path d="m8 7-5 5 5 5M16 7l5 5-5 5"/>',
   flask: '<path d="M10 3v6L4.500 18.500A1.700 1.700 0 0 0 6 21h12a1.700 1.700 0 0 0 1.500-2.500L14 9V3M8.500 3h7M7.500 15h9"/>',
   shield: '<path d="M12 3 5 6v5c0 4.500 3 8 7 10 4-2 7-5.500 7-10V6z"/>',
-  wave: '<path d="M3 17c2 0 2-1.500 4.500-1.500S10 17 12 17s2-1.500 4.500-1.500S19 17 21 17M5 12c1-5 5.500-8 11-7.500-1 1-1.500 2-1.500 3 2 1 3.200 2.600 3.500 4.500"/>',
-  bench: '<path d="M4 5h16v11H4zM8 20h8M12 16v4M8 9l2 2-2 2M12.500 13H16"/>',
+  wave: '<path d="M3.500 17.500V16C3.500 10.500 7 7.500 12 7.500s8.500 3 8.500 8.500v1.500M10 7.700C10.200 5.500 11.500 4 14.200 3.500c-.7 1.500-.6 2.800.1 4.200M8 13v1M16 13v1M10 16.200q2 1.600 4 0M2 20.500q1.700-1.200 3.300 0t3.300 0 3.400 0 3.300 0 3.300 0 3.400 0"/>',
+  bench: '<path d="M4.500 18V7A3 3 0 0 1 7.500 4h9a3 3 0 0 1 3 3v11M2 20.500h20M8.500 8.500l2.300 2-2.300 2M15.500 9.500v2M10 15.500q2 1.300 4 0"/>',
   issue: '<circle cx="12" cy="12" r="9"/><path d="M12 7.500v5M12 16v.1"/>',
 };
 export const icon = (name, cls = '') => { if (!SHAPES[name]) throw new Error(`No icon called ${name}`); return `<svg class="i${cls && ' ' + cls}" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SHAPES[name]}</svg>`; };

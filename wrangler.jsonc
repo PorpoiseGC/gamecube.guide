@@ -1,6 +1,6 @@
 {
   // Hosting on Cloudflare. dist/ is served as it is, except that the docs go through src/worker.js, which answers with Markdown when asked.
-  // Publishing replaces the live site at gamecube.guide. Do it only when Luke says so.
+  // Publishing replaces the live site at gamecube.guide. Only the owner decides when.
   "$schema": "https://unpkg.com/wrangler@4.177.0/config-schema.json",
   "name": "gamecube-guide",
   "main": "src/worker.js",

@@ -2,8 +2,6 @@
 
 The source of [gamecube.guide](https://gamecube.guide): guides and tools for running your own software on a Nintendo GameCube.
 
-**Early, and not announced.** The live site does not use this code yet: it still shows Cubeaway on its own.
-
 ## What is here
 
 - **[The card tool](src/card)** prepares an SD card in the browser. It can put Swiss on a card for a GameCube, or prepare a Wii card that writes a save exploit to a GameCube memory card. It shows what it will write, never deletes, keeps a copy of any file it replaces, and reads every file back to check it. Browsers that cannot write to a card get a ZIP.
@@ -12,7 +10,7 @@ The source of [gamecube.guide](https://gamecube.guide): guides and tools for run
 - **[The Handbook](docs/handbook)** explains how a GameCube works and how to write for it.
 - **[Cubeaway](https://github.com/PorpoiseGC/cubeaway)**, the GameCube you can take apart in 3D, is shown at `/explore/`. It lives in its own repo. `data/cubeaway.json` names the version we use.
 - **[The docs builder](scripts/docs.mjs)** turns folders of Markdown with a `toc.yaml` into the site's pages, with breadcrumbs, a list of what is on the page, and search. `data/sections.json` lists the folders.
-- **Porpoise and gcdev**, our own projects, have a page each in [`src/projects`](src/projects) and docs that come from their own repos. `data/projects.json` names the version of each. Neither is public yet, so their edit buttons only work for people who can open the repos, and without a copy beside this folder the site is built without them.
+- **[Porpoise](https://github.com/PorpoiseGC/framework) and [gcdev](https://github.com/PorpoiseGC/gcdev)**, our tools for making games and programs, have a page each in [`src/projects`](src/projects). Their docs come from their own repos. `data/projects.json` names the version of each.
 - **[The worker](src/worker.js)** answers with Markdown when a program asks for it.
 
 ## What has been tested

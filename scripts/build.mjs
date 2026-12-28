@@ -48,7 +48,9 @@ const fillIcons = (html) => html.replace(/\{\{i:(\w+)\}\}/g, (_, n) => icon(n));
 const page = (path, name, extra = {}) => {
   const raw = extra.raw ?? readFileSync(join(root, extra.from || `src/pages/${name}.html`), 'utf8'), [, head, body] = raw.match(/^<!--([\s\S]*?)-->\n([\s\S]*)$/), meta = Object.fromEntries(head.trim().split('\n').map(l => l.trim().split(/:\s(.*)/s).slice(0, 2))), url = `/${path.replace(/index\.html$/, '')}`;
   const inner = outward(fillIcons(body.replace(/\{\{(\w+)\}\}/g, (_, k) => extra[k] ?? '').replace(/<pre data-lang="(\w+)">\n?([\s\S]*?)\n?<\/pre>/g, (_, lang, code) => codeBlock(lang, code))));
-  const fill = { ...meta, head: '', ...extra, path: url, assets, headShared: HEAD, bar: bar(url), search: SEARCH, body: extra.doc ? `<div class="docs">${drawer(url, extra.doc.menu)}${extra.doc.body}<div class="docs-foot">${FOOT.replace('</p>', ` <a href="/about/">How this site is made</a>. <a href="/files/">Files and credits</a>.</p>`)}</div></div></div>` : `${drawer(url)}<main id="main" class="wide${name === 'home' ? '' : name === 'project' ? ' project' : ' plain-page'}">${inner}</main>${outward(FOOTER)}` };
+  // A project has its own icon in the browser's tab, and its own picture when someone shares the page. The page of a sample shows that sample.
+  const own = projects.find(p => url.startsWith(`/${p.id}/`)), sample = url.match(/^\/porpoise\/docs\/samples\/([\w-]+)\/$/)?.[1], shot = sample && ['', 'samples/'].map(d => `/pictures/porpoise/${d}${sample}.png`).find(f => existsSync(join(dist, f)));
+  const fill = { ...meta, head: '', icon: own ? `/icons/${own.id}-96.png` : '/favicon-96.png', touch: own ? `/icons/${own.id}-touch.png` : '/apple-touch-icon.png', share: shot || `/pictures/share/${own?.id || 'guide'}.png`, shareWidth: shot ? 640 : 1280, shareHeight: shot ? 480 : 640, shareAlt: shot ? 'A picture from the sample' : own?.shareAlt || 'gamecube.guide, with a purple GameCube', ...extra, path: url, assets, headShared: HEAD, bar: bar(url), search: SEARCH, body: extra.doc ? `<div class="docs">${drawer(url, extra.doc.menu)}${extra.doc.body}<div class="docs-foot">${FOOT.replace('</p>', ` <a href="/about/">How this site is made</a>. <a href="/files/">Files and credits</a>.</p>`)}</div></div></div>` : `${drawer(url)}<main id="main" class="wide${name === 'home' ? '' : name === 'project' ? ' project' : ' plain-page'}">${inner}</main>${outward(FOOTER)}` };
   write(path, layout.replace(/\{\{(\w+)\}\}/g, (_, k) => k === 'title' || k === 'description' ? esc(fill[k]) : fill[k] ?? ''));
 };
 
@@ -67,7 +69,7 @@ for (const p of projects) page(`${p.id}/index.html`, 'project', { from: `src/pro
 page('card/index.html', 'card', { form, byHand, head: '<script type="module" src="/card/tool.js"></script>' });
 page('about/index.html', 'about', { counting: COUNTING });
 page('files/index.html', 'files', { table });
-page('404.html', '404', { head: '<meta name="robots" content="noindex">' });
+page('404.html', '404', { links: [['/guide/', 'compass', 'Get started', 'From a console in a cupboard to your first program'], ['/explore/', 'cube', 'Take a GameCube apart', 'Cubeaway, in your browser'], ['/card/', 'card', 'Prepare an SD card', 'Your browser writes the files for you']].map(([to, i, name, what]) => `<li><a href="${to}">${icon(i)}<span><b>${name}</b><small>${what}</small></span></a></li>`).join(''), head: '<meta name="robots" content="noindex">' });
 
 // The written parts. Each section is a folder of Markdown with a toc.yaml.
 const sections = JSON.parse(readFileSync(join(root, 'data/sections.json'))).filter(s => existsSync(join(root, s.dir, 'toc.yaml'))).map(s => readSection({ ...s, dir: join(root, s.dir) })).concat(projects.map(p => readSection({ id: `${p.id}/docs`, name: p.name, icon: p.icon, dir: p.dir, toc: join(root, 'src/projects', p.id, 'toc.yaml'), project: p, edit: `${p.repo}/edit/main` })));

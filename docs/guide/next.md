@@ -6,6 +6,8 @@ Your GameCube runs homebrew. Here are some things to do with it.
 
 You do not need to be an expert, and you do not need a console to begin: an emulator is enough for a first try. The [Handbook](/handbook/) explains how the machine works and how to write for it, starting with [a complete first program](/handbook/making/first-program/).
 
+To make a game in Rust, try [Porpoise](/porpoise/). To test a program in C, try [gcdev](/gcdev/).
+
 ## Look inside
 
 [Cubeaway](/explore/) is a 3D GameCube in your browser. Undo the screws, lift out the parts and see how it is built.
