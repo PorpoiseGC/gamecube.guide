@@ -23,6 +23,7 @@ export const codeBlock = (lang, code) => `<div class="code"><div class="code-top
 export function readSection({ id, name, icon, dir, edit, project, toc: tocFile = join(dir, 'toc.yaml') }) {
   const toc = YAML.parse(readFileSync(tocFile, 'utf8')), pages = [], problems = [], groups = [];
   const add = (path, title, group) => { const inRepo = toc.files?.[path] || (project ? `docs/${path}.md` : `${path}.md`), file = join(dir, inRepo); if (!existsSync(file)) return problems.push(`${id}: ${path}.md is in toc.yaml but does not exist`); const p = { path, title, group, file, section: id, url: path === toc.rootPage ? `/${id}/` : `/${id}/${path}/`, inRepo, project, markdown: `/${id}/${path}.md`, source: readFileSync(file, 'utf8'), edit: edit && `${edit}/${inRepo}` };
+    p.source = p.source.replace(/^<picture>[\s\S]*?<\/picture>\n+/, ''); // the logo on top of a README: every page here has one already
     if (toc.headings?.[path]) p.source = p.source.replace(/^# .*/, `# ${toc.headings[path]}`); p.source = p.source.replace(/^(```\w+),\S*$/gm, '$1');
     const made = p.source.match(/^<!-- Made by (\S+)[^>]*-->\n+/); if (made) { p.source = p.source.slice(made[0].length); p.made = p.source.match(/^From \[`([^`]+)`\]/m)?.[1] || made[1]; if (edit) p.edit = `${edit}/${p.made}`; } // made from code, so that is the place to change it
     pages.push(p); return p; };
