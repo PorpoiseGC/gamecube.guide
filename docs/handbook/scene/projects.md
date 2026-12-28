@@ -75,6 +75,18 @@ A decompilation is source code written so that it builds into the same program a
 
 [Structuring a game](../making/structure.md) says what a homebrew author can learn from them, and why not to copy from them.
 
+## Other guides and references
+
+This site is one path through a large subject. These go further in their own directions.
+
+| Where | What it is good for |
+| --- | --- |
+| [Awesome GameCube Development](https://github.com/command-tab/awesome-gamecube-development) | A list of links for developers, with many more decompilations than the table above |
+| [ConsoleMods](https://consolemods.org/wiki/GameCube:GameCube_Mods_Wiki) | A wiki about changing and repairing consoles, with GameCube pages on chips, drive replacements and ways to start homebrew |
+| [GameCube Architecture](https://www.copetti.org/writings/consoles/gamecube/) | A readable, illustrated tour of how the hardware works |
+| [GC-Forever wiki](https://www.gc-forever.com/wiki/) | The scene's own reference: hardware, chips old and new, Swiss, and how-to pages |
+| [Yet Another GameCube Documentation](https://www.gc-forever.com/yagcd/) | The hardware in detail, down to single registers. It says itself that parts may be wrong |
+
 ## Where people meet
 
 - The [GC-Forever](https://www.gc-forever.com/) forums and wiki hold much of what is known about the hardware.

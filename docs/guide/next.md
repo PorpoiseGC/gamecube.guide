@@ -12,6 +12,10 @@ To make a game in Rust, try [Porpoise](/porpoise/). To test a program in C, try 
 
 [Cubeaway](/explore/) is a 3D GameCube in your browser. Undo the screws, lift out the parts and see how it is built.
 
+## Read more
+
+People have been writing about the GameCube for more than twenty years. [Other guides and references](/handbook/scene/projects/#other-guides-and-references) lists the best places to look next.
+
 ## Join in
 
 - Try new programs and tell their authors what happened on your console. Reports from real hardware are always useful.

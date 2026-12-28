@@ -40,6 +40,10 @@ Both do the job well. They are different designs, and **files for one do not wor
 
 [GC Loader](https://github.com/danielkraak/GC-Loader) and CUBEODE take the place of the disc drive and read an SD card instead. [FlippyDrive](https://docs.flippydrive.com/) sits beside the drive, so discs still work. They read files faster than an SD adapter can. They also cost more, and they have their own instructions.
 
+## Other ways
+
+There are more, such as cheat discs and older chips. GC-Forever keeps [a longer list](https://www.gc-forever.com/wiki/index.php?title=Booting_Homebrew), which also names the games that have a working save. [ConsoleMods](https://consolemods.org/wiki/GameCube:Booting_Homebrew) covers them too.
+
 ## Can it break my console?
 
 A game save cannot damage the console. It can replace a save you already have for that game, so back up the memory card first.
