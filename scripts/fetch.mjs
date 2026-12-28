@@ -12,6 +12,15 @@ const sha = (d) => createHash('sha256').update(d).digest('hex');
 const save = (path, data) => { const to = join(out, path); mkdirSync(dirname(to), { recursive: true }); writeFileSync(to, data); };
 async function get(url) { const r = await fetch(url); if (!r.ok) throw new Error(`${url} answered ${r.status}`); return new Uint8Array(await r.arrayBuffer()); }
 
+// Cubeaway comes from its own repo, at the commit named in data/cubeaway.json. Its history is needed for the dates on its credits page, but not its old files.
+async function cubeaway() {
+  const { repo, commit } = JSON.parse(readFileSync(join(root, 'data/cubeaway.json'))), dir = join(cache, 'cubeaway'), git = (...a) => execFileSync('git', ['-C', dir, ...a], { stdio: ['ignore', 'pipe', 'inherit'] }).toString().trim(); mkdirSync(cache, { recursive: true });
+  if (!existsSync(join(dir, '.git'))) execFileSync('git', ['clone', '--quiet', '--filter=blob:none', '--no-checkout', repo, dir], { stdio: 'inherit' });
+  try { git('cat-file', '-e', `${commit}^{commit}`); } catch { git('fetch', '--quiet', 'origin'); } git('checkout', '--quiet', '--detach', commit);
+  execFileSync('npm', ['ci', '--silent', '--no-audit', '--no-fund'], { cwd: join(dir, 'web'), stdio: 'inherit' }); console.log(`Cubeaway ready at ${commit.slice(0, 7)}`);
+}
+const viewer = process.env.CUBEAWAY ? null : cubeaway();
+
 rmSync(out, { recursive: true, force: true }); mkdirSync(cache, { recursive: true });
 for (const [id, s] of Object.entries(sources)) {
   const file = join(cache, `${s.sha256.slice(0, 12)}-${s.url.split('/').pop()}`);
@@ -30,3 +39,4 @@ for (const [id, s] of Object.entries(sources)) {
   if (!existsSync(join(out, s.licenceFile))) throw new Error(`${id} has no licence file.`);
   if (dir) rmSync(dir, { recursive: true }); console.log(`${s.name}: ${Object.keys(s.take).length} files ready`);
 }
+await viewer;

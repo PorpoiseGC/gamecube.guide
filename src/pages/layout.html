@@ -5,21 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{title}}</title>
 <meta name="description" content="{{description}}">
-<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://gamecube.guide{{path}}">
+<meta property="og:site_name" content="gamecube.guide">
 <meta property="og:title" content="{{title}}">
 <meta property="og:description" content="{{description}}">
+<meta property="og:url" content="https://gamecube.guide{{path}}">
+<meta property="og:image" content="https://gamecube.guide/explore/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/site.css">
-<script type="module" src="/site.js"></script>
+{{headShared}}
+<link rel="stylesheet" href="{{assets}}/site.css">
 {{head}}
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
-<header class="top"><a class="name" href="/">gamecube<span>.guide</span></a><nav aria-label="Main"><a href="/guide/">Guide</a><a href="/handbook/">Handbook</a><a href="/card/">Prepare a card</a><a href="/files/">Files and credits</a><button type="button" id="search-open" class="find" hidden>Search</button></nav></header>
-<main id="main">
+{{bar}}
 {{body}}
-</main>
-<footer><p>Not connected with Nintendo. GameCube and Wii are Nintendo’s names. We do not host games or anything of Nintendo’s.</p><p>Early version. <a href="/about/">How this site is made</a>. <a href="https://github.com/PorpoiseGC/gamecube.guide">See the code or report a problem</a>.</p></footer>
-<dialog id="search" aria-label="Search"><form><label for="search-field">Search the site</label><div class="row"><input id="search-field" type="search" autocomplete="off"><button type="button" class="button quiet" data-close>Close</button></div><p role="status"></p><ul class="plain"></ul></form></dialog>
+{{search}}
 </body>
 </html>

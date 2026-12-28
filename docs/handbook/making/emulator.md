@@ -12,12 +12,12 @@ Give Dolphin your ELF or DOL file. On a Mac:
 /Applications/Dolphin.app/Contents/MacOS/Dolphin --batch --exec="$PWD/hello-cube.elf"
 ```
 
-`--exec` starts the file, and `--batch` hides the main window and closes Dolphin when the program ends. The same options work with Dolphin on Windows and Linux.
+`--exec` starts the file, and `--batch` hides the main window and closes Dolphin when the program ends. [The same options work](https://github.com/dolphin-emu/dolphin/blob/master/Source/Core/UICommon/CommandLineParse.cpp) with Dolphin on Windows and Linux.
 
 Use the ELF while you work, because Dolphin reads the function names in it. Use the DOL for a last check, because that is the file people will run.
 
 > [!NOTE]
-> Use a current version of Dolphin. libogc2 asks for 2609-441 or newer and says older ones have significant problems.
+> Use a current version of Dolphin. [libogc2 asks for 2609-441 or newer](https://github.com/extremscorner/libogc2/blob/master/README.md) and says older ones have significant problems.
 
 If Dolphin closes at once with no error, check whether your program simply returned from `main`. That ends emulation.
 
@@ -41,7 +41,7 @@ End each message with `\n`. Dolphin prints a line only when it is complete. To s
 
 ## Make Dolphin stricter
 
-By default Dolphin favours speed. The option `-C` changes a setting for one run only, without saving it:
+By default Dolphin favours speed. [The option `-C` changes a setting](https://github.com/dolphin-emu/dolphin/blob/master/Source/Core/Core/Config/MainSettings.cpp) for one run only, without saving it:
 
 | Setting | What it does |
 | --- | --- |
@@ -58,7 +58,7 @@ Use the first one every day. Add `-u` and a folder name to keep these tests away
 
 These mistakes work in Dolphin and fail on a console.
 
-**Missing cache calls.** The graphics, audio and storage hardware read main memory directly and cannot see the processor's cache. On a console you must call `DCFlushRange` or `DCStoreRange` after you write data for them. Dolphin does not imitate the cache by default, so nothing goes wrong when you forget. [Memory](../hardware/memory.md) explains the cache.
+**Missing cache calls.** The graphics, audio and storage hardware read main memory directly and cannot see the processor's cache. On a console you must call [`DCFlushRange`](https://github.com/extremscorner/libogc2/blob/dfcb7e49de75c9dd3dd25a3d59a50e86ef437f9c/include/ogc/cache.h#L123) or [`DCStoreRange`](https://github.com/extremscorner/libogc2/blob/dfcb7e49de75c9dd3dd25a3d59a50e86ef437f9c/include/ogc/cache.h#L138) after you write data for them. [Dolphin does not imitate the cache by default](https://github.com/dolphin-emu/dolphin/blob/master/Source/Core/Core/PowerPC/MMU.cpp), so nothing goes wrong when you forget. [Memory](../hardware/memory.md) explains the cache.
 
 **Bad pointers.** Without the `MMU` setting, reading a bad address gives 0 and the program carries on. Dolphin may show a warning first. Never dismiss that warning in your own program.
 
@@ -72,9 +72,9 @@ These mistakes work in Dolphin and fail on a console.
 
 Memory cards work without any setup. By default Dolphin keeps the saves as separate files in a folder.
 
-Official Dolphin does not imitate SD card adapters for the GameCube. The SD card settings you find in its menus belong to the Wii. A public fork by the Dolphin Depot project adds one, on its [`sd-gecko` branch](https://github.com/DolphinDepot/dolphin/tree/sd-gecko), and you would have to build it yourself. Otherwise, put test data inside the program.
+Official Dolphin [does not imitate SD card adapters](https://github.com/dolphin-emu/dolphin/blob/master/Source/Core/Core/HW/EXI/EXI_Device.h) for the GameCube. The SD card settings you find in its menus belong to the Wii. A public fork by the [Dolphin Depot](https://dolphindepot.org) project adds one, on its [`sd-gecko` branch](https://github.com/DolphinDepot/dolphin/tree/sd-gecko), and you would have to build it yourself. Otherwise, put test data inside the program.
 
-For the network, choose the built-in Broadband Adapter for serial port 1. It needs no driver. Dolphin does not imitate the W5500 or ENC28J60 adapters, so test those on a console.
+For the network, choose the built-in [Broadband Adapter](https://en.wikipedia.org/wiki/GameCube_Broadband_Adapter_and_Modem_Adapter) for serial port 1. It needs no driver. Dolphin does not imitate the W5500 or ENC28J60 adapters, so test those on a console.
 
 ## Look at one frame
 
@@ -84,7 +84,7 @@ A recording contains the pictures and models it draws. Do not publish one made f
 
 ## Test without an emulator
 
-Dolphin is not needed for rules, maths or reading file formats. Keep that code free of console functions, then build and test it on your own computer. The music player dolphin-hifi does this with a [separate Makefile](https://github.com/rvansoest/dolphin-hifi/blob/HEAD/host/Makefile) for its tests. [Structuring a game](structure.md) shows where to draw the line.
+Dolphin is not needed for rules, maths or reading file formats. Keep that code free of console functions, then build and test it on your own computer. The music player [dolphin-hifi](https://github.com/rvansoest/dolphin-hifi) does this with a [separate Makefile](https://github.com/rvansoest/dolphin-hifi/blob/HEAD/host/Makefile) for its tests. [Structuring a game](structure.md) shows where to draw the line.
 
 ## Sources
 

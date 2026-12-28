@@ -30,18 +30,18 @@ void read_controller(void) {
 }
 ```
 
-Call `PAD_Init()` once at the start. `PAD_ButtonsDown` reports a button only in the frame it was pressed. `PAD_ButtonsHeld` reports it for as long as it is down. `PAD_ControlMotor` controls rumble.
+Call [`PAD_Init()`](https://github.com/extremscorner/libogc2/blob/dfcb7e49de75c9dd3dd25a3d59a50e86ef437f9c/include/ogc/pad.h#L123) once at the start. [`PAD_ButtonsDown`](https://github.com/extremscorner/libogc2/blob/dfcb7e49de75c9dd3dd25a3d59a50e86ef437f9c/include/ogc/pad.h#L143) reports a button only in the frame it was pressed. [`PAD_ButtonsHeld`](https://github.com/extremscorner/libogc2/blob/dfcb7e49de75c9dd3dd25a3d59a50e86ef437f9c/include/ogc/pad.h#L144) reports it for as long as it is down. [`PAD_ControlMotor`](https://github.com/extremscorner/libogc2/blob/dfcb7e49de75c9dd3dd25a3d59a50e86ef437f9c/include/ogc/pad.h#L130) controls rumble.
 
 A stick at rest may not read exactly zero. Ignore small values, as the `20` above does.
 
 > [!CAUTION]
-> Two button combinations belong to the controller itself, when held for three seconds. X, Y and Start sets a new centre for the sticks. B, X and Start resets the console. Do not use either as a shortcut.
+> [Two button combinations](https://github.com/dolphin-emu/dolphin/blob/master/Source/Core/Core/HW/SI/SI_DeviceGCController.cpp) belong to the controller itself, when held for three seconds. X, Y and Start sets a new centre for the sticks. B, X and Start resets the console. Do not use either as a shortcut.
 
 The same ports accept a Game Boy Advance on a link cable, and the official keyboard. Each needs its own code.
 
 ## EXI: slots and serial ports
 
-EXI is close to **SPI**, a simple bus used by many small chips. It has three channels that can work at the same time.
+EXI is close to [**SPI**](https://en.wikipedia.org/wiki/Serial_Peripheral_Interface), a simple bus used by many small chips. It has [three channels](https://www.gc-forever.com/yagcd/chap10.html) that can work at the same time.
 
 | Channel | What is on it |
 |---|---|
@@ -51,11 +51,11 @@ EXI is close to **SPI**, a simple bus used by many small chips. It has three cha
 
 Things on one channel take turns. A busy network adapter in serial port 1 can delay a card in slot A.
 
-The serial ports are under the console. They are not computer-style RS-232 ports. **Serial port 1** was made for the official network adapter and modem. **Serial port 2** was never used by an official accessory, so it became the usual home for SD cards, using an adapter called an SD2SP2. The DOL-101 model has no serial port 2, and neither do some late DOL-001 consoles.
+The serial ports are under the console. They are not computer-style RS-232 ports. **Serial port 1** was made for the official network adapter and modem. **Serial port 2** was never used by an official accessory, so it became the usual home for SD cards, using an adapter called an [SD2SP2](https://github.com/Extrems/SD2SP2). The DOL-101 model has no serial port 2, and neither do [some late DOL-001 consoles](https://www.gc-forever.com/wiki/index.php?title=GameCube_versions).
 
 ## SD cards
 
-SD cards can speak SPI, so an SD adapter is little more than wires. All the work is in software, and libogc has it ready. Combined with libfat, which understands the FAT file system, you can use ordinary C file functions.
+SD cards can speak SPI, so an SD adapter is little more than wires. All the work is in software, and [libogc](https://github.com/devkitPro/libogc) has it ready. Combined with [libfat](https://github.com/devkitPro/libfat), which understands the FAT file system, you can use ordinary C file functions.
 
 ```c
 #include <gccore.h>
@@ -79,7 +79,7 @@ void read_file(void) {
 
 libfat is a separate library, so it has to be installed and linked. See [the tools](../making/tools.md).
 
-The `get_io_` functions are in current libogc2. Older versions and the original libogc use the objects directly, for example `&__io_gcsd2`.
+The `get_io_` functions are in current [libogc2](https://github.com/extremscorner/libogc2). Older versions and the original libogc use the objects directly, for example `&__io_gcsd2`.
 
 > [!NOTE]
 > A memory card and an SD adapter can sit in the same kind of slot, but different code drives each one. Unmount a [memory card](memory-cards.md) before you look for an SD card in its slot.
@@ -91,17 +91,17 @@ The `get_io_` functions are in current libogc2. Older versions and the original 
 | SD card on EXI | At most about 3.4 MB/s, before overhead |
 | Disc drive | About 2.1 to 3.3 MB/s, with pauses of 35 ms or more to move |
 
-The SD figure is a calculated ceiling: the top EXI clock is 27 MHz, although libraries call it "32 MHz". The disc figures are Dolphin's estimates, based on measurements made on Wiis.
+The SD figure is a calculated ceiling: [the top EXI clock is 27 MHz](https://github.com/extremscorner/libogc2/blob/dfcb7e49de75c9dd3dd25a3d59a50e86ef437f9c/include/ogc/exi.h#L96), although libraries call it "32 MHz". The disc figures are [Dolphin's estimates](https://github.com/dolphin-emu/dolphin/blob/master/Source/Core/Core/HW/DVD/DVDMath.cpp), based on measurements made on Wiis.
 
 Either way, 1 MB takes about a third of a second or more. Load in small pieces, on a separate thread, and show something on the screen while people wait.
 
-If a card gives errors, a slower clock may help. libogc2's SD driver drops to the next speed by itself after repeated failures.
+If a card gives errors, a slower clock may help. libogc2's SD driver [drops to the next speed by itself](https://github.com/extremscorner/libogc2/blob/master/libogc/sdgecko.c) after repeated failures.
 
 ## The clock and settings
 
 The console keeps the time and a few settings with a battery. The settings live in 64 bytes called **SRAM**, shared with the system menu: language, stereo or mono, progressive scan, and the horizontal position of the picture.
 
-The normal C function `time()` gives the current time. For the settings, use library functions such as `SYS_GetLanguage()` and `SYS_GetSoundMode()`. Do not write to SRAM directly. It has a checksum, and the memory card system also keeps data there.
+The normal C function `time()` gives the current time. For the settings, use library functions such as [`SYS_GetLanguage()`](https://github.com/extremscorner/libogc2/blob/dfcb7e49de75c9dd3dd25a3d59a50e86ef437f9c/include/ogc/system.h#L414) and [`SYS_GetSoundMode()`](https://github.com/extremscorner/libogc2/blob/dfcb7e49de75c9dd3dd25a3d59a50e86ef437f9c/include/ogc/system.h#L418). Do not write to SRAM directly. It has a checksum, and the memory card system also keeps data there.
 
 ## The disc drive
 
@@ -113,7 +113,7 @@ If you write a program that reads discs:
 - After a reset, the drive refuses to read until its disc ID has been read.
 - An optical drive emulator replaces the drive and answers the same basic commands, but each product adds its own.
 
-A disc holds 1,459,978,240 bytes. A `.gcm` or `.iso` file is normally those bytes in order, starting with a header that names the game. Then comes the apploader, described in [the overview](overview.md), and a table listing the files.
+[A disc holds 1,459,978,240 bytes](https://www.gc-forever.com/yagcd/chap13.html). A `.gcm` or `.iso` file is normally those bytes in order, starting with a header that names the game. Then comes the apploader, described in [the overview](overview.md), and a table listing the files.
 
 ## Sources
 

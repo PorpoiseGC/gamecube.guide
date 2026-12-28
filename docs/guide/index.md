@@ -8,7 +8,7 @@ People still write new things for the GameCube: games, music players, tools, and
 
 1. Find out [what you have](your-console.md).
 2. [Choose a way in](ways-in.md): a small chip inside the console, or a special save for a game you own.
-3. [Prepare an SD card](sd-card.md) with a program called Swiss.
+3. [Prepare an SD card](sd-card.md) with a program called [Swiss](https://github.com/emukidid/swiss-gc).
 4. [Run your first program](first-program.md).
 
 An evening is enough for most people, once the parts have arrived.

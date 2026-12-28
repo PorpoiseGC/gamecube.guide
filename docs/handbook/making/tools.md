@@ -2,7 +2,7 @@
 
 This page lists what you need to turn C or C++ source into a program that a GameCube can run, what each part does, and how to choose between the two main hardware libraries.
 
-You write and build on an ordinary computer, for a different kind of processor. This is called cross-compiling. The GameCube's processor is a PowerPC chip, so a compiler made for your own computer's programs will not do.
+You write and build on an ordinary computer, for a different kind of processor. This is called [cross-compiling](https://en.wikipedia.org/wiki/Cross_compiler). The GameCube's processor is a PowerPC chip, so a compiler made for your own computer's programs will not do.
 
 ## The short version
 
@@ -21,12 +21,12 @@ You also need the [Dolphin emulator](emulator.md) for quick tests, and in time a
 
 | Part | What it does |
 | --- | --- |
-| devkitPPC | The compiler, linker and debugger. Its programs have names that start with `powerpc-eabi-` |
-| newlib | The standard C library: `printf`, `malloc`, `fopen` |
-| libogc or libogc2 | The hardware library: video, controllers, threads, files, network, graphics |
-| gamecube-tools | `elf2dol` makes the final program file, and `gxtexconv` converts pictures to the graphics chip's formats |
-| wiiload | Sends a program to a console over the network |
-| portlibs | Common libraries already built for the console, such as zlib, libpng and FreeType |
+| [devkitPPC](https://github.com/devkitPro/pacman-packages) | The compiler, linker and debugger. Its programs have names that start with `powerpc-eabi-` |
+| [newlib](https://sourceware.org/newlib/) | The standard C library: `printf`, `malloc`, `fopen` |
+| [libogc](https://github.com/devkitPro/libogc) or [libogc2](https://github.com/extremscorner/libogc2) | The hardware library: video, controllers, threads, files, network, graphics |
+| [gamecube-tools](https://github.com/extremscorner/gamecube-tools) | `elf2dol` makes the final program file, and `gxtexconv` converts pictures to the graphics chip's formats |
+| [wiiload](https://wiibrew.org/wiki/Wiiload) | Sends a program to a console over the network |
+| portlibs | Common libraries already built for the console, such as [zlib](https://zlib.net/), libpng and FreeType |
 
 devkitPro makes devkitPPC, libogc and the package system that delivers them. If you would rather not use Docker, you can install the packages directly by following [devkitPro's instructions](https://devkitpro.org/wiki/Getting_Started). libogc2 has [its own package source](https://github.com/extremscorner/pacman-packages) that you add to devkitPro's.
 
@@ -38,12 +38,12 @@ Both libraries do the same job and began as the same code. Since 2019 they have 
 | --- | --- | --- |
 | Maintained by | devkitPro | Extrems |
 | Releases | Numbered versions | A new package for each change |
-| Docker image | `devkitpro/devkitppc` | `ghcr.io/extremscorner/libogc2`, which also contains libogc |
-| SD cards in SD2SP2 and SD Gecko adapters | Yes | Yes |
-| exFAT cards | Not in the packaged file library | Yes, with the libdvm package |
-| Network adapters | Nintendo's Broadband Adapter | The same, plus W5500, W6x00 and ENC28J60 boards |
+| Docker image | [`devkitpro/devkitppc`](https://hub.docker.com/r/devkitpro/devkitppc) | `ghcr.io/extremscorner/libogc2`, which also contains libogc |
+| SD cards in [SD2SP2](https://github.com/Extrems/SD2SP2) and [SD Gecko](https://www.gc-forever.com/wiki/index.php?title=SDGecko) adapters | Yes | Yes |
+| [exFAT cards](https://github.com/extremscorner/libdvm) | Not in the packaged file library | Yes, with the libdvm package |
+| Network adapters | Nintendo's [Broadband Adapter](https://en.wikipedia.org/wiki/GameCube_Broadband_Adapter_and_Modem_Adapter) | The same, plus W5500, W6x00 and ENC28J60 boards |
 | Network functions | `net_*` and standard BSD sockets | `net_*` |
-| Reads settings passed by Swiss | No | Yes |
+| [Reads settings passed by Swiss](https://github.com/emukidid/swiss-gc/blob/master/README.md) | No | Yes |
 
 Choose libogc if you want numbered releases, devkitPro's support or standard sockets. Choose libogc2 if you want the newer storage and network adapters, or close cooperation with Swiss, the program many people use to start homebrew. The examples in this Handbook use libogc2.
 
@@ -74,11 +74,11 @@ Keep the ELF of every build you give to someone. When the program crashes on the
 | --- | --- |
 | Full control of the graphics chip | GX, which is part of both libogc and libogc2 |
 | 2D pictures and text with little code | [GRRLIB](https://github.com/GRRLIB/GRRLIB) |
-| To port a program that uses SDL | SDL2, packaged for both |
+| To port a program that uses SDL | [SDL2](https://www.libsdl.org/), packaged for both |
 | To port older OpenGL code | [OpenGX](https://github.com/devkitPro/opengx) |
 | A small game library | [raylib for GameCube](https://github.com/raylib4Consoles/raylib4Gamecube) |
 | Files on an SD card | `fat.h`, linked with `-lfat` |
-| Simple sound effects | ASND or AESND, part of both libogc and libogc2 |
+| Simple sound effects | [ASND](https://github.com/extremscorner/libogc2/blob/master/include/asndlib.h) or [AESND](https://github.com/extremscorner/libogc2/blob/master/include/aesndlib.h), part of both libogc and libogc2 |
 | Compressed sound and many voices | [libansnd](https://github.com/extremscorner/libansnd) |
 
 The sound libraries each load their own program into the audio chip, so use only one of them at a time.
@@ -90,8 +90,8 @@ There is no ready-made package for HTTPS in either image. A common way round thi
 What you link becomes part of your program, so its licence matters when you publish.
 
 - libogc, libogc2, SDL2, raylib, GRRLIB, OpenGX and libansnd have permissive licences. Include their notices.
-- libmad, often used for MP3, is under the GPL. A program that contains it must be offered with its source under compatible terms.
-- SDL 1.2 and mpg123 are under the LGPL, which also asks that people can relink your program with a changed copy of the library.
+- [libmad](https://www.underbit.com/products/mad/), often used for MP3, is [under the GPL](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html). A program that contains it must be offered with its source under compatible terms.
+- SDL 1.2 and [mpg123](https://www.mpg123.de/) are [under the LGPL](https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html), which also asks that people can relink your program with a changed copy of the library.
 
 This is a plain reading, not legal advice.
 

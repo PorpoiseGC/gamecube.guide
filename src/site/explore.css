@@ -1,0 +1,3 @@
+/* Cubeaway fills the window under the bar. The viewer has its own styles. */
+.bar{position:fixed;inset:0 0 auto;z-index:11;border-bottom:1px solid var(--edge);background:var(--canvas);backdrop-filter:none}
+body{padding-top:var(--bar)}#boot,#off{top:var(--bar)}.drawer summary{display:none}

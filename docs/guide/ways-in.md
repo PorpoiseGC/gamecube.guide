@@ -8,7 +8,7 @@ A GameCube needs help to start anything that is not a Nintendo disc. This page c
 |---|---|
 | To try it without opening the console, and you own a Wii and the right game | [A game save](game-save.md) |
 | To turn it on and have it work every time | [A chip](chip.md) |
-| A chip with no soldering | A ready-made PicoLoader, or a PicoBoot with a flexible cable |
+| A chip with no soldering | A ready-made [PicoLoader](https://github.com/makeo/PicoLoader), or a [PicoBoot](https://github.com/webhdx/PicoBoot) with a flexible cable |
 | To replace a broken disc drive | A drive replacement |
 
 If you are not sure, start with a game save. It costs little and leaves the console as it was. You can add a chip later and use the same SD card.
@@ -29,16 +29,16 @@ A small board inside the console that starts your program when you press the pow
 | | PicoLoader | PicoBoot |
 |---|---|---|
 | Made by | makeo | webhdx |
-| Built on | Raspberry Pi Pico | Raspberry Pi Pico |
+| Built on | [Raspberry Pi Pico](https://www.raspberrypi.com/products/raspberry-pi-pico/) | Raspberry Pi Pico |
 | Where it connects | Between the disc drive and the main board | To the main board |
 | Soldering | None with the ready-made module. Otherwise the Pico is soldered to its own flexible board | Wires, or a flexible cable, to the main board |
 | Design | Open | Open |
 
-Both do the job well. They are different designs, and **files for one do not work on the other**. KunaiGC is a third option: its own board with its own storage, soldered in.
+Both do the job well. They are different designs, and **files for one do not work on the other**. [KunaiGC](https://github.com/KunaiGC/KunaiGC) is a third option: its own board with its own storage, soldered in.
 
 ## Drive replacement
 
-GC Loader and CUBEODE take the place of the disc drive and read an SD card instead. FlippyDrive sits beside the drive, so discs still work. They read files faster than an SD adapter can. They also cost more, and they have their own instructions.
+[GC Loader](https://github.com/danielkraak/GC-Loader) and CUBEODE take the place of the disc drive and read an SD card instead. [FlippyDrive](https://docs.flippydrive.com/) sits beside the drive, so discs still work. They read files faster than an SD adapter can. They also cost more, and they have their own instructions.
 
 ## Can it break my console?
 

@@ -6,7 +6,7 @@ There are games, players, emulators and tools to try. This page says where to fi
 
 [Dolphin Depot](https://dolphindepot.org) is an app store that runs on the GameCube. You browse, pick something, and it goes onto the SD card. The website shows the same catalogue, so you can also look from a computer.
 
-On the console it needs a network adapter: Nintendo's Broadband Adapter, or an ETH2GC. The old Modem Adapter does not work with it.
+On the console it needs a network adapter: Nintendo's [Broadband Adapter](https://en.wikipedia.org/wiki/GameCube_Broadband_Adapter_and_Modem_Adapter), or an [ETH2GC](https://github.com/webhdx/ETH2GC). The old Modem Adapter does not work with it.
 
 ## Without a network adapter
 

@@ -8,10 +8,10 @@ You do not need to be an expert, and you do not need a console to begin: an emul
 
 ## Look inside
 
-If you want to see how the console is built, explore it in 3D at [gamecube.guide](https://gamecube.guide).
+[Cubeaway](/explore/) is a 3D GameCube in your browser. Undo the screws, lift out the parts and see how it is built.
 
 ## Join in
 
 - Try new programs and tell their authors what happened on your console. Reports from real hardware are always useful.
 - Write down what you learned. The steps that confused you will confuse the next person too.
-- Fix this guide. Every page has a "Suggest a change" link at the bottom.
+- Fix this guide. Every page has an "Edit this page" button at the top.

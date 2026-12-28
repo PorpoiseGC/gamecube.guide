@@ -10,8 +10,8 @@ It does not delete anything on the card. If it has to replace a file, it keeps t
 
 ## By hand
 
-1. Format the card as FAT32 or exFAT, if it is not already. **This erases it.** [How to do that](/card/#format).
-2. Download [ipl.dol](/files/swiss/ipl.dol). That is Swiss, under the name the starters look for. Put it at the top of the card, not in a folder.
+1. Format the card as [FAT32](https://en.wikipedia.org/wiki/File_Allocation_Table#FAT32) or exFAT, if it is not already. **This erases it.** [How to do that](/card/#format).
+2. Download [ipl.dol](/files/swiss/ipl.dol). That is [Swiss](https://github.com/emukidid/swiss-gc), under the name the starters look for. Put it at the top of the card, not in a folder.
 3. Make a folder called `swiss`, and inside it one called `patches`. Put [apploader.img](/files/swiss/apploader.img) there. It lets a game return to Swiss.
 4. Eject the card before you pull it out.
 
@@ -19,9 +19,9 @@ It does not delete anything on the card. If it has to replace a file, it keeps t
 
 | Adapter | Where | Notes |
 |---|---|---|
-| GC2SD, SD Gecko and similar | A memory card slot | Use Slot B. Many save routes need Slot A for the memory card |
-| SD2SP2 | Serial Port 2, under the console | Leaves both memory card slots free. DOL-001 only |
-| SD2SP1 | Serial Port 1, under the console | For any console. Needs a recent Swiss |
+| GC2SD, [SD Gecko](https://www.gc-forever.com/wiki/index.php?title=SDGecko) and similar | A memory card slot | Use Slot B. Many save routes need Slot A for the memory card |
+| [SD2SP2](https://github.com/Extrems/SD2SP2) | Serial Port 2, under the console | Leaves both memory card slots free. DOL-001 only |
+| [SD2SP1](https://github.com/silverstee1/SD2SP1) | Serial Port 1, under the console | For any console. Needs a recent Swiss |
 
 Turn the console off before you add or remove an adapter. The same card works in any of them.
 

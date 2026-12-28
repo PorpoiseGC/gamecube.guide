@@ -4,11 +4,11 @@ This page explains how the GameCube's processor and memory behave, and the cache
 
 ## The processor
 
-The CPU, called Gekko, is a PowerPC 750 running at 486 MHz, with some extra instructions for games. Two things matter from the start.
+The CPU, called [Gekko](https://en.wikipedia.org/wiki/Gekko_(microprocessor)), is a [PowerPC 750](https://en.wikipedia.org/wiki/PowerPC_7xx) running at 486 MHz, with some extra instructions for games. Two things matter from the start.
 
-**It is big-endian.** The most significant byte of a number comes first in memory. Your computer almost certainly does the opposite. If you prepare a file on your computer with 16-bit or 32-bit numbers in it, swap the bytes, or write them big-endian in the first place.
+**It is [big-endian](https://en.wikipedia.org/wiki/Endianness).** The most significant byte of a number comes first in memory. Your computer almost certainly does the opposite. If you prepare a file on your computer with 16-bit or 32-bit numbers in it, swap the bytes, or write them big-endian in the first place.
 
-**It can work on two floats at once.** These instructions are called *paired singles*. You do not need to write them yourself: libogc's matrix functions already use them.
+**It can work on two floats at once.** These instructions are called [*paired singles*](https://www.copetti.org/writings/consoles/gamecube/). You do not need to write them yourself: [libogc](https://github.com/devkitPro/libogc)'s [matrix functions already use them](https://github.com/extremscorner/libogc2/blob/master/libogc/gu_psasm.S).
 
 ## The cache
 
@@ -22,8 +22,8 @@ That is invisible while only the CPU uses the data. But the graphics unit, the a
 
 | Situation | Call this | When |
 |---|---|---|
-| You wrote data and a device will read it | `DCFlushRange` or `DCStoreRange` | After writing, before the device starts |
-| A device will write data and you will read it | `DCInvalidateRange` | Before the device starts. Then leave the buffer alone until it finishes |
+| You wrote data and a device will read it | [`DCFlushRange`](https://github.com/extremscorner/libogc2/blob/dfcb7e49de75c9dd3dd25a3d59a50e86ef437f9c/include/ogc/cache.h#L123) or [`DCStoreRange`](https://github.com/extremscorner/libogc2/blob/dfcb7e49de75c9dd3dd25a3d59a50e86ef437f9c/include/ogc/cache.h#L138) | After writing, before the device starts |
+| A device will write data and you will read it | [`DCInvalidateRange`](https://github.com/extremscorner/libogc2/blob/dfcb7e49de75c9dd3dd25a3d59a50e86ef437f9c/include/ogc/cache.h#L109) | Before the device starts. Then leave the buffer alone until it finishes |
 | Any buffer a device uses | Align to 32 bytes, and make the size a multiple of 32 | When you create it |
 
 `DCStoreRange` writes the lines to memory and keeps them in the cache. `DCFlushRange` writes them and drops them. `DCInvalidateRange` drops them **without** writing.
@@ -45,10 +45,10 @@ For memory from the heap, use `memalign(32, size)` and round the size up: `(size
 > [!WARNING]
 > Never invalidate a buffer that shares a cache line with something else. `DCInvalidateRange` works on whole lines, so a variable just before or after an unaligned buffer can lose its latest value. This is why both the start and the size must be multiples of 32.
 
-Some library functions do this work for you and some do not. In libogc2, `CARD_Read` and `CARD_Write` do. `AUDIO_InitDMA` and `ARQ_PostRequest` do not. Check before you rely on it.
+Some library functions do this work for you and some do not. In [libogc2](https://github.com/extremscorner/libogc2), [`CARD_Read`](https://github.com/extremscorner/libogc2/blob/dfcb7e49de75c9dd3dd25a3d59a50e86ef437f9c/include/ogc/card.h#L275) and [`CARD_Write`](https://github.com/extremscorner/libogc2/blob/dfcb7e49de75c9dd3dd25a3d59a50e86ef437f9c/include/ogc/card.h#L421) do. [`AUDIO_InitDMA`](https://github.com/extremscorner/libogc2/blob/dfcb7e49de75c9dd3dd25a3d59a50e86ef437f9c/include/ogc/audio.h#L189) and [`ARQ_PostRequest`](https://github.com/extremscorner/libogc2/blob/dfcb7e49de75c9dd3dd25a3d59a50e86ef437f9c/include/ogc/arqueue.h#L72) do not. Check before you rely on it.
 
 > [!CAUTION]
-> Dolphin does not imitate the CPU's data cache by default, so a missing flush looks fine there and fails on a console. See [the emulator](../making/emulator.md).
+> [Dolphin](https://dolphin-emu.org) [does not imitate the CPU's data cache by default](https://github.com/dolphin-emu/dolphin/blob/master/Source/Core/Core/Config/MainSettings.cpp), so a missing flush looks fine there and fails on a console. See [the emulator](../making/emulator.md).
 
 ## Living in 24 MB
 
@@ -83,9 +83,9 @@ void put_away(u32 aram_address) {
 }
 ```
 
-Call `AR_Init` and `ARQ_Init` once at the start, and get addresses from `AR_Alloc`. The first 16 KB is reserved.
+Call [`AR_Init`](https://github.com/extremscorner/libogc2/blob/dfcb7e49de75c9dd3dd25a3d59a50e86ef437f9c/include/ogc/aram.h#L108) and [`ARQ_Init`](https://github.com/extremscorner/libogc2/blob/dfcb7e49de75c9dd3dd25a3d59a50e86ef437f9c/include/ogc/arqueue.h#L66) once at the start, and get addresses from [`AR_Alloc`](https://github.com/extremscorner/libogc2/blob/dfcb7e49de75c9dd3dd25a3d59a50e86ef437f9c/include/ogc/aram.h#L172). [The first 16 KB is reserved](https://github.com/extremscorner/libogc2/blob/master/libogc/aram.c).
 
-Addresses and lengths that are not multiples of 32 are rounded down without an error. Dolphin's authors measured a speed that works out at about 63 MB a second, so copying 1 MB takes about 16 ms. That is a whole frame at 60 pictures a second. Spread large copies over several frames.
+Addresses and lengths that are not multiples of 32 are rounded down without an error. Dolphin's authors [measured a speed](https://github.com/dolphin-emu/dolphin/blob/master/Source/Core/Core/HW/DSP.cpp) that works out at about 63 MB a second, so copying 1 MB takes about 16 ms. That is a whole frame at 60 pictures a second. Spread large copies over several frames.
 
 ## Interrupts
 
@@ -95,7 +95,7 @@ Keep those functions very short. Do not wait, allocate memory, print or open fil
 
 ## Measuring time
 
-`gettime()` returns a counter that goes up 40.5 million times a second.
+[`gettime()`](https://github.com/extremscorner/libogc2/blob/dfcb7e49de75c9dd3dd25a3d59a50e86ef437f9c/include/ogc/timesupp.h#L59) returns a counter that goes up [40.5 million times a second](https://github.com/dolphin-emu/dolphin/blob/master/Source/Core/Core/HW/SystemTimers.h).
 
 ```c
 #include <gccore.h>
@@ -110,7 +110,7 @@ u32 time_it(void (*work)(void)) {
 
 ## When it crashes
 
-libogc draws a crash screen with the CPU's registers. Three are worth writing down:
+libogc [draws a crash screen](https://github.com/extremscorner/libogc2/blob/master/libogc/exception.c) with the CPU's registers. Three are worth writing down:
 
 - **SRR0** is the address of the instruction that failed.
 - **DAR** is the memory address it tried to use. A value near zero usually means a `NULL` pointer.

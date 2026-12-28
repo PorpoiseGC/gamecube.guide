@@ -14,13 +14,13 @@ A small extra processor, the **DSP** (digital signal processor), can do the mixi
 
 | Library | Voices | Choose it for |
 |---|---|---|
-| AESND | 32 | Sound effects plus music. Mixes on the DSP. Part of libogc |
-| ASND | 16 | Simple use, with a little more delay. Part of libogc |
+| [AESND](https://github.com/extremscorner/libogc2/blob/master/include/aesndlib.h) | 32 | Sound effects plus music. Mixes on the DSP. Part of [libogc](https://github.com/devkitPro/libogc) |
+| [ASND](https://github.com/extremscorner/libogc2/blob/master/include/asndlib.h) | 16 | Simple use, with a little more delay. Part of libogc |
 | MODPlay | n/a | Tracker music (`.mod`), which makes very small files |
 | MP3Player | n/a | Playing an MP3 file, decoded by the CPU |
 | libansnd | 48 | Many short samples. Uses compressed samples that the hardware decodes. Installed separately |
 
-A **voice** is one sound playing at a time. The number is what the library allows, not what it can always manage. libansnd's author measured about 18 voices when changing their pitch upwards, and about 39 without.
+A **voice** is one sound playing at a time. The number is what the library allows, not what it can always manage. [libansnd's author measured](https://github.com/extremscorner/libansnd) about 18 voices when changing their pitch upwards, and about 39 without.
 
 Only one library can control the sound output. Do not link AESND and ASND in the same program, and use the version of MODPlay made for the one you chose.
 
@@ -60,20 +60,20 @@ void start_sound(void) {
 
 Points to know:
 
-- Samples are signed 16-bit, big-endian, in pairs. The **right** channel comes first. This is how Dolphin treats them.
-- Buffers are aligned to 32 bytes and a multiple of 32 bytes long. The library does not flush the cache for you, so call `DCStoreRange`. See [memory](memory.md).
+- Samples are signed 16-bit, [big-endian](https://en.wikipedia.org/wiki/Endianness), in pairs. The **right** channel comes first. [This is how Dolphin treats them](https://github.com/dolphin-emu/dolphin/blob/master/Source/Core/AudioCommon/Mixer.cpp).
+- Buffers are aligned to 32 bytes and a multiple of 32 bytes long. The library does not flush the cache for you, so call [`DCStoreRange`](https://github.com/extremscorner/libogc2/blob/dfcb7e49de75c9dd3dd25a3d59a50e86ef437f9c/include/ogc/cache.h#L138). See [memory](memory.md).
 - `need_more` is called when a buffer **starts**, not when it ends. You are always preparing the one after.
 - 512 pairs last about 10.7 ms. If you are late, the old buffer plays again and you hear a buzz.
-- `AUDIO_Init` selects 32 kHz, so set the rate afterwards.
+- [`AUDIO_Init`](https://github.com/extremscorner/libogc2/blob/dfcb7e49de75c9dd3dd25a3d59a50e86ef437f9c/include/ogc/audio.h#L104) selects 32 kHz, so set the rate afterwards.
 
 This example mixes inside the callback to stay short. The callback runs in an interrupt, so in a real program wake a high-priority thread and mix there.
 
 > [!WARNING]
-> Sound keeps playing from memory after your program has gone. Call `AUDIO_StopDMA()` before you exit or start another program.
+> Sound keeps playing from memory after your program has gone. Call [`AUDIO_StopDMA()`](https://github.com/extremscorner/libogc2/blob/dfcb7e49de75c9dd3dd25a3d59a50e86ef437f9c/include/ogc/audio.h#L222) before you exit or start another program.
 
 ## 48 kHz is not 48,000
 
-The GameCube makes its sample rate by dividing a 54 MHz clock, and the divider is one too small.
+The GameCube makes its sample rate by [dividing a 54 MHz clock](https://github.com/dolphin-emu/dolphin/blob/master/Source/Core/Core/HW/AudioInterface.cpp), and the divider is one too small.
 
 | Name | Real rate |
 |---|---|
@@ -82,7 +82,7 @@ The GameCube makes its sample rate by dividing a 54 MHz clock, and the divider i
 
 Nobody will hear the difference in pitch. But if you play sound against a video or a clock, they drift apart by about 3 seconds an hour. Follow the number of samples actually played instead of assuming a rate.
 
-This also matters for digital video adapters. GCVideo passes the true rate on, and some displays do not cope well with it. If someone reports crackling or growing delay, ask which adapter and display they use before you look for a bug.
+This also matters for digital video adapters. [GCVideo](https://github.com/ikorb/gcvideo) [passes the true rate on](https://github.com/ikorb/gcvideo/blob/main/Firmware/README.md), and [some displays do not cope well with it](https://www.gc-forever.com/wiki/index.php?title=Audio_quality_tests). If someone reports crackling or growing delay, ask which adapter and display they use before you look for a bug.
 
 Choose 48 kHz unless your material is 32 kHz.
 
@@ -98,7 +98,7 @@ An SD card can pause for tens of milliseconds or more. Keep at least half a seco
 
 ## Disc streaming
 
-The disc drive can play a compressed track by itself, and some games use this for music. Do not use it for new programs. It needs a real drive and a specially prepared disc, so it does not work from an SD card. When a game that uses it runs from a card, the loader has to play that music in software.
+The disc drive can play a compressed track by itself, and [some games use this for music](https://www.gc-forever.com/wiki/index.php?title=Audio_Streaming). Do not use it for new programs. It needs a real drive and a specially prepared disc, so it does not work from an SD card. When a game that uses it runs from a card, the loader has to play that music in software.
 
 ## What went wrong?
 

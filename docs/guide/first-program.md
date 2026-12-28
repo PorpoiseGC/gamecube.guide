@@ -17,7 +17,7 @@ The [card tool](/card/) does this for you under "Add your own programs". This la
 
 ## Start it
 
-1. In Swiss, choose your SD adapter if it asks which device to use.
+1. In [Swiss](https://github.com/emukidid/swiss-gc), choose your SD adapter if it asks which device to use.
 2. Open `apps`, then the program's folder.
 3. Choose `default.dol` and press A. Swiss may show some options first. Press A again to start.
 

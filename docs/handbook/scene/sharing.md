@@ -6,7 +6,7 @@ This page is about publishing a GameCube program well: what to check first, what
 
 **Check whether it exists.** Look through [Projects](projects.md) and the [Dolphin Depot registry](https://github.com/DolphinDepot/registry/tree/main/registry). If something close is already there, an improvement to it may help more people than a second version. Ask its author first if the change is large.
 
-**Check who may use it.** If you build on someone's code, read its licence. Code with no licence is not free to copy, even when you can read it.
+**Check who may use it.** If you build on someone's code, read its licence. [Code with no licence](https://choosealicense.com/no-permission/) is not free to copy, even when you can read it.
 
 ## Test it
 
@@ -35,7 +35,7 @@ apps/
     opening.bnr
 ```
 
-`default.dol` is your program under a fixed name. `opening.bnr` is optional: a small picture with a title and description, in the format that game discs use. Swiss can show it.
+`default.dol` is your program under a fixed name. `opening.bnr` is optional: a small picture with a title and description, [in the format that game discs use](https://www.gc-forever.com/yagcd/chap14.html). Swiss can show it.
 
 Make a zip file that people can unpack straight onto the SD card, and add:
 
@@ -61,16 +61,16 @@ Name the libraries, code, pictures and sounds you used, and who made them. Keep 
 
 ## Submit it to Dolphin Depot
 
-Dolphin Depot is an app store that runs on the console. Its list is a public repository, and anyone can propose an entry. It copies release files to its own servers, so your licence must allow redistribution.
+Dolphin Depot is an app store that runs on the console. Its list is [a public repository](https://github.com/DolphinDepot/registry), and anyone can propose an entry. [It copies release files to its own servers](https://dolphindepot.org/docs/distribute/), so your licence must allow redistribution.
 
 1. Publish a release at a public, stable address, for example on GitHub.
 2. Choose a short name made of lowercase letters, digits and hyphens.
 3. In a copy of the registry, add `registry/my-app/manifest.json`. This describes the program and says where to find it. The project has [a generator](https://dolphindepot.org/tools/manifest-json-generator/) for the file.
 4. Add pictures if you have them, as PNG files: `banner.png` at 96 by 32 pixels, up to three screenshots at 640 by 480, and `hero.png` at 640 by 160.
 5. Run `npm run validate`.
-6. Open a pull request and fill in its checklist. One item asks you to confirm that you installed the program through the store on a real GameCube and that it starts.
+6. Open a pull request and [fill in its checklist](https://github.com/DolphinDepot/registry/blob/main/.github/PULL_REQUEST_TEMPLATE.md). One item asks you to confirm that you installed the program through the store on a real GameCube and that it starts.
 
-After that, the store finds your new releases by itself. A moderator approves each one before it appears, so an update may take a while.
+After that, the store finds your new releases by itself. [A moderator approves each one](https://github.com/DolphinDepot/registry/pull/110) before it appears, so an update may take a while.
 
 The [submission guide](https://dolphindepot.org/submit/) has the full steps. Follow it where it differs from this page.
 

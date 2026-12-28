@@ -2,7 +2,7 @@
 
 The source of [gamecube.guide](https://gamecube.guide): guides and tools for running your own software on a Nintendo GameCube.
 
-**Early, and not announced.** The live site does not use this code yet.
+**Early, and not announced.** The live site does not use this code yet: it still shows Cubeaway on its own.
 
 ## What is here
 
@@ -10,7 +10,9 @@ The source of [gamecube.guide](https://gamecube.guide): guides and tools for run
 
 - **[The Guide](docs/guide)** takes someone from a console in a cupboard to their first program.
 - **[The Handbook](docs/handbook)** explains how a GameCube works and how to write for it.
-- **[The docs builder](scripts/docs.mjs)** turns folders of Markdown with a `toc.yaml` into the site's pages, with search. `data/sections.json` lists the folders.
+- **[Cubeaway](https://github.com/PorpoiseGC/cubeaway)**, the GameCube you can take apart in 3D, is shown at `/explore/`. It lives in its own repo. `data/cubeaway.json` names the version we use.
+- **[The docs builder](scripts/docs.mjs)** turns folders of Markdown with a `toc.yaml` into the site's pages, with breadcrumbs, a list of what is on the page, and search. `data/sections.json` lists the folders.
+- **[The worker](src/worker.js)** answers with Markdown when a program asks for it.
 
 ## What has been tested
 
@@ -36,19 +38,34 @@ npm run fetch
 npm start
 ```
 
-`fetch` downloads Swiss, gekkoboot and GCMM from their authors' releases, checks each against a known SHA-256, and unpacks what the cards need. None of it is kept in this repo. Then open http://localhost:8790.
+`fetch` downloads Swiss, gekkoboot and GCMM from their authors' releases, checks each against a known SHA-256, and unpacks what the cards need. None of it is kept in this repo. It also gets Cubeaway. Then open http://localhost:8790.
+
+To work on Cubeaway at the same time, install its packages (`npm install` in its `web` folder) and start with `CUBEAWAY=../cubeaway npm start`.
 
 | Command | What it does |
 |---|---|
 | `npm test` | The quick tests |
 | `npm run build` | Builds the site, and stops if a link goes nowhere or a page is missing from a `toc.yaml` |
-| `node test/docs.mjs` | Opens every page in Chrome, wide and narrow, and tries the search |
+| `node test/docs.mjs` | Opens every page in Chrome, wide and narrow, and tries the search, the colours, the Markdown copies and Cubeaway |
+| `node scripts/pictures.mjs` | Takes the pictures of the model again, after a build. Needs `cwebp` |
 | `node test/samples.mjs` | Compiles the C samples. Needs Docker and the libogc2 image |
 | `npm run test:browser` | Tries the card tool in Chrome |
 
 ## Change a page
 
 Pages are in `docs/`. One paragraph is one line. Add a new page to that folder's `toc.yaml`, and say on the page what you tried yourself.
+
+Link to a source where you make the claim. Links that leave the site open in a new tab by themselves.
+
+## Read it as Markdown
+
+Every page of the Guide and the Handbook is also plain Markdown, for programs and for people who prefer it:
+
+```bash
+curl -H "Accept: text/markdown" https://gamecube.guide/guide/chip/
+```
+
+The same text is at `/guide/chip.md`, and `/llms.txt` lists every page. This works on the live site once this code is there.
 
 ## Change what goes on a card
 
@@ -60,6 +77,6 @@ The code and text were written by Claude, an AI model, directed by Luke Towers. 
 
 ## Licence and credits
 
-Our code is under the [MIT licence](LICENSE), and our text under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The programs the site passes on keep their own licences and belong to their authors: see `data/sources.json`. The heading font, Fredoka, is under the SIL Open Font License.
+Our code is under the [MIT licence](LICENSE), and our text under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The programs the site passes on keep their own licences and belong to their authors: see `data/sources.json`. The design started from Winter CMS's Nabu theme. The fonts, Fredoka, Geist and Geist Mono, are under the SIL Open Font License. The small icons are based on Lucide, under the ISC licence.
 
 Not connected with Nintendo.

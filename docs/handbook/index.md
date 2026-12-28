@@ -17,7 +17,7 @@ If you come from web or app development, four things will surprise you:
 1. **There is very little memory.** 24 MB for your program, its pictures and its data. You decide what goes where.
 2. **Nothing catches your mistakes.** There is no operating system to stop a bad program. It freezes, and you work out why.
 3. **You draw every picture again, 50 or 60 times a second.** The screen does not remember anything for you.
-4. **An emulator is kinder than the console.** Something can work perfectly in Dolphin and fail on the real thing. Test on a console before you say it works.
+4. **An emulator is kinder than the console.** Something can work perfectly in [Dolphin](https://dolphin-emu.org) and fail on the real thing. Test on a console before you say it works.
 
 ## Where this comes from
 

@@ -7,15 +7,17 @@ A chip inside the console starts Swiss as soon as you press the power button. Th
 
 ## The makers' instructions
 
-- **PicoLoader:** [installation guide](https://makeo.github.io/PicoLoader/) and [wiki](https://github.com/makeo/PicoLoader/wiki)
-- **PicoBoot:** [project page](https://github.com/webhdx/PicoBoot)
+- **[PicoLoader](https://github.com/makeo/PicoLoader):** [installation guide](https://makeo.github.io/PicoLoader/) and [wiki](https://github.com/makeo/PicoLoader/wiki)
+- **[PicoBoot](https://github.com/webhdx/PicoBoot):** its project page has the instructions
+
+To see the work before you pick up a screwdriver, follow the [Laser Bear PicoLoader install in 3D](/explore/#guide/laserbear/1), one step at a time. It is our own model and does not replace the maker's guide.
 
 > [!IMPORTANT]
 > The two are not interchangeable. A file made for one will not start on the other, even though both end in `.uf2`.
 
 ## Tools
 
-- A 4.5 mm Gamebit screwdriver for the four screws under the case. Some consoles use a Phillips screw instead.
+- A 4.5 mm [Gamebit screwdriver](https://en.wikipedia.org/wiki/List_of_screw_drives) for the four screws under the case. Some consoles use a Phillips screw instead.
 - A Phillips screwdriver for the screws inside.
 - A tray or a sheet of paper, to lay out the screws in the order they came out.
 - For the soldered versions, an iron with a fine tip and thin solder.
@@ -24,7 +26,7 @@ A chip inside the console starts Swiss as soon as you press the power button. Th
 
 1. Check that every ribbon cable is straight and fully in.
 2. Turn the console on with the lid off and **do not touch anything inside while it is plugged in**.
-3. You should see Swiss, or a message from the chip.
+3. You should see [Swiss](https://github.com/emukidid/swiss-gc), or a message from the chip.
 4. Turn it off, unplug it, and put it back together.
 
 ## Put Swiss on it
@@ -38,6 +40,6 @@ There are two ways to set up either chip:
 
 [Our card](sd-card.md) works with both.
 
-If you use **SD2SP1**, choose the first way. gekkoboot r9.4 does not look for a card in Serial Port 1.
+If you use **[SD2SP1](https://github.com/silverstee1/SD2SP1)**, choose the first way. [gekkoboot r9.4 does not look](https://github.com/redolution/gekkoboot/releases) for a card in Serial Port 1.
 
 Next: [run your first program](first-program.md).

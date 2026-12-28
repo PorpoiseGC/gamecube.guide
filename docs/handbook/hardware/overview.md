@@ -4,14 +4,14 @@ This page is a map of the machine: the main chips, where memory and devices appe
 
 ## The short version
 
-A GameCube is a 486 MHz PowerPC processor attached to one large companion chip. Nothing sits between your program and the hardware: there is no operating system, no drivers and no other programs running. A library such as libogc2 gives you functions to call, but it is part of your program.
+A GameCube is a [486 MHz PowerPC processor](https://en.wikipedia.org/wiki/Gekko_(microprocessor)) attached to one large companion chip. Nothing sits between your program and the hardware: there is no operating system, no drivers and no other programs running. A library such as [libogc2](https://github.com/extremscorner/libogc2) gives you functions to call, but it is part of your program.
 
 Two names come up everywhere:
 
 - **Gekko** is the processor (CPU). It runs your code.
 - **Flipper** is the companion chip. It holds the graphics unit, the audio processor, the memory controller and the controllers for every port.
 
-The CPU talks only to Flipper. Flipper decides who gets to use main memory at any moment.
+The CPU talks only to Flipper. [Flipper decides who gets to use main memory](https://www.copetti.org/writings/consoles/gamecube/) at any moment.
 
 ## The parts
 
@@ -36,11 +36,11 @@ Most of these parts use **DMA** (direct memory access). You give the device an a
 | Main memory | 324 MHz |
 | Audio processor | 81 MHz |
 
-Some older documents give 200 MHz for main memory. That looks like a specification from before release. Current library and emulator code use the figures above.
+[Some older documents](https://www.gc-forever.com/yagcd/) give 200 MHz for main memory. That looks like a specification from before release. Current [library and emulator code](https://github.com/dolphin-emu/dolphin/blob/master/Source/Core/Core/HW/SystemTimers.h) use the figures above.
 
 ## The memory map
 
-Addresses are 32 bits wide. The same main memory appears twice, once through the CPU's cache and once around it.
+Addresses are 32 bits wide. [The same main memory appears twice](https://www.gc-forever.com/yagcd/chap4.html), once through the CPU's cache and once around it.
 
 | Address | What is there |
 |---|---|
@@ -64,26 +64,26 @@ bool reset_button_held(void) {
 
 ## What happens at power-on
 
-1. The CPU starts in the boot ROM, a chip on the main board. Its first small program sets up the CPU and memory.
+1. The CPU starts in the [boot ROM](https://www.gc-forever.com/wiki/index.php?title=Bootrom), a chip on the main board. Its first small program sets up the CPU and memory.
 2. The second stage, called the **IPL** (initial program loader), runs. This is the cube animation and the system menu.
 3. If there is a disc, the IPL reads a small program from it called the **apploader**.
 4. The apploader tells the IPL which parts of the disc to copy into memory, then gives it the address of the game's first instruction.
-5. The IPL jumps there. The game now has the whole machine.
+5. [The IPL jumps there](https://github.com/dolphin-emu/dolphin/blob/master/Source/Core/Core/Boot/Boot_BS2Emu.cpp). The game now has the whole machine.
 
 Homebrew loaders step in somewhere along this path. Once your program has been loaded, it starts in the same way whichever route was used.
 
-A GameCube program is a **DOL** file. It is a very simple format: up to seven blocks of code and eleven of data, the address each one is copied to, and where to start. Your compiler produces an ELF file, and a tool called `elf2dol` converts it.
+A GameCube program is a **DOL** file. It is a very simple format: up to seven blocks of code and eleven of data, the address each one is copied to, and where to start. Your compiler produces an ELF file, and a tool called [`elf2dol`](https://github.com/extremscorner/gamecube-tools/blob/master/elftool/elf2dol.c) converts it.
 
 > [!WARNING]
-> With libogc2, `main` starts with a stack of only 16 KB. A large array declared inside a function can run past the end of it. Make big buffers `static`, or allocate them.
+> With libogc2, `main` starts with [a stack of only 16 KB](https://github.com/extremscorner/libogc2/blob/master/libogc/ogc_crt0.S). A large array declared inside a function can run past the end of it. Make big buffers `static`, or allocate them.
 
 ## Not every console is the same
 
 | Model | What differs |
 |---|---|
-| DOL-001 | Has the Digital AV port. Most have serial port 2, but some late ones do not |
+| DOL-001 | Has the Digital AV port. Most have serial port 2, but [some late ones do not](https://www.gc-forever.com/wiki/index.php?title=GameCube_versions) |
 | DOL-101 | No Digital AV port and no serial port 2 |
-| Panasonic Q | A combined GameCube and DVD player with a different disc drive |
+| [Panasonic Q](https://en.wikipedia.org/wiki/Panasonic_Q) | A combined GameCube and DVD player with a different disc drive |
 
 Your program should check for a port or adapter and carry on sensibly without it.
 

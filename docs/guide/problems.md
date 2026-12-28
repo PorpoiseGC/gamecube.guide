@@ -11,17 +11,17 @@ The starter did not run.
 
 ## "No DOL found"
 
-gekkoboot is running but cannot find Swiss.
+[gekkoboot](https://github.com/redolution/gekkoboot) is running but cannot find Swiss.
 
 - The file must be called `ipl.dol` and sit at the top of the card, not in a folder.
 - On Windows, check that it is not really called `ipl.dol.dol`. Turn on file name extensions to see.
 - Take the card out and put it back in firmly.
-- With SD2SP1, gekkoboot r9.4 will not find the card. Put Swiss on the chip or memory card instead.
+- With [SD2SP1](https://github.com/silverstee1/SD2SP1), gekkoboot r9.4 will not find the card. Put Swiss on the chip or memory card instead.
 
 ## The game freezes at Name Entry
 
 - The save does not match the disc. Read the code on the disc again.
-- There is no `boot.dol` on the memory card. Restore the boot file with GCMM.
+- There is no `boot.dol` on the memory card. Restore the boot file with [GCMM](https://github.com/suloku/gcmm).
 
 ## Swiss does not see the SD card
 
@@ -32,7 +32,7 @@ gekkoboot is running but cannot find Swiss.
 
 ## The Wii shows no Contentbomb pictures
 
-- Wii Menus before 4.0 need an SD card of 2 GB or less.
+- [Wii Menus before 4.0](https://wiibrew.org/wiki/System_Menu_4.0) need an SD card of 2 GB or less.
 - The `private` folder must be at the top of the card.
 - Turn the page once with the arrow at the side. The pictures can start on the next page.
 

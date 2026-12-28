@@ -63,11 +63,14 @@ async function refresh() {
   } catch (e) { if (mine === turn) say(clash(e), true); }
 }
 
+/** Links that leave the site open in a new tab, so nobody loses their answers. */
+function outward(box) { for (const a of box.querySelectorAll('a[href^="http"]')) { a.target = '_blank'; a.rel = 'noopener'; const s = el('span', { className: 'sr', textContent: ' (opens in a new tab)' }); a.append(s); } }
+
 function finish(zip = false) {
   const r = wanted(), body = $('#next-body'), t = document.createElement('template'); // the text comes from recipes.js, never from the card or from a person's files
   const steps = zip ? ['Unpack the ZIP straight onto the card, so its files are at the top and not inside a new folder.', ...r.steps] : r.steps;
-  t.innerHTML = `<ol>${steps.map(s => `<li>${s}</li>`).join('')}</ol>${r.notes.length ? `<ul class="notes">${r.notes.map(s => `<li>${s}</li>`).join('')}</ul>` : ''}<p class="tried">${r.tried}</p>`;
-  body.replaceChildren(t.content); $('#next').hidden = false;
+  t.innerHTML = `<ol class="steps">${steps.map(s => `<li>${s}</li>`).join('')}</ol>${r.notes.length ? `<ul class="notes">${r.notes.map(s => `<li>${s}</li>`).join('')}</ul>` : ''}<p class="tried">${r.tried}</p>`;
+  body.replaceChildren(t.content); outward(body); $('#next').hidden = false;
 }
 function lock(on) { busy = on; for (const e of document.querySelectorAll('#work input, #work select, #work button')) e.disabled = on; if (!on) $('#zip').disabled = $('#pick').disabled = waiting(wanted()).length > 0; }
 
@@ -112,7 +115,7 @@ function needs() {
       refresh();
     });
     box.append(links, el('p', {}, el('label', { className: 'button quiet' }, got ? 'Choose another file' : 'Choose the file', input)), note); return box;
-  }));
+  })); outward($('#needs-list'));
 }
 async function check(n, file) {
   if (file.size > 32 * 1024 * 1024) throw new Error('That file is too large to be the right one.');

@@ -23,7 +23,7 @@ Flash memory can only be erased in whole **sectors**, so changing one byte means
 
 ## Saving a file
 
-The CARD library in libogc does the hard parts, including unlocking official cards. This function writes one sector to a file, and creates the file if it is not there.
+The CARD library in [libogc](https://github.com/devkitPro/libogc) does the hard parts, including [unlocking official cards](https://github.com/extremscorner/libogc2/blob/master/libogc/card.c). This function writes one sector to a file, and creates the file if it is not there.
 
 ```c
 #include <gccore.h>
@@ -93,7 +93,7 @@ The rules behind it:
 
 ## Being careful with saves
 
-Writing is slow. Dolphin models it at about 96 KB a second, and erasing takes time too. Show a message asking people not to remove the card or turn off the console.
+Writing is slow. [Dolphin models it](https://github.com/dolphin-emu/dolphin/blob/master/Source/Core/Core/HW/EXI/EXI_DeviceMemoryCard.cpp) at about 96 KB a second, and erasing takes time too. Show a message asking people not to remove the card or turn off the console.
 
 The card protects its own bookkeeping by keeping two copies and writing them in turn. If power is lost, one copy is still good. It does **not** protect the contents of your file. If the card is pulled out while you overwrite a save, that save can be ruined.
 
@@ -108,18 +108,18 @@ To be safe, do what the card does. Keep two copies of your data in the file, in 
 | 3 and 4 | Block table, two copies |
 | 5 onwards | File data |
 
-The directory has 127 entries of 64 bytes. Each holds the game and maker codes, the file name, the time it was changed, its first block and its length.
+[The directory has 127 entries](https://www.gc-forever.com/yagcd/chap12.html) of 64 bytes. Each holds the game and maker codes, the file name, the time it was changed, its first block and its length.
 
-The block table says which block follows each one, so a file can be scattered over the card. Follow the chain, and do not assume the blocks are in order. The table's first entry is for block **5**, not block 0. Forgetting that is an easy mistake in a new tool.
+[The block table says](https://github.com/dolphin-emu/dolphin/blob/master/Source/Core/Core/HW/GCMemcard/GCMemcard.h) which block follows each one, so a file can be scattered over the card. Follow the chain, and do not assume the blocks are in order. The table's first entry is for block **5**, not block 0. Forgetting that is an easy mistake in a new tool.
 
 Some games lock a save to the card it was made on, using the serial number in the header. Copying that file to another card does not work, but an image of the whole card keeps it valid.
 
 ## Pictures and titles
 
-The system menu shows each save with two lines of text of up to 32 characters each, an optional 96×32 banner, and an icon of 32×32 with up to eight frames. All of these are stored inside your file. You tell the card where they are with `CARD_GetStatus` and `CARD_SetStatus`. The pictures are stored in tiles, like [textures](textures.md).
+The system menu shows each save with two lines of text of up to 32 characters each, an optional 96×32 banner, and an icon of 32×32 with up to eight frames. All of these are stored inside your file. You tell the card where they are with [`CARD_GetStatus`](https://github.com/extremscorner/libogc2/blob/dfcb7e49de75c9dd3dd25a3d59a50e86ef437f9c/include/ogc/card.h#L508) and [`CARD_SetStatus`](https://github.com/extremscorner/libogc2/blob/dfcb7e49de75c9dd3dd25a3d59a50e86ef437f9c/include/ogc/card.h#L519). The pictures are stored in tiles, like [textures](textures.md).
 
 > [!NOTE]
-> In both libogc and libogc2, the macro `CARD_SetIconSpeed` builds its value from the wrong field. Set `icon_speed` in the `card_stat` structure yourself. A frame with a speed of 0 counts as missing.
+> In both libogc and [libogc2](https://github.com/extremscorner/libogc2), the macro [`CARD_SetIconSpeed`](https://github.com/extremscorner/libogc2/blob/dfcb7e49de75c9dd3dd25a3d59a50e86ef437f9c/include/ogc/card.h#L201) builds its value from the wrong field. Set `icon_speed` in the `card_stat` structure yourself. A frame with a speed of 0 counts as missing.
 
 ## Save files on a computer
 
@@ -129,11 +129,11 @@ The system menu shows each save with two lines of text of up to 32 characters ea
 | `.gcs`, `.sav` | One save with an extra header, from GameShark and Datel products |
 | `.raw`, `.gcp` | An image of the whole card |
 
-A `.gci` is always 64 bytes plus a multiple of 8,192, which makes a quick check. GCMM is a common homebrew program for copying saves between a card and an SD card.
+A `.gci` [is always 64 bytes plus a multiple of 8,192](https://github.com/dolphin-emu/dolphin/blob/master/Source/Core/Core/HW/GCMemcard/GCMemcardUtils.cpp), which makes a quick check. [GCMM](https://github.com/suloku/gcmm) is a common homebrew program for copying saves between a card and an SD card.
 
 ## Cards that hold an SD card
 
-Some modern cards, such as MemCard PRO GC and FlipperMCE, act as a memory card but store everything on an SD card inside. A program can tell them which game is running, and they switch to a separate virtual card for it. For ordinary saving, treat them like any other card.
+Some modern cards, such as MemCard PRO GC and [FlipperMCE](https://github.com/FlipperMCE/firmware), act as a memory card but store everything on an SD card inside. A program can tell them which game is running, and they switch to a separate virtual card for it. For ordinary saving, treat them like any other card.
 
 ## Test on real cards
 

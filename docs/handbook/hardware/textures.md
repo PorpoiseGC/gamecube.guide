@@ -6,17 +6,17 @@ This page explains how to get a picture onto a GameCube triangle: which format t
 
 A **texture** is a picture stretched over a triangle. One of its pixels is called a **texel**.
 
-GameCube textures are not stored as rows of pixels. The picture is cut into small **tiles**, usually 32 bytes each, and stored one tile after another. This suits the hardware, because neighbouring texels end up close together in memory. It also means you cannot hand it a decoded PNG. You convert images first, normally on your own computer when you build.
+GameCube textures are not stored as rows of pixels. The picture is cut into [small **tiles**](https://github.com/dolphin-emu/dolphin/blob/master/Source/Core/VideoCommon/TextureDecoder_Common.cpp), usually 32 bytes each, and stored one tile after another. This suits the hardware, because neighbouring texels end up close together in memory. It also means you cannot hand it a decoded PNG. You convert images first, normally on your own computer when you build.
 
 ## The usual way
 
-`gxtexconv` is the converter that comes with the GameCube tools. Put the picture in your project's `textures` folder with a small text file, `textures.scf`:
+[`gxtexconv`](https://github.com/extremscorner/gamecube-tools/tree/master/gxtool) is the converter that comes with the GameCube tools. Put the picture in your project's `textures` folder with a small text file, `textures.scf`:
 
 ```text
 <filepath="art.png" id="art" colfmt=5 />
 ```
 
-`colfmt` is the format number from the table below. With the standard example makefile, the build then produces `textures.tpl`, holding the picture, and `textures.h`, holding the name `art`. Load it once at start-up:
+`colfmt` is the format number from the table below. With the [standard example makefile](https://github.com/devkitPro/gamecube-examples/tree/master/graphics/gx/gxSprites), the build then produces `textures.tpl`, holding the picture, and `textures.h`, holding the name `art`. Load it once at start-up:
 
 ```c
 #include <gccore.h>
@@ -73,7 +73,7 @@ If you are unsure, start with `RGB5A3`. Each texel is either solid with 5 bits p
 
 - The largest texture is 1024×1024.
 - Textures that repeat or mirror, and textures with mipmaps, need a width and height that are powers of two. Other textures can be any size if you use `GX_CLAMP`.
-- `GX_GetTexBufferSize` calculates the exact size for you.
+- [`GX_GetTexBufferSize`](https://github.com/extremscorner/libogc2/blob/dfcb7e49de75c9dd3dd25a3d59a50e86ef437f9c/include/ogc/gx.h#L4257) calculates the exact size for you.
 
 ## Making a texture in code
 
@@ -94,20 +94,20 @@ void use_my_texels(GXTexObj *tex, void *texels, u16 width, u16 height) {
 
 The data must be aligned to 32 bytes. If it is not, the hardware ignores the low part of the address and draws a shifted picture, with no error.
 
-There are two caches in the way, so there are two calls. `DCFlushRange` deals with the CPU's cache. `GX_InvalidateTexAll` deals with the 1 MB of texture memory inside the graphics chip. You need the second one whenever the contents at an address change, including when you reuse a freed buffer.
+There are two caches in the way, so there are two calls. [`DCFlushRange`](https://github.com/extremscorner/libogc2/blob/dfcb7e49de75c9dd3dd25a3d59a50e86ef437f9c/include/ogc/cache.h#L123) deals with the CPU's cache. [`GX_InvalidateTexAll`](https://github.com/extremscorner/libogc2/blob/dfcb7e49de75c9dd3dd25a3d59a50e86ef437f9c/include/ogc/gx.h#L4277) deals with the 1 MB of texture memory inside the graphics chip. You need the second one whenever the contents at an address change, including when you reuse a freed buffer.
 
-Do not overwrite or free a texture until `GX_DrawDone` has returned. The graphics chip may still be reading it.
+Do not overwrite or free a texture until [`GX_DrawDone`](https://github.com/extremscorner/libogc2/blob/dfcb7e49de75c9dd3dd25a3d59a50e86ef437f9c/include/ogc/gx.h#L1774) has returned. The graphics chip may still be reading it.
 
 ## Mipmaps
 
-**Mipmaps** are smaller copies of a texture, used when it is far away. They reduce shimmering and usually make drawing faster.
+[**Mipmaps**](https://en.wikipedia.org/wiki/Mipmap) are smaller copies of a texture, used when it is far away. They reduce shimmering and usually make drawing faster.
 
 > [!NOTE]
-> Passing `GX_TRUE` to `GX_InitTexObj` is not enough. The highest level stays at 0, so only the full-size picture is used, until you set it with `GX_InitTexObjLOD`.
+> Passing `GX_TRUE` to [`GX_InitTexObj`](https://github.com/extremscorner/libogc2/blob/dfcb7e49de75c9dd3dd25a3d59a50e86ef437f9c/include/ogc/gx.h#L4361) is not enough. The highest level stays at 0, so only the full-size picture is used, until you set it with [`GX_InitTexObjLOD`](https://github.com/extremscorner/libogc2/blob/dfcb7e49de75c9dd3dd25a3d59a50e86ef437f9c/include/ogc/gx.h#L4668).
 
 ## Drawing into a texture
 
-You can draw something, then use the result as a texture for blur, mirrors or a screen within the scene. Draw it first, copy it out with `GX_SetTexCopySrc`, `GX_SetTexCopyDst` and `GX_CopyTex`, then draw the real scene. Call `GX_PixModeSync` and `GX_InvalidateTexAll` before you use the copy.
+You can draw something, then use the result as a texture for blur, mirrors or a screen within the scene. Draw it first, copy it out with [`GX_SetTexCopySrc`](https://github.com/extremscorner/libogc2/blob/dfcb7e49de75c9dd3dd25a3d59a50e86ef437f9c/include/ogc/gx.h#L3799), [`GX_SetTexCopyDst`](https://github.com/extremscorner/libogc2/blob/dfcb7e49de75c9dd3dd25a3d59a50e86ef437f9c/include/ogc/gx.h#L3815) and [`GX_CopyTex`](https://github.com/extremscorner/libogc2/blob/dfcb7e49de75c9dd3dd25a3d59a50e86ef437f9c/include/ogc/gx.h#L3841), then draw the real scene. Call [`GX_PixModeSync`](https://github.com/extremscorner/libogc2/blob/dfcb7e49de75c9dd3dd25a3d59a50e86ef437f9c/include/ogc/gx.h#L3855) and `GX_InvalidateTexAll` before you use the copy.
 
 Turn off the copy filter for this with `GX_SetCopyFilter(GX_FALSE, NULL, GX_FALSE, NULL)`, or the texture is blurred vertically. Set it back before the copy to the screen.
 
@@ -120,7 +120,7 @@ Turn off the copy filter for this with `GX_SetCopyFilter(GX_FALSE, NULL, GX_FALS
 | Small shuffled squares | The texels are in rows, not tiles |
 | Right shapes, wrong colours | Wrong format number, or wrong byte order |
 | Shifted by a few texels | The data is not aligned to 32 bytes |
-| Fine in Dolphin, noisy on a console | A cache call is missing |
+| Fine in [Dolphin](https://dolphin-emu.org), noisy on a console | A cache call is missing |
 
 These follow from how the hardware works. They are places to look first, not certain answers.
 

@@ -4,28 +4,34 @@ import { dirname, join, posix } from 'node:path';
 import MarkdownIt from 'markdown-it';
 import hljs from 'highlight.js';
 import YAML from 'yaml';
+import { icon } from './icons.mjs';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 export const slug = (s) => s.toLowerCase().replace(/<[^>]+>|[^\p{L}\p{N}\s-]/gu, '').trim().replace(/\s+/g, '-');
-const CALLOUTS = { NOTE: 'Note', TIP: 'Tip', IMPORTANT: 'Important', WARNING: 'Warning', CAUTION: 'Careful' };
+const CALLOUTS = { NOTE: ['Note', 'issue'], TIP: ['Tip', 'check'], IMPORTANT: ['Important', 'issue'], WARNING: ['Warning', 'issue'], CAUTION: ['Careful', 'shield'] };
+const LANGUAGES = { c: 'C', sh: 'Terminal', make: 'Makefile', text: 'Text', diff: 'Changes' };
+const SITE = 'https://gamecube.guide';
+const out = '<svg class="out" viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1h6v6M9 1 1 9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="sr"> (opens in a new tab)</span>';
+/** Marks links in a finished page that leave the site: they open in a new tab, and say so. */
+export const outward = (html) => html.replace(/<a href="(https?:\/\/[^"]+)"([^>]*)>([\s\S]*?)<\/a>/g, (all, href, rest, text) => href.startsWith(SITE) || rest.includes('target=') ? all : `<a href="${href}"${rest} target="_blank" rel="noopener">${text}${text.includes('<svg') ? '<span class="sr"> (opens in a new tab)</span>' : out}</a>`);
 
 /** Reads a section. Returns its pages in reading order, and a list of anything wrong with it. */
-export function readSection({ id, name, dir, edit }) {
+export function readSection({ id, name, icon, dir, edit }) {
   const toc = YAML.parse(readFileSync(join(dir, 'toc.yaml'), 'utf8')), pages = [], problems = [], groups = [];
-  const add = (path, title, group) => { const file = join(dir, path + '.md'); if (!existsSync(file)) return problems.push(`${id}: ${path}.md is in toc.yaml but does not exist`); const p = { path, title, group, file, section: id, url: path === toc.rootPage ? `/${id}/` : `/${id}/${path}/`, source: readFileSync(file, 'utf8'), edit: edit && `${edit}/${path}.md` }; pages.push(p); return p; };
+  const add = (path, title, group) => { const file = join(dir, path + '.md'); if (!existsSync(file)) return problems.push(`${id}: ${path}.md is in toc.yaml but does not exist`); const p = { path, title, group, file, section: id, url: path === toc.rootPage ? `/${id}/` : `/${id}/${path}/`, markdown: `/${id}/${path}.md`, source: readFileSync(file, 'utf8'), edit: edit && `${edit}/${path}.md` }; pages.push(p); return p; };
   const root = Object.values(toc.sections).some(s => toc.rootPage in s.pages) ? null : add(toc.rootPage, 'Start here', null); if (root) groups.push({ name: null, pages: [root] });
   for (const [group, s] of Object.entries(toc.sections)) groups.push({ name: group, pages: Object.entries(s.pages).map(([path, title]) => add(path, typeof title === 'string' ? title : title.title, group)).filter(Boolean) });
   const listed = new Set(pages.map(p => p.path)), walk = (d) => readdirSync(join(dir, d)).flatMap(f => statSync(join(dir, d, f)).isDirectory() ? walk(posix.join(d, f)) : [posix.join(d, f)]);
   for (const f of walk('')) if (f.endsWith('.md') && !listed.has(f.slice(0, -3))) problems.push(`${id}: ${f} is not in toc.yaml`);
-  return { id, name, dir, groups, pages, problems };
+  return { id, name, icon, dir, groups, pages, problems };
 }
 
 /** Renders every page of every section, following links between them. */
 export function render(sections, known) {
-  const problems = sections.flatMap(s => s.problems), all = new Map(sections.flatMap(s => s.pages.map(p => [`${s.id}/${p.path}`, p])));
+  const problems = sections.flatMap(s => s.problems), all = new Map(sections.flatMap(s => s.pages.map(p => [`${s.id}/${p.path}`, p]))), urls = new Map([...all.values()].map(p => [p.url, p]));
   for (const p of all.values()) {
     const md = new MarkdownIt({ html: false, linkify: false, typographer: false, highlight: (code, lang) => lang && hljs.getLanguage(lang) ? hljs.highlight(code, { language: lang }).value : '' });
-    const tokens = md.parse(p.source, {}), used = new Map(); p.headings = []; p.links = [];
+    const tokens = md.parse(p.source, {}), used = new Map(), whole = new Map(); p.headings = []; p.links = [];
     const words = (t) => t.children.filter(c => c.type === 'text' || c.type === 'code_inline').map(c => c.content).join('');
     for (let i = 0; i < tokens.length; i++) {
       const t = tokens[i];
@@ -33,32 +39,40 @@ export function render(sections, known) {
         const text = words(tokens[i + 1]); let anchor = slug(text); const n = used.get(anchor) || 0; used.set(anchor, n + 1); if (n) anchor += `-${n}`;
         t.attrSet('id', anchor); if (t.tag === 'h1') p.h1 = text; else p.headings.push({ text, anchor, level: +t.tag[1] });
       }
-      if (t.type === 'blockquote_open') { const m = tokens[i + 2]?.content?.match(/^\[!(\w+)\]\n?/); if (m && CALLOUTS[m[1]]) { t.attrSet('class', `callout ${m[1].toLowerCase()}`); const inline = tokens[i + 2]; inline.children.splice(0, inline.children[1]?.type === 'softbreak' ? 2 : 1, Object.assign(new t.constructor('html_inline', '', 0), { content: `<b class="kind">${CALLOUTS[m[1]]}</b> ` })); } }
+      if (t.type === 'blockquote_open') { const m = tokens[i + 2]?.content?.match(/^\[!(\w+)\]\n?/); if (m && CALLOUTS[m[1]]) { t.attrSet('class', `callout ${m[1].toLowerCase()}`); const inline = tokens[i + 2]; inline.children.splice(0, inline.children[1]?.type === 'softbreak' ? 2 : 1, Object.assign(new t.constructor('html_inline', '', 0), { content: `${icon(CALLOUTS[m[1]][1])}<b class="kind">${CALLOUTS[m[1]][0]}</b> ` })); } }
       if (t.type === 'table_open') t.attrSet('class', 'table');
       for (const c of t.children || []) {
         if (c.type === 'link_open') { const href = c.attrGet('href'); if (/^(https?:|mailto:)/.test(href)) continue; const [path, hash] = href.split('#'); let to = path ? path.startsWith('/') ? path : null : p.url;
           if (to === null) { const target = all.get(posix.normalize(posix.join(p.section, dirname(p.path), path)).replace(/\.md$/, '')); if (!target) { problems.push(`${p.section}/${p.path}: link to ${href} goes nowhere`); continue; } to = target.url; }
-          c.attrSet('href', to + (hash ? '#' + hash : '')); if (to === p.url && hash) c.attrSet('href', '#' + hash); p.links.push([to.split('?')[0], hash]); }
+          whole.set(href, SITE + (urls.get(to)?.markdown || to) + (hash ? '#' + hash : '')); c.attrSet('href', to + (hash ? '#' + hash : '')); if (to === p.url && hash) c.attrSet('href', '#' + hash); p.links.push([to.split('?')[0], hash]); }
         if (c.type === 'image' && !c.content.trim()) problems.push(`${p.section}/${p.path}: a picture has no description`);
       }
     }
     if (!p.h1) problems.push(`${p.section}/${p.path}: no title`);
-    p.html = md.renderer.render(tokens, md.options, {}).replace(/<table class="table">([\s\S]*?)<\/table>/g, '<div class="scroll" tabindex="0" role="region" aria-label="Table"><table>$1</table></div>').replaceAll('<pre>', '<pre tabindex="0">');
-    p.text = tokens.filter(t => t.type === 'inline').map(words).join(' '); p.summary = words(tokens.find((t, i) => t.type === 'inline' && tokens[i - 1]?.type === 'paragraph_open') || { children: [] });
+    const names = tokens.filter(t => t.type === 'fence').map(t => LANGUAGES[t.info.trim()] || t.info.trim() || 'Text'); let n = 0;
+    p.html = outward(md.renderer.render(tokens, md.options, {})).replace(/<table class="table">([\s\S]*?)<\/table>/g, '<div class="scroll" tabindex="0" role="region" aria-label="Table"><table>$1</table></div>').replace(/<pre>[\s\S]*?<\/pre>/g, (pre) => `<div class="code"><div class="code-top"><span>${esc(names[n++])}</span></div>${pre.replace('<pre>', '<pre tabindex="0">')}</div>`)
+      .replace(/(<h[23] id="([^"]+)">)([\s\S]*?)(<\/h[23]>)/g, (_, open, id, text, close) => `${open}${text}<a class="anchor" href="#${id}" aria-label="Link to this part" tabindex="-1">#</a>${close}`);
+    p.plain = p.source.split(/(```[\s\S]*?```)/).map((part, i) => i % 2 ? part : part.replace(/\]\(([^)\s]+)\)/g, (all, href) => whole.has(href) ? `](${whole.get(href)})` : all)).join(''); // what a program reads: the same text, with whole addresses
+    p.text = tokens.filter((t, i) => t.type === 'inline' && tokens[i - 1].tag !== 'h1').map(words).join(' '); p.summary = words(tokens.find((t, i) => t.type === 'inline' && tokens[i - 1]?.type === 'paragraph_open') || { children: [] });
   }
-  const urls = new Map([...all.values()].map(p => [p.url, p]));
   for (const p of all.values()) for (const [to, hash] of p.links) { const target = urls.get(to); if (!target && !known.has(to)) problems.push(`${p.section}/${p.path}: link to ${to} goes nowhere`); if (target && hash && ![...target.headings.map(h => h.anchor), slug(target.h1 || '')].includes(hash)) problems.push(`${p.section}/${p.path}: ${to} has no heading #${hash}`); }
   return problems;
 }
 
-export function docPage(section, p) {
-  const at = section.pages.indexOf(p), before = section.pages[at - 1], after = section.pages[at + 1], heads = p.headings.filter(h => h.level === 2);
-  const nav = section.groups.map(g => `${g.name ? `<h2>${esc(g.name)}</h2>` : ''}<ul>${g.pages.map(x => `<li><a href="${x.url}"${x === p ? ' aria-current="page"' : ''}>${esc(x.title)}</a></li>`).join('')}</ul>`).join('');
-  return `<div class="docs"><nav class="side" aria-label="${esc(section.name)}"><details id="menu"><summary>${esc(section.name)}: all pages</summary>${nav}</details></nav>
-<article><p class="crumbs"><a href="/${section.id}/">${esc(section.name)}</a>${p.group ? ` <span aria-hidden="true">/</span> ${esc(p.group)}` : ''}</p>
-${p.html.slice(0, p.html.indexOf('<h2') < 0 ? undefined : p.html.indexOf('<h2'))}
-${heads.length > 2 ? `<details class="on-page"><summary>On this page</summary><ul>${heads.map(h => `<li><a href="#${h.anchor}">${esc(h.text)}</a></li>`).join('')}</ul></details>` : ''}
-${p.html.indexOf('<h2') < 0 ? '' : p.html.slice(p.html.indexOf('<h2'))}
-<p class="page-links"><a href="${p.url}page.md">This page as Markdown</a>${p.edit ? `<a href="${p.edit}">Suggest a change</a>` : ''}</p>
-<nav class="turn" aria-label="Next and previous page">${before ? `<a href="${before.url}" rel="prev"><small>Before this</small>${esc(before.title)}</a>` : '<span></span>'}${after ? `<a href="${after.url}" rel="next"><small>Next</small>${esc(after.title)}</a>` : ''}</nav></article></div>`;
+/** The menu of a section: a switch between sections, then the pages in groups. */
+const menu = (sections, section, p) => `<nav class="switch" aria-label="Sections">${sections.map(s => `<a href="/${s.id}/"${s === section ? ' aria-current="true"' : ''}>${icon(s.icon)}${esc(s.name)}</a>`).join('')}</nav>
+<nav aria-label="${esc(section.name)} pages">${section.groups.map(g => { const list = `<ul>${g.pages.map(x => `<li><a href="${x.url}"${x === p ? ' aria-current="page"' : ''}>${esc(x.title)}</a></li>`).join('')}</ul>`; return g.name ? `<details class="side-group" open><summary>${esc(g.name)}${icon('chevron')}</summary>${list}</details>` : `<div class="side-group">${list.replace('<ul>', '<ul class="root">')}</div>`; }).join('')}</nav>`;
+
+export function docPage(sections, section, p) {
+  const at = section.pages.indexOf(p), before = section.pages[at - 1], after = section.pages[at + 1], heads = p.headings.filter(h => h.level < 4), root = section.pages[0], first = p.html.indexOf('<h2'), cut = first < 0 ? p.html.length : first;
+  const list = heads.map(h => `<li${h.level > 2 ? ' class="deeper"' : ''}><a href="#${h.anchor}">${esc(h.text)}</a></li>`).join(''), show = heads.length > 1, crumbs = [['Home', '/'], [section.name, p === root ? null : `/${section.id}/`], ...(p === root ? [] : [...(p.group ? [[p.group]] : []), [p.title]])];
+  const edit = (cls, text = 'Edit this page') => p.edit ? `<a class="${cls}" href="${p.edit}" target="_blank" rel="noopener">${icon('edit')}<span>${text}</span><span class="sr"> on GitHub (opens in a new tab)</span></a>` : '';
+  const issue = `https://github.com/PorpoiseGC/gamecube.guide/issues/new?title=${encodeURIComponent(`${section.name}: ${p.title}`)}`;
+  return { menu: menu(sections, section, p), crumbs, body: `<div class="sheet"><div class="sheet-top"><nav class="crumbs" aria-label="Where you are"><ol>${crumbs.map(([name, url], i) => `<li>${url ? `<a href="${url}">${esc(name)}</a>` : `<span${i === crumbs.length - 1 ? ' aria-current="page"' : ''}>${esc(name)}</span>`}</li>`).join('')}</ol></nav>
+<div class="tools"><button type="button" class="tool" data-copy="${p.markdown}" hidden>${icon('copy', 'todo')}${icon('check', 'done')}<span>Copy page</span></button><a class="tool md" href="${p.markdown}">${icon('file')}<span>Markdown</span></a>${edit('tool edit')}</div></div>
+<div class="sheet-body${show ? '' : ' single'}"><main id="main"><article class="prose">${p.html.slice(0, cut)}
+${show ? `<details class="toc-small"><summary>On this page</summary><ul>${list}</ul></details>` : ''}${p.html.slice(cut)}</article>
+<div class="page-end">${edit('')}<a href="${issue}" target="_blank" rel="noopener">${icon('issue')}Report a problem<span class="sr"> on GitHub (opens in a new tab)</span></a><a href="${p.markdown}">${icon('file')}Read as Markdown</a></div>
+<nav class="turn" aria-label="Next and previous page">${before ? `<a href="${before.url}" rel="prev"><small>${icon('left')}Previous</small>${esc(before.title)}</a>` : ''}${after ? `<a href="${after.url}" rel="next"><small>Next${icon('right')}</small>${esc(after.title)}</a>` : ''}</nav></main>
+${show ? `<aside class="toc" aria-labelledby="toc-title"><h2 id="toc-title">On this page</h2><ul>${list}</ul><div class="toc-more">${edit('')}<a href="${issue}" target="_blank" rel="noopener">${icon('issue')}Report a problem<span class="sr"> on GitHub (opens in a new tab)</span></a></div></aside>` : ''}</div>` };
 }

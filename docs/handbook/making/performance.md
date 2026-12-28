@@ -10,7 +10,7 @@ A television on a 60 Hz signal shows about 60 pictures a second, so you have 16.
 | --- | --- | --- |
 | Time | 16.7 ms | 33.4 ms |
 | Processor steps, at 486 MHz | 8.1 million | 16.2 million |
-| Graphics chip steps, at 162 MHz | 2.7 million | 5.4 million |
+| Graphics chip steps, [at 162 MHz](https://www.gc-forever.com/yagcd/) | 2.7 million | 5.4 million |
 
 If you finish a little late, you usually have to wait for the next picture. A game that needs 17 ms then runs at 30 pictures a second, not 58. Leave some room.
 
@@ -18,7 +18,7 @@ The processor (CPU) and the graphics chip (GPU) can work at the same time. The s
 
 ## Measure first
 
-`gettime` reads a very fine clock. Include `ogc/lwp_watchdog.h`, and put it around the parts of a frame:
+[`gettime`](https://github.com/extremscorner/libogc2/blob/dfcb7e49de75c9dd3dd25a3d59a50e86ef437f9c/include/ogc/timesupp.h#L59) reads a very fine clock. Include `ogc/lwp_watchdog.h`, and put it around the parts of a frame:
 
 ```c
 u64 t0 = gettime();
@@ -35,19 +35,19 @@ u32 submit = ticks_to_microsecs(t2 - t1);
 u32 gpu    = ticks_to_microsecs(t3 - t2);
 ```
 
-`update` and `draw` stand for your own functions. `GX_DrawDone` waits until the graphics chip has finished, so `gpu` is the time it still needed after the processor was done.
+`update` and `draw` stand for your own functions. [`GX_DrawDone`](https://github.com/extremscorner/libogc2/blob/dfcb7e49de75c9dd3dd25a3d59a50e86ef437f9c/include/ogc/gx.h#L1774) waits until the graphics chip has finished, so `gpu` is the time it still needed after the processor was done.
 
 - If `gpu` is close to zero, the processor is the limit.
 - If `gpu` is large, the graphics chip is the limit.
 
-Do not include `VIDEO_WaitVSync` in the measurement. It only waits.
+Do not include [`VIDEO_WaitVSync`](https://github.com/extremscorner/libogc2/blob/dfcb7e49de75c9dd3dd25a3d59a50e86ef437f9c/include/ogc/video.h#L177) in the measurement. It only waits.
 
 > [!IMPORTANT]
-> Measure on a real console. Dolphin does not imitate the time that drawing or memory access takes, so its timings tell you nothing about the hardware.
+> Measure on a real console. [Dolphin does not imitate the time](https://github.com/dolphin-emu/dolphin/blob/master/Source/Core/VideoCommon/OpcodeDecoding.cpp) that drawing or memory access takes, so its timings tell you nothing about the hardware.
 
 ## Find the slow part of drawing
 
-If the graphics chip is the limit, make one change: draw the same scene into a quarter of the screen with `GX_SetViewport`.
+If the graphics chip is the limit, make one change: draw the same scene into a quarter of the screen with [`GX_SetViewport`](https://github.com/extremscorner/libogc2/blob/dfcb7e49de75c9dd3dd25a3d59a50e86ef437f9c/include/ogc/gx.h#L1838).
 
 - **It gets faster.** The cost is in filling pixels.
 - **It stays the same.** The cost is in the corners of your triangles, called vertices.
@@ -64,11 +64,11 @@ GX_DrawDone();
 GX_ReadGPMetric(&waiting, &total);
 ```
 
-If `waiting` is a large part of `total`, pixels are the likely limit. The counters are listed in libogc2's `gx.h`.
+If `waiting` is a large part of `total`, pixels are the likely limit. The counters are [listed in libogc2's `gx.h`](https://github.com/extremscorner/libogc2/blob/master/include/ogc/gx.h).
 
 ## Spend less on pixels
 
-In theory the graphics chip can fill 648 million pixels a second: four in each of its 162 million steps. By that figure one full layer of 640 by 480 pixels takes about 3% of a frame at 60 pictures a second. Real scenes get less, and we know of no published measurements that say how much less.
+In theory the graphics chip can fill [648 million pixels a second](https://www.copetti.org/writings/consoles/gamecube/): four in each of its 162 million steps. By that figure one full layer of 640 by 480 pixels takes about 3% of a frame at 60 pictures a second. Real scenes get less, and we know of no published measurements that say how much less.
 
 - Draw solid things from front to back, so that hidden pixels are skipped before they are textured. Draw the sky last.
 - Keep see-through effects small. Smoke that fills the screen adds a whole layer each time.
@@ -79,7 +79,7 @@ In theory the graphics chip can fill 648 million pixels a second: four in each o
 
 - **Record what does not change.** A display list is a stored set of drawing commands. The processor then sends one short command instead of every vertex.
 - **Use smaller numbers.** A vertex with a position, a normal (the direction a surface faces) and a texture coordinate takes 32 bytes as floats. With 16-bit positions and texture coordinates and 8-bit normals it takes 13.
-- **Use strips.** In a triangle strip, each new vertex makes another triangle. Separate triangles need three each.
+- **Use strips.** In a [triangle strip](https://en.wikipedia.org/wiki/Triangle_strip), each new vertex makes another triangle. Separate triangles need three each.
 - **Skip what is out of view.** Test a simple sphere around each object before you draw it.
 
 [Graphics](../hardware/graphics.md) describes the drawing functions.
@@ -88,8 +88,8 @@ In theory the graphics chip can fill 648 million pixels a second: four in each o
 
 Most settings are cheap to change, but these are not:
 
-- `GX_SetPixelFmt` empties the pixel pipeline.
-- `GX_InvalidateTexAll` clears the texture cache. Call it once or twice a frame, not for each picture you draw.
+- [`GX_SetPixelFmt`](https://github.com/extremscorner/libogc2/blob/dfcb7e49de75c9dd3dd25a3d59a50e86ef437f9c/include/ogc/gx.h#L3547) empties the pixel pipeline.
+- [`GX_InvalidateTexAll`](https://github.com/extremscorner/libogc2/blob/dfcb7e49de75c9dd3dd25a3d59a50e86ef437f9c/include/ogc/gx.h#L4277) clears the texture cache. Call it once or twice a frame, not for each picture you draw.
 - `GX_DrawDone` in the middle of a frame makes the processor wait.
 
 Group objects that share a texture and settings, and do not set what is already set.
@@ -97,8 +97,8 @@ Group objects that share a texture and settings, and do not set what is already 
 ## Spend less processor time
 
 - Avoid `sqrtf` in code that runs often. The processor has no square root instruction. To compare distances, compare their squares.
-- Use the matrix functions that come with the library. On this processor they use instructions that work on two floats at once.
-- Let the chips overlap. Call `GX_SetDrawDone`, work on the next frame, then call `GX_WaitDrawDone` before you show the picture. This adds a frame of delay, and you must not change data the graphics chip is still reading.
+- Use the [matrix functions that come with the library](https://github.com/extremscorner/libogc2/blob/master/include/ogc/gu.h). On this processor they use instructions that work on two floats at once.
+- Let the chips overlap. Call [`GX_SetDrawDone`](https://github.com/extremscorner/libogc2/blob/dfcb7e49de75c9dd3dd25a3d59a50e86ef437f9c/include/ogc/gx.h#L1670), work on the next frame, then call [`GX_WaitDrawDone`](https://github.com/extremscorner/libogc2/blob/dfcb7e49de75c9dd3dd25a3d59a50e86ef437f9c/include/ogc/gx.h#L1686) before you show the picture. This adds a frame of delay, and you must not change data the graphics chip is still reading.
 
 ## When it is still too slow
 

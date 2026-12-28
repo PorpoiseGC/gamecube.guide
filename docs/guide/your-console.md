@@ -9,13 +9,13 @@ Turn the console over and read the label. It says **DOL-001** or **DOL-101**.
 | | DOL-001 | DOL-101 |
 |---|---|---|
 | Serial Port 2, under the console | Yes, except on a few late ones | No |
-| Digital video port, on the back | Yes | No |
+| [Digital video port, on the back](https://www.gc-forever.com/wiki/index.php?title=GameCube_versions) | Yes | No |
 | Memory card slots and Serial Port 1 | Yes | Yes |
 
 Lift the covers under the console to see which ports yours has. What this changes:
 
-- **SD2SP2**, an SD card adapter that hides under the console, needs Serial Port 2. On a DOL-101, use an adapter for a memory card slot, or SD2SP1.
-- **HDMI adapters** that plug in without opening the console need the digital video port.
+- **[SD2SP2](https://github.com/Extrems/SD2SP2)**, an SD card adapter that hides under the console, needs Serial Port 2. On a DOL-101, use an adapter for a memory card slot, or [SD2SP1](https://github.com/silverstee1/SD2SP1).
+- [**HDMI adapters**](https://github.com/ikorb/gcvideo) that plug in without opening the console need the digital video port.
 
 ## Check that it works
 

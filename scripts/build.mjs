@@ -1,8 +1,10 @@
 // Writes the finished site to dist/. Pages work without JavaScript; the card tool is added on top.
-import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process'; import { createHash } from 'node:crypto';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { docPage, readSection, render } from './docs.mjs';
+import { docPage, outward, readSection, render } from './docs.mjs';
+import { icon } from './icons.mjs';
 import { recipe, QUESTIONS, DEFAULTS, applies } from '../src/card/recipes.js';
 
 const root = fileURLToPath(new URL('..', import.meta.url)), dist = join(root, 'dist'), files = join(root, '.cache/files');
@@ -13,20 +15,37 @@ const kb = (n) => n < 1024 ? `${n} bytes` : n < 1048576 ? `${Math.round(n / 1024
 const write = (path, text) => { const to = join(dist, path); mkdirSync(dirname(to), { recursive: true }); writeFileSync(to, text); };
 
 rmSync(dist, { recursive: true, force: true }); mkdirSync(dist, { recursive: true });
-cpSync(join(root, 'src/assets'), dist, { recursive: true }); cpSync(join(root, 'src/card'), join(dist, 'card'), { recursive: true }); cpSync(files, join(dist, 'files'), { recursive: true });
+cpSync(join(root, 'src/assets'), dist, { recursive: true });
+// Styles, scripts and fonts go in a folder named after their contents, so a saved copy is never out of date.
+const fonts = join(root, 'node_modules/@fontsource-variable'), shared = Object.fromEntries([...readdirSync(join(root, 'src/site')).sort().map(f => [f, join(root, 'src/site', f)]), ['geist.woff2', join(fonts, 'geist/files/geist-latin-wght-normal.woff2')], ['geist-mono.woff2', join(fonts, 'geist-mono/files/geist-mono-latin-wght-normal.woff2')]]);
+const hash = createHash('sha256'); for (const [f, from] of Object.entries(shared)) hash.update(f).update(readFileSync(from)); const assets = `/a-${hash.digest('hex').slice(0, 10)}`; mkdirSync(join(dist, assets)); for (const [f, from] of Object.entries(shared)) cpSync(from, join(dist, assets, f));
+cpSync(join(fonts, 'geist/LICENSE'), join(dist, 'fonts/geist-licence.txt'));
+ cpSync(join(root, 'src/card'), join(dist, 'card'), { recursive: true }); cpSync(files, join(dist, 'files'), { recursive: true });
 
 // What the tool may fetch, with the checksum it must have.
 const manifest = {}; for (const [id, s] of Object.entries(sources)) for (const [path, t] of Object.entries(s.take)) manifest[path] = { source: id, sha256: t.sha256, size: statSync(join(files, path)).size };
 write('files/manifest.json', JSON.stringify({ files: manifest, sources: Object.fromEntries(Object.entries(sources).map(([id, { name, version, licence, licenceFile, source }]) => [id, { name, version, licence, licenceFile, source }])) }));
 
+// The bar and the menu for small screens, on every page.
+const LINKS = [['/explore/', 'Explore', 'cube'], ['/guide/', 'Guide', 'compass'], ['/handbook/', 'Handbook', 'book'], ['/card/', 'Prepare a card', 'card']], CODE = 'https://github.com/PorpoiseGC/gamecube.guide';
+const THEME = `<div class="theme" role="group" aria-label="Colours" hidden>${[['light', 'sun', 'Light'], ['system', 'system', 'Same as the system'], ['dark', 'moon', 'Dark']].map(([t, i, say]) => `<button type="button" data-set-theme="${t}" aria-pressed="false" aria-label="${say}" title="${say}">${icon(i)}</button>`).join('')}</div>`;
+const links = (path) => LINKS.map(([to, name]) => `<a href="${to}"${path.startsWith(to) ? ` aria-current="${path === to ? 'page' : 'true'}"` : ''}>${name}</a>`).join('');
+const bar = (path) => `<header class="bar"><a class="brand" href="/"><img src="/icon.svg" width="27" height="27" alt=""><span>gamecube<span>.guide</span></span></a><nav class="bar-links" aria-label="Main">${links(path)}</nav><button type="button" class="find" data-search hidden aria-keyshortcuts="Meta+K Control+K">${icon('search')}<span>Search</span><kbd class="key" aria-hidden="true">⌘K</kbd></button>${THEME}<button type="button" class="square menu-button" popovertarget="drawer" aria-label="Menu">${icon('menu')}</button></header>`;
+const drawer = (path, more = '') => `<div class="drawer" id="drawer" popover><div class="drawer-top"><div class="drawer-head">${THEME}<button type="button" class="square" popovertarget="drawer" popovertargetaction="hide" aria-label="Close the menu">${icon('close')}</button></div><nav aria-label="Main, in the menu">${links(path)}</nav></div>${more}</div>`;
+const SEARCH = `<dialog id="search" aria-label="Search"><form><div class="search-top">${icon('search')}<input id="search-field" type="search" autocomplete="off" spellcheck="false" placeholder="Search the guide and the handbook" aria-label="Search the site"><button type="button" class="key" data-close aria-label="Close search">Esc</button></div><p role="status"></p><ul></ul><div class="search-foot" aria-hidden="true"><span><kbd class="key">↑</kbd><kbd class="key">↓</kbd> move</span><span><kbd class="key">↵</kbd> open</span></div></form></dialog>`;
+const HEAD = `<script src="${assets}/theme.js"></script>\n<link rel="preload" href="${assets}/geist.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="${assets}/bar.css">\n<script type="module" src="${assets}/site.js"></script>`;
+const FOOT = `<p>Not connected with Nintendo. GameCube and Wii are Nintendo’s names. We do not host games or anything of Nintendo’s.</p>`, FOOTER = `<footer class="foot"><div class="wide">${FOOT}<nav aria-label="More"><a href="/about/">How this site is made</a><a href="/files/">Files and credits</a><a href="${CODE}">Source code</a></nav></div></footer>`;
+
 const layout = readFileSync(join(root, 'src/pages/layout.html'), 'utf8');
+const fillIcons = (html) => html.replace(/\{\{i:(\w+)\}\}/g, (_, n) => icon(n));
 const page = (path, name, extra = {}) => {
-  const raw = extra.raw ?? readFileSync(join(root, `src/pages/${name}.html`), 'utf8'), [, head, body] = raw.match(/^<!--([\s\S]*?)-->\n([\s\S]*)$/), meta = Object.fromEntries(head.trim().split('\n').map(l => l.trim().split(/:\s(.*)/s).slice(0, 2)));
-  const fill = { ...meta, head: '', path: path.replace(/index\.html$/, ''), ...extra, body: extra.content ?? body.replace(/\{\{(\w+)\}\}/g, (_, k) => extra[k] ?? '') };
+  const raw = extra.raw ?? readFileSync(join(root, `src/pages/${name}.html`), 'utf8'), [, head, body] = raw.match(/^<!--([\s\S]*?)-->\n([\s\S]*)$/), meta = Object.fromEntries(head.trim().split('\n').map(l => l.trim().split(/:\s(.*)/s).slice(0, 2))), url = `/${path.replace(/index\.html$/, '')}`;
+  const inner = outward(fillIcons(body.replace(/\{\{(\w+)\}\}/g, (_, k) => extra[k] ?? '')));
+  const fill = { ...meta, head: '', ...extra, path: url, assets, headShared: HEAD, bar: bar(url), search: SEARCH, body: extra.doc ? `<div class="docs">${drawer(url, extra.doc.menu)}${extra.doc.body}<div class="docs-foot">${FOOT.replace('</p>', ` <a href="/about/">How this site is made</a>. <a href="/files/">Files and credits</a>.</p>`)}</div></div></div>` : `${drawer(url)}<main id="main" class="wide${name === 'home' ? '' : ' plain-page'}">${inner}</main>${outward(FOOTER)}` };
   write(path, layout.replace(/\{\{(\w+)\}\}/g, (_, k) => k === 'title' || k === 'description' ? esc(fill[k]) : fill[k] ?? ''));
 };
 
-const steps = (r) => `<ol>${r.steps.map(s => `<li>${s}</li>`).join('')}</ol>${r.notes.length ? `<ul class="notes">${r.notes.map(s => `<li>${s}</li>`).join('')}</ul>` : ''}<p class="tried">${r.tried}</p>`;
+const steps = (r) => `<ol class="steps">${r.steps.map(s => `<li>${s}</li>`).join('')}</ol>${r.notes.length ? `<ul class="notes">${r.notes.map(s => `<li>${s}</li>`).join('')}</ul>` : ''}<p class="tried">${r.tried}</p>`;
 const byHand = [['A GameCube with a PicoLoader, PicoBoot or other chip', {}], ['A GameCube started from a game save', { start: 'save' }], ['A Wii that writes the Melee save, with an SD card for the GameCube too', { card: 'wii' }], ['A Wii that writes the Melee save, with no SD card for the GameCube', { card: 'wii', boot: 'memory' }], ['A Wii without the Homebrew Channel', { card: 'wii', hbc: 'no' }]]
   .map(([name, a]) => { const r = recipe({ ...DEFAULTS, ...a }); return `<details><summary>${name}</summary><h3>Files</h3><ul class="files">${r.files.map(f => { const n = r.needs.find(x => x.id === f.need); return `<li><code>${f.path}</code> <span>${f.file ? `<a href="/files/${f.file}" download="${f.path.split('/').pop()}">Download</a>` : `<code>${f.entry}</code> from <a href="${n.url || n.about}">${esc(n.name)}</a>`}</span></li>`; }).join('')}</ul><h3>Then</h3>${steps(r)}</details>`; }).join('\n');
 
@@ -44,15 +63,35 @@ page('404.html', '404', { head: '<meta name="robots" content="noindex">' });
 
 // The written parts. Each section is a folder of Markdown with a toc.yaml.
 const sections = JSON.parse(readFileSync(join(root, 'data/sections.json'))).filter(s => existsSync(join(root, s.dir, 'toc.yaml'))).map(s => readSection({ ...s, dir: join(root, s.dir) }));
-const problems = render(sections, new Set(['/', '/card/', '/files/', '/about/', ...Object.keys(manifest).map(f => '/files/' + f)])), search = [];
+const problems = render(sections, new Set(['/', '/explore/', '/card/', '/files/', '/about/', ...Object.keys(manifest).map(f => '/files/' + f)])), search = [];
 for (const s of sections) for (const p of s.pages) {
   const home = p === s.pages[0] && !p.group;
-  page(p.url.slice(1) + 'index.html', '', { raw: `<!--\ntitle: ${home ? s.name : p.title + ': ' + s.name}, gamecube.guide\ndescription: ${p.summary.replaceAll('-->', '').slice(0, 200)}\n-->\n`, doc: true, content: docPage(s, p) });
-  write(p.url.slice(1) + 'page.md', p.source); search.push({ u: p.url, t: p.h1 || p.title, s: s.name, h: p.headings.map(h => [h.text, h.anchor]), x: p.text });
+  page(p.url.slice(1) + 'index.html', '', { raw: `<!--\ntitle: ${home ? s.name : p.title + ': ' + s.name}, gamecube.guide\ndescription: ${p.summary.replaceAll('-->', '').slice(0, 200)}\n-->\n`, doc: docPage(sections, s, p), head: `<link rel="alternate" type="text/markdown" href="${p.markdown}" title="This page as Markdown">\n<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: docPage(sections, s, p).crumbs.map(([name, url], i) => ({ '@type': 'ListItem', position: i + 1, name, ...(url ? { item: 'https://gamecube.guide' + url } : {}) })) }).replaceAll('<', '\\u003c')}</script>` });
+  write(p.markdown.slice(1), p.plain); search.push({ u: p.url, t: p.h1 || p.title, s: s.name, h: p.headings.map(h => [h.text, h.anchor]), x: p.text });
 }
+search.push({ u: '/explore/', t: 'Cubeaway: take a GameCube apart in 3D', s: 'Tools', h: [], x: 'A 3D GameCube in your browser. Undo the screws, lift out the parts, look at the motherboard, disc drive, controllers and memory cards, and follow a PicoLoader install step by step.' });
 search.push({ u: '/card/', t: 'Prepare an SD card', s: 'Tools', h: [], x: 'Put Swiss on an SD card for a GameCube, SD2SP2, GC2SD, SD Gecko or PicoLoader, or prepare a Wii card that writes GameCube memory cards.' });
 write('search.json', JSON.stringify(search));
-write('llms.txt', `# gamecube.guide\n\n> Guides and tools for running your own software on a Nintendo GameCube. Every page is also available as Markdown.\n\n${sections.map(s => `## ${s.name}\n\n${s.pages.map(p => `- [${p.title}](https://gamecube.guide${p.url}page.md): ${p.summary}`).join('\n')}`).join('\n\n')}\n`);
-write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['/', '/card/', '/files/', '/about/', ...sections.flatMap(s => s.pages.map(p => p.url))].map(u => `<url><loc>https://gamecube.guide${u}</loc></url>`).join('')}</urlset>\n`);
+write('llms.txt', `# gamecube.guide\n\n> Guides and tools for running your own software on a Nintendo GameCube. Every page of the Guide and the Handbook is also Markdown: ask for it with the header Accept: text/markdown, or use the addresses below.\n\n${sections.map(s => `## ${s.name}\n\n${s.pages.map(p => `- [${p.title}](https://gamecube.guide${p.markdown}): ${p.summary}`).join('\n')}`).join('\n\n')}\n`);
+write('robots.txt', 'User-agent: *\nAllow: /\n\nSitemap: https://gamecube.guide/sitemap.xml\n');
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['/', '/explore/', '/explore/credits/', '/card/', '/files/', '/about/', ...sections.flatMap(s => s.pages.map(p => p.url))].map(u => `<url><loc>https://gamecube.guide${u}</loc></url>`).join('')}</urlset>\n`);
+// Cubeaway, under the same bar. It comes from its own repo and is built for this address.
+const viewer = process.env.CUBEAWAY || join(root, '.cache/cubeaway'), explore = join(dist, 'explore'), frame = join(root, '.cache/frame.json');
+if (!existsSync(join(viewer, 'web/node_modules/three'))) { console.error('Cubeaway is missing. Run "npm run fetch", or set CUBEAWAY to a copy with its packages installed.'); process.exit(1); }
+writeFileSync(frame, JSON.stringify({ head: `\n${HEAD}\n<link rel="stylesheet" href="${assets}/explore.css">`, top: `${bar('/explore/')}\n${drawer('/explore/')}\n${SEARCH}`, keep: ['/icon.svg', '/search.json', ...Object.keys(shared).filter(f => f !== 'site.css').map(f => `${assets}/${f}`)] }));
+execFileSync(process.execPath, [join(viewer, 'web/tools/build-site.mjs'), '--out', explore, '--base', '/explore/', '--frame', frame], { stdio: ['ignore', 'ignore', 'inherit'] });
+cpSync(join(root, 'src/explore'), explore, { recursive: true });
+const { script } = JSON.parse(readFileSync(join(explore, 'viewer.json'))); rmSync(join(explore, 'viewer.json'));
+writeFileSync(join(dist, '_headers'), readFileSync(join(dist, '_headers'), 'utf8').trimEnd() + `
+  Cache-Control: public, max-age=0, must-revalidate
+
+/explore/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'none'; script-src 'self' '${script}'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'
+
+/a-*
+  ! Cache-Control
+  Cache-Control: public, max-age=300, must-revalidate
+`);
 if (problems.length) { console.error(problems.join('\n')); if (!process.env.DRAFT) process.exit(1); }
 console.log('Built dist/');

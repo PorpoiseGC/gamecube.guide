@@ -1,4 +1,4 @@
 [
-  { "id": "guide", "name": "Guide", "dir": "docs/guide", "edit": "https://github.com/PorpoiseGC/gamecube.guide/edit/main/docs/guide" },
-  { "id": "handbook", "name": "Handbook", "dir": "docs/handbook", "edit": "https://github.com/PorpoiseGC/gamecube.guide/edit/main/docs/handbook" }
+  { "id": "guide", "name": "Guide", "icon": "compass", "dir": "docs/guide", "edit": "https://github.com/PorpoiseGC/gamecube.guide/edit/main/docs/guide" },
+  { "id": "handbook", "name": "Handbook", "icon": "book", "dir": "docs/handbook", "edit": "https://github.com/PorpoiseGC/gamecube.guide/edit/main/docs/handbook" }
 ]

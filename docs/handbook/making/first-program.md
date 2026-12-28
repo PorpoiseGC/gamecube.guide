@@ -105,29 +105,29 @@ output ... hello-cube.dol
 
 ## Run it
 
-In Dolphin, choose **Open** and pick `hello-cube.dol`. Press the button you have mapped to START, and emulation stops. [Testing in Dolphin](emulator.md) shows how to do this from the command line.
+In [Dolphin](https://dolphin-emu.org), choose **Open** and pick `hello-cube.dol`. Press the button you have mapped to START, and emulation stops. [Testing in Dolphin](emulator.md) shows how to do this from the command line.
 
-On a console, copy the DOL file to an SD card and start it from Swiss. The Guide has [the steps](/guide/first-program/).
+On a console, copy the DOL file to an SD card and start it from [Swiss](https://github.com/emukidid/swiss-gc). The Guide has [the steps](/guide/first-program/).
 
 ## What the code does
 
-**Drivers.** `VIDEO_Init` and `PAD_Init` start the video and controller code. "Pad" is the old name for a controller, and you will see it everywhere.
+**Drivers.** [`VIDEO_Init`](https://github.com/extremscorner/libogc2/blob/dfcb7e49de75c9dd3dd25a3d59a50e86ef437f9c/include/ogc/video.h#L63) and [`PAD_Init`](https://github.com/extremscorner/libogc2/blob/dfcb7e49de75c9dd3dd25a3d59a50e86ef437f9c/include/ogc/pad.h#L123) start the video and controller code. "Pad" is the old name for a controller, and you will see it everywhere.
 
-**The picture.** `VIDEO_GetPreferredMode` describes a picture that suits the console's settings and cable: its size, and whether it runs at 50 or 60 Hz. `SYS_AllocateFramebuffer` sets aside memory for one such picture. That memory is called the framebuffer. The video hardware reads it again and again and sends it to the television.
+**The picture.** [`VIDEO_GetPreferredMode`](https://github.com/extremscorner/libogc2/blob/dfcb7e49de75c9dd3dd25a3d59a50e86ef437f9c/include/ogc/video.h#L243) describes a picture that suits the console's settings and cable: its size, and whether it runs at 50 or 60 Hz. [`SYS_AllocateFramebuffer`](https://github.com/extremscorner/libogc2/blob/dfcb7e49de75c9dd3dd25a3d59a50e86ef437f9c/include/ogc/system.h#L327) sets aside memory for one such picture. That memory is called the framebuffer. The video hardware reads it again and again and sends it to the television.
 
-**`MEM_K0_TO_K1`.** The processor keeps recent writes in a small, fast memory of its own, called the cache. The video hardware cannot see the cache, so text could sit there and never appear. This macro gives you a second address for the same memory that goes around the cache.
+**[`MEM_K0_TO_K1`](https://github.com/extremscorner/libogc2/blob/dfcb7e49de75c9dd3dd25a3d59a50e86ef437f9c/include/ogc/system.h#L172).** The processor keeps recent writes in a small, fast memory of its own, called the cache. The video hardware cannot see the cache, so text could sit there and never appear. This macro gives you a second address for the same memory that goes around the cache.
 
-**The text.** `CON_Init` makes `printf` draw letters into the framebuffer. The numbers are the left and top edges, the width and height, and the length of one row in bytes. It clears only its own area, so the program paints the whole picture black first.
+**The text.** [`CON_Init`](https://github.com/extremscorner/libogc2/blob/dfcb7e49de75c9dd3dd25a3d59a50e86ef437f9c/include/ogc/consol.h#L21) makes `printf` draw letters into the framebuffer. The numbers are the left and top edges, the width and height, and the length of one row in bytes. It clears only its own area, so the program paints the whole picture black first.
 
-**Switching it on.** `VIDEO_Configure` and the two lines after it only prepare settings. `VIDEO_Flush` makes them take effect at the next picture, and `VIDEO_WaitVSync` waits for that moment.
+**Switching it on.** [`VIDEO_Configure`](https://github.com/extremscorner/libogc2/blob/dfcb7e49de75c9dd3dd25a3d59a50e86ef437f9c/include/ogc/video.h#L148) and the two lines after it only prepare settings. [`VIDEO_Flush`](https://github.com/extremscorner/libogc2/blob/dfcb7e49de75c9dd3dd25a3d59a50e86ef437f9c/include/ogc/video.h#L72) makes them take effect at the next picture, and [`VIDEO_WaitVSync`](https://github.com/extremscorner/libogc2/blob/dfcb7e49de75c9dd3dd25a3d59a50e86ef437f9c/include/ogc/video.h#L177) waits for that moment.
 
-**The loop.** There are no events. Once per picture you call `PAD_ScanPads`, then ask what changed. `PAD_ButtonsDown(0)` gives the buttons that were pressed since the last scan on the first controller. `SYS_MainLoop` becomes false when someone presses the console's reset button.
+**The loop.** There are no events. Once per picture you call [`PAD_ScanPads`](https://github.com/extremscorner/libogc2/blob/dfcb7e49de75c9dd3dd25a3d59a50e86ef437f9c/include/ogc/pad.h#L140), then ask what changed. `PAD_ButtonsDown(0)` gives the buttons that were pressed since the last scan on the first controller. [`SYS_MainLoop`](https://github.com/extremscorner/libogc2/blob/dfcb7e49de75c9dd3dd25a3d59a50e86ef437f9c/include/ogc/system.h#L304) becomes false when someone presses the console's reset button.
 
-**Leaving.** `exit(0)` returns to the program that started yours, such as Swiss, if it left a way back in memory. If not, the console resets.
+**Leaving.** [`exit(0)`](https://github.com/extremscorner/libogc2/blob/master/libogc/system.c) returns to the program that started yours, such as Swiss, if it left a way back in memory. If not, the console resets.
 
 ## What the Makefile does
 
-The included file, `gamecube_rules`, comes with libogc2. It knows how to run the compiler and how to turn an ELF into a DOL. Your part only names things:
+The included file, [`gamecube_rules`](https://github.com/extremscorner/libogc2/blob/master/gamecube_rules), comes with [libogc2](https://github.com/extremscorner/libogc2). It knows how to run the compiler and how to turn an ELF into a DOL. Your part only names things:
 
 - `TARGET` is the name of the output files.
 - `SOURCES` finds every `.c` file in `source`. Add a file there and it is built too.
