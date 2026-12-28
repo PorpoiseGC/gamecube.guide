@@ -6,6 +6,7 @@ import { dirname, join, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
 import { readZip } from '../src/card/zip.js';
+import { homeOf } from './docs.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url)), cache = join(root, '.cache'), out = join(cache, 'files');
 const sources = JSON.parse(readFileSync(join(root, 'data/sources.json')));
@@ -22,7 +23,7 @@ async function cubeaway() {
 }
 const viewer = process.env.CUBEAWAY ? null : cubeaway();
 
-// The docs and a few pictures of our own projects, at the commit named in data/projects.json: from the folder beside this one if it has that commit, or else from GitHub. Porpoise's sample programs have a repo of their own, and their files are put beside its docs.
+// The docs and a few pictures of our own projects, at the commit named in data/projects.json: from the folder beside this one if it has that commit, or else from GitHub. Porpoise's sample programs live in other repos, listed under `samples`, and their files are put beside its docs.
 for (const p of JSON.parse(readFileSync(join(root, 'data/projects.json')))) {
   const to = join(cache, 'projects', p.id); rmSync(to, { recursive: true, force: true }); mkdirSync(to, { recursive: true });
   const from = ({ repo, local, commit }) => {
@@ -30,11 +31,11 @@ for (const p of JSON.parse(readFileSync(join(root, 'data/projects.json')))) {
     if (!has(dir)) { dir = join(cache, 'projects', `${repo.split('/').pop()}.git`); if (!has(dir)) { rmSync(dir, { recursive: true, force: true }); execFileSync('git', ['clone', '--quiet', '--bare', repo, dir], { stdio: 'inherit' }); } }
     return (paths) => paths.length && execFileSync('tar', ['-x', '-C', to], { input: execFileSync('git', ['-C', dir, 'archive', commit, ...paths], { maxBuffer: 1 << 28 }) });
   };
-  const own = from(p), samples = p.samples && from(p.samples), isSample = (f) => samples && f.startsWith(p.samples.folder), take = (paths) => { own(paths.filter(f => !isSample(f))); if (samples) samples(paths.filter(isSample)); };
+  const homes = [p, ...(p.samples || [])].map(h => ({ h, get: from(h) })), take = (paths) => { for (const { h, get } of homes) get(paths.filter(f => homeOf(p, f) === h)); };
   const listed = YAML.parse(readFileSync(join(root, 'src/projects', p.id, 'toc.yaml'), 'utf8')).files || {}; take([...new Set(['README.md', 'docs', ...Object.values(listed).filter(f => !f.startsWith('docs/')), ...Object.values(p.pictures)])]);
   // Pages may show pictures from elsewhere in the repo.
   const shown = readdirSync(to, { recursive: true }).filter(f => f.endsWith('.md')).flatMap(f => [...readFileSync(join(to, f), 'utf8').matchAll(/!\[[^\]]*\]\((?!https?:)([^)\s]+)\)/g)].map(m => posix.join(posix.dirname(f), m[1]))).filter(f => !f.startsWith('..') && !existsSync(join(to, f))); if (shown.length) take([...new Set(shown)]);
-  writeFileSync(join(to, '.commit'), [p.commit, p.samples?.commit].join(' ')); console.log(`${p.name}: docs ready at ${p.commit.slice(0, 7)}`);
+  writeFileSync(join(to, '.commit'), [p.commit, ...(p.samples || []).map(s => s.commit)].join(' ')); console.log(`${p.name}: docs ready at ${p.commit.slice(0, 7)}`);
 }
 
 rmSync(out, { recursive: true, force: true }); mkdirSync(cache, { recursive: true });

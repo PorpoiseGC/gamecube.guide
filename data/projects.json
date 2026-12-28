@@ -1,7 +1,10 @@
 [
   {
-    "id": "porpoise", "name": "Porpoise", "icon": "wave", "shareAlt": "Porpoise, with a porpoise that looks out of the water", "repo": "https://github.com/PorpoiseGC/framework", "local": "../framework", "commit": "9c2920ff95228dbada05942e14a1774f3ac065d2", "date": "2026-12-28",
-    "samples": { "repo": "https://github.com/PorpoiseGC/porpoise-samples", "local": "../porpoise-samples", "commit": "7b5a5fb5a8a475bf9e8c5bdfe3558e7c6674edca", "folder": "games/" },
+    "id": "porpoise", "name": "Porpoise", "icon": "wave", "shareAlt": "Porpoise, with a porpoise that looks out of the water", "repo": "https://github.com/PorpoiseGC/framework", "local": "../framework", "commit": "95153058d41bd6b65092348caaa2cfd80eec35b2", "date": "2026-12-28",
+    "samples": [
+      { "repo": "https://github.com/PorpoiseGC/porpoise-samples", "local": "../porpoise-samples", "commit": "206a259f86b9efe8db5ae69724efc22bb2a745a8", "folder": "games/" },
+      { "repo": "https://github.com/PorpoiseGC/cubeaway", "local": "../cubeaway", "commit": "47db20408b6bf7f79d0ce23c6c84b9f5980f56c3", "folder": "console-rust/" }
+    ],
     "note": "Porpoise is an early preview, and it needs a Mac. It has run in the Dolphin emulator, not yet on a real GameCube.",
     "pictures": {
       "star-catcher.png": "games/star-catcher/flows/approved/looks/later.png",
@@ -12,7 +15,7 @@
       "pinball.png": "games/pinball/flows/approved/looks/ready.png",
       "number-puzzles.png": "games/number-puzzles/flows/approved/looks/some-squares.png",
       "music-player.png": "games/music-player/flows/approved/looks/card.png",
-      "cubeaway.png": "games/console-explorer/flows/approved/look_open/open.png",
+      "cubeaway.png": "console-rust/flows/approved/look_open/open.png",
       "card-manager.png": "games/card-manager/flows/approved/looks/slot-a.png",
       "elements.png": "games/elements/flows/approved/looks/values.png",
       "controller-tester.png": "games/controller-tester/flows/approved/looks/more-work.png"

@@ -19,10 +19,13 @@ const colour = (code, name) => { const lang = name === 'blade' ? 'html' : name; 
 /** A framed piece of code, for the pages that are not Markdown. */
 export const codeBlock = (lang, code) => `<div class="code"><div class="code-top"><span>${LANGUAGES[lang] || lang}</span></div><pre tabindex="0"><code>${colour(code, lang) || esc(code)}</code></pre></div>`;
 
+/** The repo that a file of a project comes from: its own, or one of those with its sample programs. */
+export const homeOf = (project, file) => project.samples?.find(s => file.startsWith(s.folder)) || project;
+
 /** Reads a section. Returns its pages in reading order, and a list of anything wrong with it. */
 export function readSection({ id, name, icon, dir, edit, project, toc: tocFile = join(dir, 'toc.yaml') }) {
   const toc = YAML.parse(readFileSync(tocFile, 'utf8')), pages = [], problems = [], groups = [];
-  const add = (path, title, group) => { const inRepo = toc.files?.[path] || (project ? `docs/${path}.md` : `${path}.md`), file = join(dir, inRepo); if (!existsSync(file)) return problems.push(`${id}: ${path}.md is in toc.yaml but does not exist`); const p = { path, title, group, file, section: id, url: path === toc.rootPage ? `/${id}/` : `/${id}/${path}/`, inRepo, project, markdown: `/${id}/${path}.md`, source: readFileSync(file, 'utf8'), edit: edit && `${project?.samples && inRepo.startsWith(project.samples.folder) ? `${project.samples.repo}/edit/main` : edit}/${inRepo}` };
+  const add = (path, title, group) => { const inRepo = toc.files?.[path] || (project ? `docs/${path}.md` : `${path}.md`), file = join(dir, inRepo); if (!existsSync(file)) return problems.push(`${id}: ${path}.md is in toc.yaml but does not exist`); const p = { path, title, group, file, section: id, url: path === toc.rootPage ? `/${id}/` : `/${id}/${path}/`, inRepo, project, markdown: `/${id}/${path}.md`, source: readFileSync(file, 'utf8'), edit: edit && `${project && homeOf(project, inRepo) !== project ? `${homeOf(project, inRepo).repo}/edit/main` : edit}/${inRepo}` };
     p.source = p.source.replace(/^<picture>[\s\S]*?<\/picture>\n+/, ''); // the logo on top of a README: every page here has one already
     if (toc.headings?.[path]) p.source = p.source.replace(/^# .*/, `# ${toc.headings[path]}`); p.source = p.source.replace(/^(```\w+),\S*$/gm, '$1');
     const made = p.source.match(/^<!-- Made by (\S+)[^>]*-->\n+/); if (made) { p.source = p.source.slice(made[0].length); p.made = p.source.match(/^From \[`([^`]+)`\]/m)?.[1] || made[1]; if (edit) p.edit = `${edit}/${p.made}`; } // made from code, so that is the place to change it
@@ -50,10 +53,10 @@ export function render(sections, known) {
       if (t.type === 'blockquote_open') { const m = tokens[i + 2]?.content?.match(/^\[!(\w+)\]\n?/); if (m && CALLOUTS[m[1]]) { t.attrSet('class', `callout ${m[1].toLowerCase()}`); const inline = tokens[i + 2]; inline.children.splice(0, inline.children[1]?.type === 'softbreak' ? 2 : 1, Object.assign(new t.constructor('html_inline', '', 0), { content: `${icon(CALLOUTS[m[1]][1])}<b class="kind">${CALLOUTS[m[1]][0]}</b> ` })); } }
       if (t.type === 'table_open') t.attrSet('class', 'table');
       for (const c of t.children || []) {
-        if (c.type === 'link_open') { let href = c.attrGet('href'); const s = p.project?.samples, sample = s && href.startsWith(`${s.repo}/tree/main/`) && all.get(`${p.section}/${href.slice(`${s.repo}/tree/main/`.length)}/README.md`); if (sample) { whole.set(href, SITE + sample.markdown); c.attrSet('href', sample.url); p.links.push([sample.url]); continue; } // the samples have pages here
+        if (c.type === 'link_open') { let href = c.attrGet('href'); const s = p.project?.samples?.find(s => href.startsWith(`${s.repo}/tree/main/${s.folder}`)), sample = s && all.get(`${p.section}/${href.slice(`${s.repo}/tree/main/`.length)}/README.md`); if (sample) { whole.set(href, SITE + sample.markdown); c.attrSet('href', sample.url); p.links.push([sample.url]); continue; } // the samples have pages here
           if (/^(https?:|mailto:)/.test(href)) continue; const [path, hash] = href.split('#'); let to = path ? path.startsWith('/') ? path : null : p.url;
           if (to === null) { const at = posix.join(dirname(p.inRepo), path), target = all.get(`${p.section}/${at}`) || all.get(`${p.section}/${at}.md`); if (!target && p.project) { // a file of the project that is not a page here
-              const s = p.project.samples, home = s && at.startsWith(s.folder) ? s : p.project, file = `${home.repo}/${/\.\w+$/.test(at) ? 'blob' : 'tree'}/${home.commit}/${at}`; whole.set(href, file); c.attrSet('href', file); continue; }
+              const own = homeOf(p.project, p.inRepo), home = own === p.project ? homeOf(p.project, at) : own, file = `${home.repo}/${/\.\w+$/.test(at) ? 'blob' : 'tree'}/${home.commit}/${at}`; whole.set(href, file); c.attrSet('href', file); continue; }
             if (!target) { problems.push(`${p.section}/${p.path}: link to ${href} goes nowhere`); continue; } to = target.url; }
           whole.set(href, SITE + (urls.get(to)?.markdown || to) + (hash ? '#' + hash : '')); c.attrSet('href', to + (hash ? '#' + hash : '')); if (to === p.url && hash) c.attrSet('href', '#' + hash); p.links.push([to.split('?')[0], hash]); }
         if (c.type === 'image' && !c.content.trim()) problems.push(`${p.section}/${p.path}: a picture has no description`);

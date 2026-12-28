@@ -10,7 +10,7 @@ files:
     samples/maze-shooter: games/maze-shooter/README.md
     samples/comet-courier: games/comet-courier/README.md
     samples/number-puzzles: games/number-puzzles/README.md
-    samples/cubeaway: games/console-explorer/README.md
+    samples/cubeaway: console-rust/README.md
     samples/music-player: games/music-player/README.md
     samples/card-manager: games/card-manager/README.md
     samples/controller-tester: games/controller-tester/README.md
