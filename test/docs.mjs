@@ -1,10 +1,12 @@
 // Opens every page in Chrome: errors, sideways scrolling, links to parts of pages, search, colours, the menu, the Markdown copies and Cubeaway. Run: node test/docs.mjs
 import { spawn } from 'node:child_process'; import { mkdirSync, readFileSync } from 'node:fs'; import { createServer } from 'node:net'; import { chromium } from 'playwright-core';
 const root = new URL('..', import.meta.url).pathname, port = await new Promise(r => { const s = createServer().listen(0, '127.0.0.1', () => { const { port } = s.address(); s.close(() => r(port)); }); }), at = `http://localhost:${port}`, bad = [];
-const server = spawn(process.execPath, ['scripts/serve.mjs'], { cwd: root, env: { ...process.env, PORT: port }, stdio: ['ignore', 'ignore', 'inherit'] }); mkdirSync(root + 'test/shots', { recursive: true });
+const server = spawn(process.execPath, ['scripts/serve.mjs'], { cwd: root, env: { ...process.env, PORT: port, COUNT: 1 }, stdio: ['ignore', 'ignore', 'inherit'] }); mkdirSync(root + 'test/shots', { recursive: true });
 try {
   for (let i = 0; i < 100; i++) { if (server.exitCode !== null) throw new Error('The site did not build.'); try { await fetch(at); break; } catch { await new Promise(r => setTimeout(r, 100)); } }
   const wrong = (ok, say) => { if (!ok) bad.push(say); }, browser = await chromium.launch({ channel: 'chrome', args: process.platform === 'darwin' ? ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] : ['--enable-unsafe-swiftshader'] }), urls = ['/', '/files/', '/about/', ...JSON.parse(readFileSync(root + 'dist/search.json')).map(p => p.u).filter(u => u !== '/explore/')], ids = new Map();
+  const counted = new Set(), newContext = browser.newContext.bind(browser); // the tests see the counting script but never reach Fathom
+  browser.newContext = async (o) => { const c = await newContext(o); await c.route(/usefathom\.com/, r => { counted.add(new URL(r.request().frame().url()).pathname); return r.fulfill({ contentType: 'text/javascript', body: '' }); }); return c; }; browser.newPage = async (o) => (await browser.newContext(o)).newPage();
   await Promise.all([[1280, 900, 'light'], [375, 760, 'dark']].map(async ([width, height, colorScheme]) => {
     const page = await browser.newPage({ viewport: { width, height }, colorScheme }); let now = '';
     page.on('pageerror', e => bad.push(`${now}: ${e.message}`)); page.on('console', m => m.type() === 'error' && bad.push(`${now}: ${m.text()}`));
@@ -29,6 +31,7 @@ try {
     }),
   ]));
   for (const [from, { links, stray }] of ids) { for (const l of links) { const [to, id] = l.split('#'); if (ids.has(to) && !ids.get(to).ids.includes(decodeURIComponent(id))) bad.push(`${from}: no part called ${l}`); } for (const s of stray) bad.push(`${from}: ${s} does not open in a new tab`); }
+  for (const u of [...urls, '/explore/']) wrong(counted.has(u), `${u}: visits are not counted`); wrong(readFileSync(root + 'dist/explore/credits/index.html', 'utf8').includes('usefathom.com/script.js'), 'the credits page is not counted');
   const ask = async (path, accept) => { const r = await fetch(at + path, { headers: accept ? { accept } : {} }); return [r.status, r.headers.get('content-type').split(';')[0], await r.text(), r.headers.get('vary')]; };
   await Promise.all(urls.filter(u => /^\/(guide|handbook)\//.test(u)).map(async u => { const [s, t, x] = await ask(u, 'text/markdown'); wrong(s === 200 && t === 'text/markdown' && x.startsWith('# ') && !/\]\((?!https?:)/.test(x.replace(/```[\s\S]*?```/g, '')), `${u}: no good Markdown copy`); }));
   wrong((await ask('/guide/', 'text/html,application/xhtml+xml,*/*;q=0.8'))[1] === 'text/html' && (await ask('/guide/', '*/*'))[1] === 'text/html', 'people get Markdown'); wrong((await ask('/guide/nothing/', 'text/markdown'))[0] === 404, 'a missing page should say so');

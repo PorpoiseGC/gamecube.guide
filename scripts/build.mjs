@@ -33,7 +33,10 @@ const links = (path) => LINKS.map(([to, name]) => `<a href="${to}"${path.startsW
 const bar = (path) => `<header class="bar"><a class="brand" href="/"><img src="/icon.svg" width="27" height="27" alt=""><span>gamecube<span>.guide</span></span></a><nav class="bar-links" aria-label="Main">${links(path)}</nav><button type="button" class="find" data-search hidden aria-keyshortcuts="Meta+K Control+K">${icon('search')}<span>Search</span><kbd class="key" aria-hidden="true">⌘K</kbd></button>${THEME}<button type="button" class="square menu-button" popovertarget="drawer" aria-label="Menu">${icon('menu')}</button></header>`;
 const drawer = (path, more = '') => `<div class="drawer" id="drawer" popover><div class="drawer-top"><div class="drawer-head">${THEME}<button type="button" class="square" popovertarget="drawer" popovertargetaction="hide" aria-label="Close the menu">${icon('close')}</button></div><nav aria-label="Main, in the menu">${links(path)}</nav></div>${more}</div>`;
 const SEARCH = `<dialog id="search" aria-label="Search"><form><div class="search-top">${icon('search')}<input id="search-field" type="search" autocomplete="off" spellcheck="false" placeholder="Search the guide and the handbook" aria-label="Search the site"><button type="button" class="key" data-close aria-label="Close search">Esc</button></div><p role="status"></p><ul></ul><div class="search-foot" aria-hidden="true"><span><kbd class="key">↑</kbd><kbd class="key">↓</kbd> move</span><span><kbd class="key">↵</kbd> open</span></div></form></dialog>`;
-const HEAD = `<script src="${assets}/theme.js"></script>\n<link rel="preload" href="${assets}/geist.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="${assets}/bar.css">\n<script type="module" src="${assets}/site.js"></script>`;
+// Visits are counted by Fathom, and by Cloudflare, which adds its own script to the pages. The local server takes Fathom out, so that looking at your own copy is not a visit.
+const FATHOM = '<!-- Fathom - beautiful, simple website analytics -->\n<script src="https://cdn.usefathom.com/script.js" data-site="HZVQPWKR" defer></script>\n<!-- / Fathom -->';
+const COUNTING = readFileSync(join(root, 'src/pages/counting.html'), 'utf8').trim();
+const HEAD = `<script src="${assets}/theme.js"></script>\n<link rel="preload" href="${assets}/geist.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="${assets}/bar.css">\n<script type="module" src="${assets}/site.js"></script>\n${FATHOM}`;
 const FOOT = `<p>Not connected with Nintendo. GameCube and Wii are Nintendo’s names. We do not host games or anything of Nintendo’s.</p>`, FOOTER = `<footer class="foot"><div class="wide">${FOOT}<nav aria-label="More"><a href="/about/">How this site is made</a><a href="/files/">Files and credits</a><a href="${CODE}">Source code</a></nav></div></footer>`;
 
 const layout = readFileSync(join(root, 'src/pages/layout.html'), 'utf8');
@@ -57,7 +60,7 @@ const table = Object.values(sources).map(s => `<section class="source"><h2>${s.n
 
 page('index.html', 'home');
 page('card/index.html', 'card', { form, byHand, head: '<script type="module" src="/card/tool.js"></script>' });
-page('about/index.html', 'about');
+page('about/index.html', 'about', { counting: COUNTING });
 page('files/index.html', 'files', { table });
 page('404.html', '404', { head: '<meta name="robots" content="noindex">' });
 
@@ -78,7 +81,7 @@ write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="htt
 // Cubeaway, under the same bar. It comes from its own repo and is built for this address.
 const viewer = process.env.CUBEAWAY || join(root, '.cache/cubeaway'), explore = join(dist, 'explore'), frame = join(root, '.cache/frame.json');
 if (!existsSync(join(viewer, 'web/node_modules/three'))) { console.error('Cubeaway is missing. Run "npm run fetch", or set CUBEAWAY to a copy with its packages installed.'); process.exit(1); }
-writeFileSync(frame, JSON.stringify({ head: `\n${HEAD}\n<link rel="stylesheet" href="${assets}/explore.css">`, top: `${bar('/explore/')}\n${drawer('/explore/')}\n${SEARCH}`, keep: ['/icon.svg', '/search.json', ...Object.keys(shared).filter(f => f !== 'site.css').map(f => `${assets}/${f}`)] }));
+writeFileSync(frame, JSON.stringify({ counting: outward(COUNTING), head: `\n${HEAD}\n<link rel="stylesheet" href="${assets}/explore.css">`, top: `${bar('/explore/')}\n${drawer('/explore/')}\n${SEARCH}`, keep: ['/icon.svg', '/search.json', ...Object.keys(shared).filter(f => f !== 'site.css').map(f => `${assets}/${f}`)] }));
 execFileSync(process.execPath, [join(viewer, 'web/tools/build-site.mjs'), '--out', explore, '--base', '/explore/', '--frame', frame], { stdio: ['ignore', 'ignore', 'inherit'] });
 cpSync(join(root, 'src/explore'), explore, { recursive: true });
 const { script } = JSON.parse(readFileSync(join(explore, 'viewer.json'))); rmSync(join(explore, 'viewer.json'));
@@ -87,7 +90,7 @@ writeFileSync(join(dist, '_headers'), readFileSync(join(dist, '_headers'), 'utf8
 
 /explore/*
   ! Content-Security-Policy
-  Content-Security-Policy: default-src 'none'; script-src 'self' '${script}'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'none'; script-src 'self' '${script}' https://static.cloudflareinsights.com https://cdn.usefathom.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://cdn.usefathom.com; connect-src 'self' https://cdn.usefathom.com; font-src 'self'; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'
 
 /a-*
   ! Cache-Control

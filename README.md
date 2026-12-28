@@ -51,6 +51,8 @@ To work on Cubeaway at the same time, install its packages (`npm install` in its
 | `node test/samples.mjs` | Compiles the C samples. Needs Docker and the libogc2 image |
 | `npm run test:browser` | Tries the card tool in Chrome |
 
+Visits are counted with Fathom, and with Cloudflare's own script, which Cloudflare adds. The local server leaves Fathom out. `COUNT=1 npm start` puts it back, and your visits then count.
+
 ## Change a page
 
 Pages are in `docs/`. One paragraph is one line. Add a new page to that folder's `toc.yaml`, and say on the page what you tried yourself.
