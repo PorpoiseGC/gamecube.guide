@@ -48,10 +48,10 @@ export function render(sections, known) {
       }
       if (t.type === 'blockquote_open') { const m = tokens[i + 2]?.content?.match(/^\[!(\w+)\]\n?/); if (m && CALLOUTS[m[1]]) { t.attrSet('class', `callout ${m[1].toLowerCase()}`); const inline = tokens[i + 2]; inline.children.splice(0, inline.children[1]?.type === 'softbreak' ? 2 : 1, Object.assign(new t.constructor('html_inline', '', 0), { content: `${icon(CALLOUTS[m[1]][1])}<b class="kind">${CALLOUTS[m[1]][0]}</b> ` })); } }
       if (t.type === 'table_open') t.attrSet('class', 'table');
-      let cut = false; for (const c of t.children || []) { if (cut && c.type === 'link_close') { c.type = 'text'; c.content = ''; cut = false; }
+      for (const c of t.children || []) {
         if (c.type === 'link_open') { const href = c.attrGet('href'); if (/^(https?:|mailto:)/.test(href)) continue; const [path, hash] = href.split('#'); let to = path ? path.startsWith('/') ? path : null : p.url;
-          if (to === null) { const at = posix.join(dirname(p.inRepo), path), target = all.get(`${p.section}/${at}`) || all.get(`${p.section}/${at}.md`); if (!target && p.project) { // a file of the project that is not a page here. It is linked once the repo can be opened
-              const file = p.project.public && `${p.project.repo}/blob/${p.project.commit}/${at}`; whole.set(href, file); if (file) c.attrSet('href', file); else { c.type = 'text'; c.content = ''; cut = true; } continue; }
+          if (to === null) { const at = posix.join(dirname(p.inRepo), path), target = all.get(`${p.section}/${at}`) || all.get(`${p.section}/${at}.md`); if (!target && p.project) { // a file of the project that is not a page here. While a repo is private, its version here may not be on GitHub yet, so the link goes to main
+              const file = `${p.project.repo}/${/\.\w+$/.test(at) ? 'blob' : 'tree'}/${p.project.public ? p.project.commit : 'main'}/${at}`; whole.set(href, file); c.attrSet('href', file); continue; }
             if (!target) { problems.push(`${p.section}/${p.path}: link to ${href} goes nowhere`); continue; } to = target.url; }
           whole.set(href, SITE + (urls.get(to)?.markdown || to) + (hash ? '#' + hash : '')); c.attrSet('href', to + (hash ? '#' + hash : '')); if (to === p.url && hash) c.attrSet('href', '#' + hash); p.links.push([to.split('?')[0], hash]); }
         if (c.type === 'image' && !c.content.trim()) problems.push(`${p.section}/${p.path}: a picture has no description`);
