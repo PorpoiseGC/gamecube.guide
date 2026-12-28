@@ -75,7 +75,7 @@ sections:
             lessons: "What we learned"
             art: "Where the art comes from"
     "API reference":
-        folded: true
+        side: API # its own side of the switch above the menu
         pages:
             api: "All of it"
             api/scenes: "Scenes"

@@ -28,7 +28,7 @@ export function readSection({ id, name, icon, dir, edit, project, toc: tocFile =
     const made = p.source.match(/^<!-- Made by (\S+)[^>]*-->\n+/); if (made) { p.source = p.source.slice(made[0].length); p.made = p.source.match(/^From \[`([^`]+)`\]/m)?.[1] || made[1]; if (edit) p.edit = `${edit}/${p.made}`; } // made from code, so that is the place to change it
     pages.push(p); return p; };
   const root = Object.values(toc.sections).some(s => toc.rootPage in s.pages) ? null : add(toc.rootPage, 'Start here', null); if (root) groups.push({ name: null, pages: [root] });
-  for (const [group, s] of Object.entries(toc.sections)) groups.push({ name: group, folded: s.folded, pages: Object.entries(s.pages).map(([path, title]) => add(path, typeof title === 'string' ? title : title.title, group)).filter(Boolean) });
+  for (const [group, s] of Object.entries(toc.sections)) groups.push({ name: group, folded: s.folded, side: s.side, pages: Object.entries(s.pages).map(([path, title]) => add(path, typeof title === 'string' ? title : title.title, group)).filter(Boolean) });
   const listed = new Set([...pages.map(p => p.inRepo), ...(toc.leaveOut || []).map(f => `docs/${f}.md`)]), walk = (d) => readdirSync(join(dir, d)).flatMap(f => statSync(join(dir, d, f)).isDirectory() ? walk(posix.join(d, f)) : [posix.join(d, f)]);
   for (const f of walk(project ? 'docs' : '')) if (f.endsWith('.md') && !listed.has(f)) problems.push(`${id}: ${f} is not in toc.yaml`);
   return { id, name, icon, dir, groups, pages, problems, project };
@@ -75,9 +75,11 @@ export function render(sections, known) {
   return problems;
 }
 
-/** The menu of a section: a switch between sections, then the pages in groups. */
-const menu = (sections, section, p) => `<nav class="switch" aria-label="Sections">${sections.filter(s => !s.project === !section.project).map(s => `<a href="/${s.id}/"${s === section ? ' aria-current="true"' : ''}>${icon(s.icon)}${esc(s.name)}</a>`).join('')}</nav>${section.project ? `<a class="side-home" href="/${section.project.id}/">${icon('left')}About ${esc(section.name)}</a>` : ''}
-<nav aria-label="${esc(section.name)} pages">${section.groups.map(g => { const list = `<ul>${g.pages.map(x => `<li><a href="${x.url}"${x === p ? ' aria-current="page"' : ''}>${esc(x.title)}</a></li>`).join('')}</ul>`; return g.name ? `<details class="side-group"${g.folded && !g.pages.includes(p) ? '' : ' open'}><summary>${esc(g.name)}${icon('chevron')}</summary>${list}</details>` : `<div class="side-group">${list.replace('<ul>', '<ul class="root">')}</div>`; }).join('')}</nav>`;
+/** The menu of a section: a switch, then the pages in groups. The Guide and the Handbook switch between each other. A project switches between its docs and the group that has `side` in toc.yaml, if there is one. */
+const menu = (sections, section, p) => { const aside = section.groups.find(g => g.side), isAside = !!aside?.pages.includes(p), shown = section.groups.filter(g => !aside || (g === aside) === isAside);
+  const sides = !section.project ? sections.filter(s => !s.project).map(s => [`/${s.id}/`, s.icon, s.name, s === section]) : aside ? [[`/${section.id}/`, 'book', 'Docs', !isAside], [aside.pages[0].url, 'code', aside.side, isAside]] : [];
+  return `${sides.length ? `<nav class="switch" aria-label="Sections">${sides.map(([url, sign, name, isHere]) => `<a href="${url}"${isHere ? ' aria-current="true"' : ''}>${icon(sign)}${esc(name)}</a>`).join('')}</nav>` : ''}${section.project ? `<a class="side-home" href="/${section.project.id}/">${icon('left')}About ${esc(section.name)}</a>` : ''}
+<nav aria-label="${esc(section.name)} pages">${shown.map(g => { const list = `<ul>${g.pages.map(x => `<li><a href="${x.url}"${x === p ? ' aria-current="page"' : ''}>${esc(x.title)}</a></li>`).join('')}</ul>`; return g.name ? `<details class="side-group"${g.folded && !g.pages.includes(p) ? '' : ' open'}><summary>${esc(g.name)}${icon('chevron')}</summary>${list}</details>` : `<div class="side-group">${list.replace('<ul>', '<ul class="root">')}</div>`; }).join('')}</nav>`; };
 
 export function docPage(sections, section, p) {
   const at = section.pages.indexOf(p), before = section.pages[at - 1], after = section.pages[at + 1], heads = p.headings.filter(h => h.level < 4), root = section.pages[0], first = p.html.indexOf('<h2'), cut = first < 0 ? p.html.length : first;
