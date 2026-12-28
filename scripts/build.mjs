@@ -5,6 +5,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { codeBlock, docPage, outward, readSection, render } from './docs.mjs';
 import { icon } from './icons.mjs';
+import { fromLinks, inMarkdown, inPage, ready } from './videos.mjs';
 import { recipe, QUESTIONS, DEFAULTS, applies } from '../src/card/recipes.js';
 
 const root = fileURLToPath(new URL('..', import.meta.url)), dist = join(root, 'dist'), files = join(root, '.cache/files');
@@ -21,6 +22,8 @@ const fonts = join(root, 'node_modules/@fontsource-variable'), shared = Object.f
 const hash = createHash('sha256'); for (const [f, from] of Object.entries(shared)) hash.update(f).update(readFileSync(from)); const assets = `/a-${hash.digest('hex').slice(0, 10)}`; mkdirSync(join(dist, assets)); for (const [f, from] of Object.entries(shared)) cpSync(from, join(dist, assets, f));
 cpSync(join(fonts, 'geist/LICENSE'), join(dist, 'fonts/geist-licence.txt'));
  cpSync(join(root, 'src/card'), join(dist, 'card'), { recursive: true }); cpSync(files, join(dist, 'files'), { recursive: true });
+
+for (const name of ready) { mkdirSync(join(dist, 'pictures/videos'), { recursive: true }); cpSync(join(root, `src/videos/${name}.webp`), join(dist, `pictures/videos/${name}.webp`)); }
 
 // What the tool may fetch, with the checksum it must have.
 const manifest = {}; for (const [id, s] of Object.entries(sources)) for (const [path, t] of Object.entries(s.take)) manifest[path] = { source: id, sha256: t.sha256, size: statSync(join(files, path)).size };
@@ -39,7 +42,7 @@ const drawer = (path, more = '') => `<div class="drawer" id="drawer" popover><di
 const SEARCH = `<dialog id="search" aria-label="Search"><form><div class="search-top">${icon('search')}<input id="search-field" type="search" autocomplete="off" spellcheck="false" placeholder="Search the whole site" aria-label="Search the site"><button type="button" class="key" data-close aria-label="Close search">Esc</button></div><p role="status"></p><ul></ul><div class="search-foot" aria-hidden="true"><span><kbd class="key">↑</kbd><kbd class="key">↓</kbd> move</span><span><kbd class="key">↵</kbd> open</span></div></form></dialog>`;
 // Visits are counted by Fathom, and by Cloudflare, which adds its own script to the pages. The local server takes Fathom out, so that looking at your own copy is not a visit.
 const FATHOM = '<!-- Fathom - beautiful, simple website analytics -->\n<script src="https://cdn.usefathom.com/script.js" data-site="HZVQPWKR" defer></script>\n<!-- / Fathom -->';
-const COUNTING = readFileSync(join(root, 'src/pages/counting.html'), 'utf8').trim();
+const COUNTING = readFileSync(join(root, 'src/pages/counting.html'), 'utf8').trim().replace('{{videos}}', ready.length ? ', unless you play a video: those come from YouTube, which then learns about your visit' : '');
 const HEAD = `<script src="${assets}/theme.js"></script>\n<link rel="preload" href="${assets}/geist.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="${assets}/bar.css">\n<script type="module" src="${assets}/site.js"></script>\n${FATHOM}`;
 const FOOT = `<p>Not connected with Nintendo. GameCube and Wii are Nintendo’s names. We do not host games or anything of Nintendo’s.</p>`, FOOTER = `<footer class="foot"><div class="wide">${FOOT}<nav aria-label="More"><a href="/about/">How this site is made</a><a href="/files/">Files and credits</a><a href="${CODE}">Source code</a></nav></div></footer>`;
 
@@ -47,7 +50,7 @@ const layout = readFileSync(join(root, 'src/pages/layout.html'), 'utf8');
 const fillIcons = (html) => html.replace(/\{\{i:(\w+)\}\}/g, (_, n) => icon(n));
 const page = (path, name, extra = {}) => {
   const raw = extra.raw ?? readFileSync(join(root, extra.from || `src/pages/${name}.html`), 'utf8'), [, head, body] = raw.match(/^<!--([\s\S]*?)-->\n([\s\S]*)$/), meta = Object.fromEntries(head.trim().split('\n').map(l => l.trim().split(/:\s(.*)/s).slice(0, 2))), url = `/${path.replace(/index\.html$/, '')}`;
-  const inner = outward(fillIcons(body.replace(/\{\{(\w+)\}\}/g, (_, k) => extra[k] ?? '').replace(/<pre data-lang="(\w+)">\n?([\s\S]*?)\n?<\/pre>/g, (_, lang, code) => codeBlock(lang, code))));
+  const inner = outward(fillIcons(inPage(body).replace(/\{\{(\w+)\}\}/g, (_, k) => extra[k] ?? '').replace(/<pre data-lang="(\w+)">\n?([\s\S]*?)\n?<\/pre>/g, (_, lang, code) => codeBlock(lang, code))));
   // A project has its own icon in the browser's tab, and its own picture when someone shares the page. The page of a sample shows that sample.
   const own = projects.find(p => url.startsWith(`/${p.id}/`)), sample = url.match(/^\/porpoise\/docs\/samples\/([\w-]+)\/$/)?.[1], shot = sample && ['', 'samples/'].map(d => `/pictures/porpoise/${d}${sample}.png`).find(f => existsSync(join(dist, f)));
   const fill = { ...meta, head: '', icon: own ? `/icons/${own.id}-96.png` : '/favicon-96.png', touch: own ? `/icons/${own.id}-touch.png` : '/apple-touch-icon.png', share: shot || `/pictures/share/${own?.id || 'guide'}.png`, shareWidth: shot ? 640 : 1280, shareHeight: shot ? 480 : 640, shareAlt: shot ? 'A picture from the sample' : own?.shareAlt || 'gamecube.guide, with a purple GameCube', ...extra, path: url, assets, headShared: HEAD, bar: bar(url), search: SEARCH, body: extra.doc ? `<div class="docs">${drawer(url, extra.doc.menu)}${extra.doc.body}<div class="docs-foot">${FOOT.replace('</p>', ` <a href="/about/">How this site is made</a>. <a href="/files/">Files and credits</a>.</p>`)}</div></div></div>` : `${drawer(url)}<main id="main" class="wide${name === 'home' ? '' : name === 'project' ? ' project' : ' plain-page'}">${inner}</main>${outward(FOOTER)}` };
@@ -73,7 +76,9 @@ page('404.html', '404', { links: [['/guide/', 'compass', 'Get started', 'From a 
 
 // The written parts. Each section is a folder of Markdown with a toc.yaml.
 const sections = JSON.parse(readFileSync(join(root, 'data/sections.json'))).filter(s => existsSync(join(root, s.dir, 'toc.yaml'))).map(s => readSection({ ...s, dir: join(root, s.dir) })).concat(projects.map(p => readSection({ id: `${p.id}/docs`, name: p.name, icon: p.icon, dir: p.dir, toc: join(root, 'src/projects', p.id, 'toc.yaml'), project: p, edit: `${p.repo}/edit/main` })));
+for (const p of sections.flatMap(s => s.pages)) p.source = inMarkdown(p.source);
 const problems = render(sections, new Set(['/', '/explore/', '/card/', '/files/', '/about/', ...projects.map(p => `/${p.id}/`), ...Object.keys(manifest).map(f => '/files/' + f)])), search = [];
+for (const p of sections.flatMap(s => s.pages)) p.html = fromLinks(p.html);
 for (const s of sections) for (const p of s.pages) for (const [from, to] of p.pictures) { mkdirSync(dirname(join(dist, to)), { recursive: true }); cpSync(from, join(dist, to)); }
 for (const s of sections) for (const p of s.pages) {
   const home = p === s.pages[0] && !p.group;
@@ -94,7 +99,7 @@ writeFileSync(frame, JSON.stringify({ counting: outward(COUNTING), head: `\n${HE
 execFileSync(process.execPath, [join(viewer, 'web/tools/build-site.mjs'), '--out', explore, '--base', '/explore/', '--frame', frame], { stdio: ['ignore', 'ignore', 'inherit'] });
 cpSync(join(root, 'src/explore'), explore, { recursive: true });
 const { script } = JSON.parse(readFileSync(join(explore, 'viewer.json'))); rmSync(join(explore, 'viewer.json'));
-writeFileSync(join(dist, '_headers'), readFileSync(join(dist, '_headers'), 'utf8').trimEnd() + `
+writeFileSync(join(dist, '_headers'), readFileSync(join(dist, '_headers'), 'utf8').trimEnd().replace("; form-action", ready.length ? '; frame-src https://www.youtube-nocookie.com; form-action' : '; form-action') + `
   Cache-Control: public, max-age=0, must-revalidate
 
 /explore/*

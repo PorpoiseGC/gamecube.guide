@@ -8,6 +8,8 @@ Use our [card tool](/card/). It asks what you have, shows the files it will writ
 
 It does not delete anything on the card. If it has to replace a file, it keeps the old one.
 
+<!-- video: card -->
+
 ## By hand
 
 1. Format the card as [FAT32](https://en.wikipedia.org/wiki/File_Allocation_Table#FAT32) or exFAT, if it is not already. **This erases it.** [How to do that](/card/#format).

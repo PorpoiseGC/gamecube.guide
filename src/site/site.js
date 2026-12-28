@@ -52,5 +52,9 @@ for (const v of all('.film')) {
   box.classList.add('ready'); v.after(start, bar); show();
 }
 
+// ---- videos: YouTube is asked for nothing until someone presses play. Without this script they are links to YouTube ----
+for (const a of all('.video')) a.addEventListener('click', e => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault();
+  const box = document.createElement('div'), frame = document.createElement('iframe'); box.className = 'video'; frame.src = `https://www.youtube-nocookie.com/embed/${a.dataset.video}?autoplay=1&rel=0&playsinline=1`; frame.title = a.dataset.name; frame.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture'; frame.referrerPolicy = 'strict-origin-when-cross-origin'; box.append(frame); a.replaceWith(box); frame.focus(); });
+
 // ---- old links: Cubeaway used to be the home page ----
 if (location.pathname === '/' && /^#(explore|guide)(\/|$)/.test(location.hash)) location.replace('/explore/' + location.hash);
