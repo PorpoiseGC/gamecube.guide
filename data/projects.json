@@ -1,7 +1,7 @@
 [
   {
-    "id": "porpoise", "name": "Porpoise", "icon": "wave", "shareAlt": "Porpoise, with a porpoise that looks out of the water", "repo": "https://github.com/PorpoiseGC/framework", "public": true,
-    "local": "../gckit", "commit": "768c29bc1d1cbc6ae24d6c14cd8a56a0f5460cf5", "date": "2026-12-28",
+    "id": "porpoise", "name": "Porpoise", "icon": "wave", "shareAlt": "Porpoise, with a porpoise that looks out of the water", "repo": "https://github.com/PorpoiseGC/framework", "local": "../framework", "commit": "db8174b2c738ad6f3f22b602a430837a24eae3d3", "date": "2026-12-28",
+    "samples": { "repo": "https://github.com/PorpoiseGC/porpoise-samples", "local": "../porpoise-samples", "commit": "5c4cf1d914914e546d9639ea3f5ed63b2d93f219", "folder": "games/" },
     "note": "Porpoise is an early preview, and it needs a Mac. It has run in the Dolphin emulator, not yet on a real GameCube.",
     "pictures": {
       "star-catcher.png": "games/star-catcher/flows/approved/looks/later.png",
@@ -10,7 +10,7 @@
       "platformer.png": "games/platformer/flows/approved/looks/walked.png",
       "comet-courier.png": "games/comet-courier/flows/approved/looks/play.png",
       "pinball.png": "games/pinball/flows/approved/looks/ready.png",
-      "picross.png": "games/picross/flows/approved/looks/some-squares.png",
+      "number-puzzles.png": "games/number-puzzles/flows/approved/looks/some-squares.png",
       "music-player.png": "games/music-player/flows/approved/looks/card.png",
       "cubeaway.png": "games/console-explorer/flows/approved/look_open/open.png",
       "card-manager.png": "games/card-manager/flows/approved/looks/slot-a.png",
@@ -19,8 +19,7 @@
     }
   },
   {
-    "id": "gcdev", "name": "gcdev", "icon": "bench", "shareAlt": "gcdev, with a small monitor that smiles", "repo": "https://github.com/PorpoiseGC/gcdev", "public": true,
-    "local": "../gcdev", "commit": "51c1c9eb38d7d640ea92c6c499e9d06c492f74b5", "date": "2026-12-28",
+    "id": "gcdev", "name": "gcdev", "icon": "bench", "shareAlt": "gcdev, with a small monitor that smiles", "repo": "https://github.com/PorpoiseGC/gcdev", "local": "../gcdev", "commit": "d5ffbc464dbac0005014335d517a0d016fc65c7a", "date": "2026-12-28",
     "note": "gcdev is an early preview, and it needs a Mac. Everything here was checked in the Dolphin emulator. It has not yet run anything on a real GameCube.",
     "pictures": {}
   }

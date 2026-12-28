@@ -22,15 +22,19 @@ async function cubeaway() {
 }
 const viewer = process.env.CUBEAWAY ? null : cubeaway();
 
-// The docs and a few pictures of our own projects, at the commit named in data/projects.json: from the folder beside this one, or from GitHub once they are public. Without either, the site is built without them.
+// The docs and a few pictures of our own projects, at the commit named in data/projects.json: from the folder beside this one if it has that commit, or else from GitHub. Porpoise's sample programs have a repo of their own, and their files are put beside its docs.
 for (const p of JSON.parse(readFileSync(join(root, 'data/projects.json')))) {
-  const to = join(cache, 'projects', p.id), has = (dir) => { try { execFileSync('git', ['-C', dir, 'cat-file', '-e', `${p.commit}^{commit}`], { stdio: 'ignore' }); return true; } catch { return false; } }; let from = join(root, p.local);
-  if (!has(from)) { if (!p.public) { rmSync(to, { recursive: true, force: true }); console.log(`${p.name} is not public yet, and there is no copy beside this folder. The site leaves it out.`); continue; } from = join(cache, 'projects', `${p.id}.git`); if (!has(from)) { rmSync(from, { recursive: true, force: true }); execFileSync('git', ['clone', '--quiet', '--bare', p.repo, from], { stdio: 'inherit' }); } }
-  rmSync(to, { recursive: true, force: true }); mkdirSync(to, { recursive: true });
-  const take = (paths) => execFileSync('tar', ['-x', '-C', to], { input: execFileSync('git', ['-C', from, 'archive', p.commit, ...paths], { maxBuffer: 1 << 28 }) }); const listed = YAML.parse(readFileSync(join(root, 'src/projects', p.id, 'toc.yaml'), 'utf8')).files || {}; take([...new Set(['README.md', 'docs', ...Object.values(listed).filter(f => !f.startsWith('docs/')), ...Object.values(p.pictures)])]);
-  // Pages may show pictures from elsewhere in the repo, such as those of its sample programs.
+  const to = join(cache, 'projects', p.id); rmSync(to, { recursive: true, force: true }); mkdirSync(to, { recursive: true });
+  const from = ({ repo, local, commit }) => {
+    const has = (dir) => { try { execFileSync('git', ['-C', dir, 'cat-file', '-e', `${commit}^{commit}`], { stdio: 'ignore' }); return true; } catch { return false; } }; let dir = join(root, local);
+    if (!has(dir)) { dir = join(cache, 'projects', `${repo.split('/').pop()}.git`); if (!has(dir)) { rmSync(dir, { recursive: true, force: true }); execFileSync('git', ['clone', '--quiet', '--bare', repo, dir], { stdio: 'inherit' }); } }
+    return (paths) => paths.length && execFileSync('tar', ['-x', '-C', to], { input: execFileSync('git', ['-C', dir, 'archive', commit, ...paths], { maxBuffer: 1 << 28 }) });
+  };
+  const own = from(p), samples = p.samples && from(p.samples), isSample = (f) => samples && f.startsWith(p.samples.folder), take = (paths) => { own(paths.filter(f => !isSample(f))); if (samples) samples(paths.filter(isSample)); };
+  const listed = YAML.parse(readFileSync(join(root, 'src/projects', p.id, 'toc.yaml'), 'utf8')).files || {}; take([...new Set(['README.md', 'docs', ...Object.values(listed).filter(f => !f.startsWith('docs/')), ...Object.values(p.pictures)])]);
+  // Pages may show pictures from elsewhere in the repo.
   const shown = readdirSync(to, { recursive: true }).filter(f => f.endsWith('.md')).flatMap(f => [...readFileSync(join(to, f), 'utf8').matchAll(/!\[[^\]]*\]\((?!https?:)([^)\s]+)\)/g)].map(m => posix.join(posix.dirname(f), m[1]))).filter(f => !f.startsWith('..') && !existsSync(join(to, f))); if (shown.length) take([...new Set(shown)]);
-  writeFileSync(join(to, '.commit'), p.commit); console.log(`${p.name}: docs ready at ${p.commit.slice(0, 7)}`);
+  writeFileSync(join(to, '.commit'), [p.commit, p.samples?.commit].join(' ')); console.log(`${p.name}: docs ready at ${p.commit.slice(0, 7)}`);
 }
 
 rmSync(out, { recursive: true, force: true }); mkdirSync(cache, { recursive: true });

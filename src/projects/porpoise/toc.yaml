@@ -1,4 +1,4 @@
-# The order of Porpoise's docs. The pages themselves come from its own repo. This moves there once that repo is public.
+# The order of Porpoise's docs. The pages themselves come from its own repo.
 rootPage: index
 files:
     index: README.md
@@ -9,7 +9,7 @@ files:
     samples/block-world: games/block-world/README.md
     samples/maze-shooter: games/maze-shooter/README.md
     samples/comet-courier: games/comet-courier/README.md
-    samples/number-puzzles: games/picross/README.md
+    samples/number-puzzles: games/number-puzzles/README.md
     samples/cubeaway: games/console-explorer/README.md
     samples/music-player: games/music-player/README.md
     samples/card-manager: games/card-manager/README.md
@@ -48,6 +48,7 @@ sections:
     "Know that it works":
         pages:
             testing: "Tests"
+            dolphin-tests: "Tests in Dolphin"
             scripts: "Scripts in Dolphin"
     "Sample programs":
         pages:
@@ -72,6 +73,7 @@ sections:
         pages:
             how-it-is-made: "How it is made"
             lessons: "What we learned"
+            art: "Where the art comes from"
     "API reference":
         folded: true
         pages:
