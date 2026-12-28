@@ -1,6 +1,6 @@
 [
   {
-    "id": "porpoise", "name": "Porpoise", "icon": "wave", "repo": "https://github.com/PorpoiseGC/framework", "public": false,
+    "id": "porpoise", "name": "Porpoise", "icon": "wave", "repo": "https://github.com/LukeTowers/gckit", "public": false,
     "local": "../gckit", "commit": "aa0db79717ee0d4a61949534163d574ac536de87", "date": "2026-12-28",
     "note": "Porpoise is an early preview, and you cannot download it yet. In the code it is still called \"the kit\", with `./kit.sh` as its command. It has run in the Dolphin emulator, not yet on a real GameCube.",
     "pictures": {
@@ -15,7 +15,7 @@
     }
   },
   {
-    "id": "gcdev", "name": "gcdev", "icon": "bench", "repo": "https://github.com/PorpoiseGC/gcdev", "public": false,
+    "id": "gcdev", "name": "gcdev", "icon": "bench", "repo": "https://github.com/LukeTowers/gcdev", "public": false,
     "local": "../gcdev", "commit": "27f1378b03300fe1598cd0d1685714f97b39e09a", "date": "2026-12-27",
     "note": "gcdev is an early preview, and you cannot download it yet. It needs a Mac. Everything here was checked in the Dolphin emulator. It has not yet run anything on a real GameCube.",
     "pictures": {}
