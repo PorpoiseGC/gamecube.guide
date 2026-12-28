@@ -1,8 +1,8 @@
 // Downloads each program from its author's release page, checks it, and unpacks the few files a card needs into .cache/files. Nothing downloaded is kept in git.
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { dirname, join, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readZip } from '../src/card/zip.js';
 
@@ -26,7 +26,10 @@ for (const p of JSON.parse(readFileSync(join(root, 'data/projects.json')))) {
   const to = join(cache, 'projects', p.id), has = (dir) => { try { execFileSync('git', ['-C', dir, 'cat-file', '-e', `${p.commit}^{commit}`], { stdio: 'ignore' }); return true; } catch { return false; } }; let from = join(root, p.local);
   if (!has(from)) { if (!p.public) { rmSync(to, { recursive: true, force: true }); console.log(`${p.name} is not public yet, and there is no copy beside this folder. The site leaves it out.`); continue; } from = join(cache, 'projects', `${p.id}.git`); if (!has(from)) { rmSync(from, { recursive: true, force: true }); execFileSync('git', ['clone', '--quiet', '--bare', p.repo, from], { stdio: 'inherit' }); } }
   rmSync(to, { recursive: true, force: true }); mkdirSync(to, { recursive: true });
-  execFileSync('tar', ['-x', '-C', to], { input: execFileSync('git', ['-C', from, 'archive', p.commit, 'README.md', 'docs', ...Object.values(p.pictures)], { maxBuffer: 1 << 28 }) }); writeFileSync(join(to, '.commit'), p.commit); console.log(`${p.name}: docs ready at ${p.commit.slice(0, 7)}`);
+  const take = (paths) => execFileSync('tar', ['-x', '-C', to], { input: execFileSync('git', ['-C', from, 'archive', p.commit, ...paths], { maxBuffer: 1 << 28 }) }); take(['README.md', 'docs', ...Object.values(p.pictures)]);
+  // Pages may show pictures from elsewhere in the repo, such as those of its sample programs.
+  const shown = readdirSync(to, { recursive: true }).filter(f => f.endsWith('.md')).flatMap(f => [...readFileSync(join(to, f), 'utf8').matchAll(/!\[[^\]]*\]\((?!https?:)([^)\s]+)\)/g)].map(m => posix.join(posix.dirname(f), m[1]))).filter(f => !f.startsWith('..') && !existsSync(join(to, f))); if (shown.length) take([...new Set(shown)]);
+  writeFileSync(join(to, '.commit'), p.commit); console.log(`${p.name}: docs ready at ${p.commit.slice(0, 7)}`);
 }
 
 rmSync(out, { recursive: true, force: true }); mkdirSync(cache, { recursive: true });

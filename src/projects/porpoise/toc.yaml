@@ -1,20 +1,63 @@
 # The order of Porpoise's docs. The pages themselves come from its own repo. This moves there once that repo is public.
 rootPage: index
-files: { index: README.md }
+files: { index: README.md, api: docs/api/README.md }
 headings: { index: Porpoise docs }
 leaveOut: [building-a-program] # instructions for whoever makes the next sample
 sections:
     "Start":
         pages:
+            features: "What is in the box"
             first-game: "Your first game"
+            samples: "Sample programs"
             how-do-i: "How do I…?"
+            commands: "Commands"
+            live: "Changes while it runs"
+    "The basics":
+        pages:
+            scenes: "Scenes"
+            controllers: "Controllers"
+            pictures: "Pictures"
+            words: "Words"
+            menus: "Menus"
+            sound: "Sound"
+            saving: "Saving"
+            assets: "Assets"
     "Go further":
         pages:
+            motion: "Movement that feels right"
+            levels: "Levels"
             worlds: "Worlds with depth"
             apps: "Apps and tools"
+    "Know that it works":
+        pages:
             testing: "Tests"
+            scripts: "Scripts in Dolphin"
     "Behind it":
         pages:
-            programs: "The sample programs"
+            programs: "What the samples test"
             how-it-is-made: "How it is made"
             lessons: "What we learned"
+    "API reference":
+        folded: true
+        pages:
+            api: "All of it"
+            api/scenes: "Scenes"
+            api/controllers: "Controllers"
+            api/menus: "Menus"
+            api/words: "Words"
+            api/shapes: "Shapes"
+            api/colours: "Colours"
+            api/pictures: "Pictures"
+            api/models: "Models"
+            api/meshes: "Meshes"
+            api/camera: "Camera and light"
+            api/sound: "Sound"
+            api/saving: "Saving"
+            api/files: "Files"
+            api/memory-cards: "Memory cards"
+            api/network: "Network"
+            api/programs: "Other programs"
+            api/grids: "Grids"
+            api/numbers: "Numbers and chance"
+            api/testing: "Testing"
+            api/scripts: "Script functions"

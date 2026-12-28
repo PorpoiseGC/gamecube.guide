@@ -2,7 +2,7 @@
 title: gcdev: build, test and measure GameCube programs
 description: gcdev builds a GameCube program, plays it from a script in an emulator without a window, turns crashes into source lines, compares changes and makes releases. An early preview.
 -->
-<div class="hero"><div><h1>Know that it works before you carry it to the TV.</h1><p>gcdev builds your GameCube program, plays it from a script, and shows what happened. For people who write in C.</p><div class="hero-buttons"><a class="button" href="/gcdev/docs/">Read the docs {{i:right}}</a><a class="button quiet" href="/gcdev/docs/flows/">{{i:code}} Write a test</a></div><p class="early-line">{{i:flask}} <span>An early preview. You cannot download it yet. <a href="#today">See what works today</a></span></p></div>
+<div class="hero"><div><h1>Know that it works before you carry it to the TV.</h1><p>gcdev builds your GameCube program, plays it from a script, and shows what happened. For people who write in C.</p><div class="hero-buttons"><a class="button" href="/gcdev/docs/first-program/">Your first program {{i:right}}</a><a class="button quiet" href="/gcdev/docs/">{{i:book}} Read the docs</a></div><p class="early-line">{{i:flask}} <span>An early preview. You cannot download it yet. <a href="#today">See what works today</a></span></p></div>
 <div><pre data-lang="bash">
 gcdev new my-game            # a project that works
 gcdev dev                    # restart on every save
@@ -31,9 +31,17 @@ def flow(gc):
 
 <section class="show film-show"><div class="show-text"><span class="badge">{{i:copy}}</span><h2>See what a change did</h2><p><code>gcdev compare</code> plays the same script on two versions and puts them side by side. Here somebody made the front of the cube pinker, and nothing else moved.</p><p><a href="/gcdev/docs/flows/">How scripts and comparisons work</a></p></div><div class="film-box"><video class="film" src="/pictures/gcdev/compare.mp4" poster="/pictures/gcdev/compare.webp" width="1280" height="524" controls muted loop playsinline preload="none" aria-label="Two cubes turn the same way. The left one has a red front and the right one a pink front."></video></div></section>
 
+<section class="split"><div>
+<pre data-lang="text">
+FAIL play (1.98s): the program crashed
+  bad memory access at 0x00000020, a null pointer
+    1. game_step at source/game.c:18
+    2. main at source/main.c:103
+</pre></div><div><h2>A crash is a line in your code</h2><p>Not a screen full of numbers. When a loop never ends, gcdev looks where the processor is, and names that line too.</p><p><a href="/gcdev/docs/crashes/">When it crashes</a></p></div></section>
+
 <h2 class="band-title">From the first line to a release</h2>
 <div class="cards">
-<section class="tile"><span class="badge">{{i:issue}}</span><h3><a href="/gcdev/docs/projects/#the-runtime">Crashes become lines</a></h3><p>A crash is shown as the function, file and line in your own code, not only as a screen of numbers.</p></section>
+<section class="tile"><span class="badge">{{i:check}}</span><h3><a href="/gcdev/docs/testing/">Four kinds of tests</a></h3><p>Rules on your Mac, checks inside the program, a script with a controller, and pictures that must stay the same.</p></section>
 <section class="tile"><span class="badge">{{i:bench}}</span><h3><a href="/gcdev/docs/profiling/">See what costs time</a></h3><p>Find busy functions and count what the graphics chip draws. Set a budget, and a test tells you when you go over it.</p></section>
 <section class="tile"><span class="badge">{{i:card}}</span><h3><a href="/gcdev/docs/releases/">Releases that were started</a></h3><p>One command makes the SD card ZIP, disc image and memory card file. It then starts the program from the ZIP and the disc image. It publishes nothing.</p></section>
 </div>
