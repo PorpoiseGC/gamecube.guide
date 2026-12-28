@@ -1,6 +1,16 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="readme/lockup-dark.svg">
+  <img src="readme/lockup-light.svg" height="64" alt="gamecube.guide">
+</picture>
+
 # gamecube.guide
 
 The source of [gamecube.guide](https://gamecube.guide): guides and tools for running your own software on a Nintendo GameCube.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="readme/home-dark.webp">
+  <img src="readme/home-light.webp" width="100%" alt="The home page: Your GameCube can still learn new things, beside a purple GameCube coming apart">
+</picture>
 
 ## What is here
 
