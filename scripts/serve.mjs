@@ -16,6 +16,9 @@ createServer(async (q, r) => {
   if (moved.has(path)) { r.writeHead(301, { Location: moved.get(path) }); return r.end(); }
   if (docs.some(d => path.startsWith(d))) { r.setHeader('Vary', 'Accept'); const to = wantsMarkdown(q.headers.accept) && markdownPath(path); if (to) try { const body = await readFile(join(dist, to)); r.setHeader('Content-Type', TYPES['.md']); r.setHeader('Content-Location', to); return r.end(body); } catch { /* there is no such page: answer as usual */ } }
   if (path.endsWith('/')) path += 'index.html'; else if (!extname(path)) path += '/index.html';
-  try { let body = await readFile(join(dist, path)); if (path.endsWith('.html')) body = quiet(body); r.setHeader('Content-Type', TYPES[extname(path)] || 'application/octet-stream'); r.end(body); }
+  try { let body = await readFile(join(dist, path)); if (path.endsWith('.html')) body = quiet(body); r.setHeader('Content-Type', TYPES[extname(path)] || 'application/octet-stream');
+    const part = /^bytes=(\d+)-(\d*)$/.exec(q.headers.range || ''); r.setHeader('Accept-Ranges', 'bytes'); // jumping to a place in a film asks for a part of it
+    if (part && Number(part[1]) < body.length) { const from = Number(part[1]), to = Math.min(part[2] ? Number(part[2]) : Infinity, body.length - 1); r.writeHead(206, { 'Content-Range': `bytes ${from}-${to}/${body.length}` }); return r.end(body.subarray(from, to + 1)); }
+    r.end(body); }
   catch { r.statusCode = 404; r.setHeader('Content-Type', TYPES['.html']); r.end(quiet(await readFile(join(dist, '404.html')))); }
 }).listen(port, '127.0.0.1', () => console.log(`http://localhost:${port}`));

@@ -12,7 +12,7 @@ gcdev perf --save            # what a picture costs
 gcdev release 1.0.0          # files to share
 </pre></div></div>
 
-<section class="split"><div><h2>A script plays your program</h2><p>It presses buttons, waits for things to happen, and looks at variables by name. You get pictures, a log and a captioned film of the run.</p>
+<section class="split"><div><h2>A script plays your program</h2><p>It presses buttons, waits for things to happen, and looks at variables by name. You get pictures, a log and a captioned film of the run, with its sound.</p>
 <pre data-lang="python">
 WATCH = ['yaw', 'spinning']
 
@@ -27,9 +27,9 @@ def flow(gc):
     gc.wait_value('spinning', 0)
     gc.shot('paused')
 </pre></div>
-<figure><div class="film-box"><video class="film" src="/pictures/gcdev/controls.mp4" poster="/pictures/gcdev/controls.webp" width="640" height="524" controls muted loop playsinline preload="none" aria-label="A cube spins, stops when A is pressed, and turns with the stick. Each step has a caption."></video></div><figcaption>The film that this test makes. It has no sound.</figcaption></figure></section>
+<figure><div class="film-box"><video class="film" src="/pictures/gcdev/controls.mp4" poster="/pictures/gcdev/controls.webp" width="640" height="524" controls muted loop playsinline preload="metadata" aria-label="A cube spins, stops when A is pressed, and turns with the stick. Each step has a caption."></video></div><figcaption>The film that this test makes. A program with sound gets a film with sound.</figcaption></figure></section>
 
-<section class="show film-show"><div class="show-text"><span class="badge">{{i:copy}}</span><h2>See what a change did</h2><p><code>gcdev compare</code> plays the same script on two versions and puts them side by side. Here somebody made the front of the cube pinker, and nothing else moved.</p><p><a href="/gcdev/docs/flows/">How scripts and comparisons work</a></p></div><div class="film-box"><video class="film" src="/pictures/gcdev/compare.mp4" poster="/pictures/gcdev/compare.webp" width="1280" height="524" controls muted loop playsinline preload="none" aria-label="Two cubes turn the same way. The left one has a red front and the right one a pink front."></video></div></section>
+<section class="show film-show"><div class="show-text"><span class="badge">{{i:copy}}</span><h2>See what a change did</h2><p><code>gcdev compare</code> plays the same script on two versions and puts them side by side. Here somebody made the front of the cube pinker, and nothing else moved.</p><p><a href="/gcdev/docs/flows/">How scripts and comparisons work</a></p></div><div class="film-box"><video class="film" src="/pictures/gcdev/compare.mp4" poster="/pictures/gcdev/compare.webp" width="1280" height="524" controls muted loop playsinline preload="metadata" aria-label="Two cubes turn the same way. The left one has a red front and the right one a pink front."></video></div></section>
 
 <section class="split"><div>
 <pre data-lang="text">
