@@ -2,8 +2,8 @@
   {
     "id": "porpoise", "name": "Porpoise", "icon": "wave", "shareAlt": "Porpoise, with a porpoise that looks out of the water", "repo": "https://github.com/PorpoiseGC/framework", "local": "../framework", "commit": "95153058d41bd6b65092348caaa2cfd80eec35b2", "date": "2026-12-28",
     "samples": [
-      { "repo": "https://github.com/PorpoiseGC/porpoise-samples", "local": "../porpoise-samples", "commit": "206a259f86b9efe8db5ae69724efc22bb2a745a8", "folder": "games/" },
-      { "repo": "https://github.com/PorpoiseGC/cubeaway", "local": "../cubeaway", "commit": "21b7521fcb15484ea9ae0045fce57de4099f7aa6", "folder": "console-rust/" }
+      { "repo": "https://github.com/PorpoiseGC/porpoise-samples", "local": "../porpoise-samples", "commit": "9312c13dc310545c825afd095819cfe2d200eb63", "folder": "games/" },
+      { "repo": "https://github.com/PorpoiseGC/cubeaway", "local": "../cubeaway", "commit": "20a50bb2948ac33a55cff72ea0cc5a112546016c", "folder": "console-rust/" }
     ],
     "note": "Porpoise is an early preview, and it needs a Mac. It has run in the Dolphin emulator, not yet on a real GameCube.",
     "pictures": {
@@ -22,7 +22,7 @@
     }
   },
   {
-    "id": "gcdev", "name": "gcdev", "icon": "bench", "shareAlt": "gcdev, with a small monitor that smiles", "repo": "https://github.com/PorpoiseGC/gcdev", "local": "../gcdev", "commit": "d5ffbc464dbac0005014335d517a0d016fc65c7a", "date": "2026-12-28",
+    "id": "gcdev", "name": "gcdev", "icon": "bench", "shareAlt": "gcdev, with a small monitor that smiles", "repo": "https://github.com/PorpoiseGC/gcdev", "local": "../gcdev", "commit": "62d88397a8d67fa44f8e323f5ed68e88f052ebc8", "date": "2026-12-28",
     "note": "gcdev is an early preview, and it needs a Mac. Everything here was checked in the Dolphin emulator. It has not yet run anything on a real GameCube.",
     "pictures": {}
   }
