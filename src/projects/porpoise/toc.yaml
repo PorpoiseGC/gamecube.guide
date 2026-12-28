@@ -1,6 +1,11 @@
 # The order of Porpoise's docs. The pages themselves come from its own repo. This moves there once that repo is public.
 rootPage: index
-files: { index: README.md, api: docs/api/README.md }
+files:
+    index: README.md
+    api: docs/api/README.md
+    samples/star-catcher: games/star-catcher/README.md
+    samples/platformer: games/platformer/README.md
+    samples/pinball: games/pinball/README.md
 headings: { index: Porpoise docs }
 leaveOut: [building-a-program] # instructions for whoever makes the next sample
 sections:
@@ -8,7 +13,6 @@ sections:
         pages:
             features: "What is in the box"
             first-game: "Your first game"
-            samples: "Sample programs"
             how-do-i: "How do I…?"
             commands: "Commands"
             live: "Changes while it runs"
@@ -32,9 +36,15 @@ sections:
         pages:
             testing: "Tests"
             scripts: "Scripts in Dolphin"
+    "Sample programs":
+        pages:
+            samples: "All thirteen"
+            samples/star-catcher: "Star Catcher"
+            samples/platformer: "Coin Run"
+            samples/pinball: "Storm Harbour"
+            programs: "What the samples test"
     "Behind it":
         pages:
-            programs: "What the samples test"
             how-it-is-made: "How it is made"
             lessons: "What we learned"
     "API reference":

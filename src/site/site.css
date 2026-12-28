@@ -113,3 +113,5 @@ figcaption{margin-top:9px;color:var(--muted);font-size:14px}figcaption b{display
 .side-home{display:flex!important;align-items:center;gap:8px;margin-bottom:8px;color:var(--muted);font-size:14px}.side-home .i{width:15px;height:15px}
 @media (max-width:899px){.split,.split.even,.pair{grid-template-columns:minmax(0,1fr);gap:26px}.split{margin:48px 0}.gallery{grid-template-columns:1fr 1fr;gap:20px 12px}.project .hero-picture,.tubes{order:0}.project .hero{gap:30px}.today{padding:24px 20px}.band-title{margin-top:52px}}
 .more{margin:22px 0 0}
+.gallery a{display:block;color:inherit;text-decoration:none}.gallery a:hover b,.gallery a:focus-visible b{text-decoration:underline}
+.prose .film-box{margin:0 0 22px}
