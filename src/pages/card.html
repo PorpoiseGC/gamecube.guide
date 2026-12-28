@@ -1,0 +1,31 @@
+<!--
+title: Prepare an SD card for a GameCube or Wii: gamecube.guide
+description: Put Swiss on an SD card for your GameCube, or prepare a Wii card that writes GameCube memory cards. It works in your browser, and nothing about your card is sent anywhere.
+-->
+<h1>Prepare an SD card</h1>
+<p class="lead">Answer a few questions. This page puts the right files on your card. Your own files stay where they are, and nothing about your card is sent anywhere.</p>
+<noscript><p class="box warn">This tool needs JavaScript. You can do the same <a href="#by-hand">by hand</a>.</p></noscript>
+<div class="work" id="work" hidden>
+<div class="tool">
+<form id="form" autocomplete="off">
+{{form}}
+</form>
+<section id="needs" aria-labelledby="needs-title" hidden><h2 id="needs-title">Get these files first</h2><p>They come from their authors’ own pages. Download each one, do not unpack it, then choose it here.</p><div id="needs-list"></div></section>
+<section id="programs" aria-labelledby="programs-title"><h2 id="programs-title">Add your own programs <small>optional</small></h2><p>Choose <code>.dol</code> files, or a ZIP with an <code>apps</code> folder in it. They go in the card’s <code>apps</code> folder.</p><p><label class="button quiet">Choose programs<input type="file" id="program-files" accept=".dol,.zip" multiple></label></p><ul id="program-list" class="plain"></ul></section>
+</div>
+<section class="sd" id="sd" aria-labelledby="sd-title">
+<div class="sd-pins" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="sd-label"><h2 id="sd-title">On your card</h2><p id="sd-about"></p><ul id="plan" class="files"></ul></div>
+<div class="actions"><p id="found" hidden></p><p id="wrong" class="box warn" hidden></p>
+<button type="button" class="button" id="write" hidden>Write the files</button><button type="button" class="button" id="pick">Choose the SD card</button><button type="button" class="button quiet" id="zip">Download a ZIP instead</button>
+<p id="unsupported" hidden>This browser cannot write to a card. Download the ZIP and unpack it onto the card, or use Chrome or Edge on a computer.</p>
+<p id="status" role="status" aria-live="polite"></p></div>
+</section>
+</div>
+<section id="next" tabindex="-1" aria-labelledby="next-title" hidden><h2 id="next-title">What to do next</h2><div id="next-body"></div></section>
+<section id="format"><h2>Does the card need formatting?</h2><p>Most new cards of 32 GB or less work as they are. A GameCube with Swiss reads FAT32 and exFAT. <b>For a Wii, use FAT32.</b> This page cannot format a card or see its format.</p><p><b>Formatting erases everything on the card.</b> Copy off anything you want first, and check twice that you picked the card and not another drive.</p>
+<details><summary>On a Mac</summary><ol><li>Open Disk Utility. Choose <b>View</b>, then <b>Show All Devices</b>.</li><li>Pick the card itself, not the line below it, and choose <b>Erase</b>.</li><li>Format: <b>MS-DOS (FAT)</b>. Scheme: <b>Master Boot Record</b>.</li></ol></details>
+<details><summary>On Windows</summary><ol><li>Open File Explorer. Right-click the card and choose <b>Format</b>.</li><li>File system: <b>FAT32</b>. Windows may not offer it for cards over 32 GB. A smaller card is the easy way round that.</li></ol></details>
+<details><summary>On Linux</summary><ol><li>Open Disks (GNOME) or KDE Partition Manager and select the card.</li><li>Format the partition for use with all systems: <b>FAT</b>.</li></ol></details></section>
+<section id="by-hand"><h2>Do it by hand</h2><p>The same files and steps, without the tool. Paths start at the top of the card. Make any folder that is missing.</p>
+{{byHand}}</section>

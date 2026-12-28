@@ -1,0 +1,54 @@
+{
+  "swiss": {
+    "name": "Swiss",
+    "about": "The program that starts games and homebrew from an SD card.",
+    "by": "emukidid, Extrems and contributors",
+    "version": "v0.7.1 (r2191)",
+    "licence": "GPL-2.0",
+    "licenceFile": "swiss/licences/LICENSE.txt",
+    "home": "https://github.com/emukidid/swiss-gc",
+    "source": "https://github.com/emukidid/swiss-gc/tree/v0.7.1",
+    "url": "https://github.com/emukidid/swiss-gc/releases/download/v0.7.1/swiss_r2191.tar.xz",
+    "sha256": "c2c081168fa0c38958498f341b49a41f2ebd44890ad6e241b4cb0f886bb19317",
+    "take": {
+      "swiss/ipl.dol": { "from": "swiss_r2191/PicoLoader/gekkoboot/EXTRACT_TO_ROOT.zip", "entry": "ipl.dol", "sha256": "e8adee1d588bf1bf9e7023a329661399ff6da1b5298f5fa8665498603d53419f" },
+      "swiss/apploader.img": { "from": "swiss_r2191/PicoLoader/gekkoboot/EXTRACT_TO_ROOT.zip", "entry": "swiss/patches/apploader.img", "sha256": "ea3d87e24beee8acd55484587937b74dec7e368a486180615f03b366678c80e8" },
+      "swiss/swiss_boot.gci": { "from": "swiss_r2191/MemoryCard/boot.gci", "sha256": "8c63e9eb5b9c00ca8ffc73d71ee6f2118f869f9152fd9d45a7bae204bb0e5bbf" }
+    },
+    "licences": { "from": "swiss_r2191/Wii/EXTRACT_TO_ROOT.zip", "to": "swiss/licences/" }
+  },
+  "gekkoboot": {
+    "name": "gekkoboot",
+    "about": "A tiny starter. It finds Swiss on the SD card and runs it.",
+    "by": "novenary and contributors",
+    "version": "r9.4",
+    "licence": "GPL-2.0",
+    "licenceFile": "gekkoboot/LICENCE.txt",
+    "licenceUrl": "https://raw.githubusercontent.com/redolution/gekkoboot/r9.4/LICENSE",
+    "home": "https://github.com/redolution/gekkoboot",
+    "source": "https://github.com/redolution/gekkoboot/tree/r9.4",
+    "url": "https://github.com/redolution/gekkoboot/releases/download/r9.4/gekkoboot-r9.4.zip",
+    "sha256": "32254e2c8cf513e256cb21520547e2aa75c365e0728d838e534cfab1c9642638",
+    "take": {
+      "gekkoboot/gekkoboot_memcard.gci": { "entry": "gekkoboot_memcard.gci", "sha256": "5042a26d2f9e43d26beb8dc4b7e6442ef8f2508872ae52a5d9e609ff6af97afe" }
+    }
+  },
+  "gcmm": {
+    "name": "GCMM",
+    "about": "GameCube Memory Manager. It copies saves between an SD card and a memory card.",
+    "by": "dsbomb, justb, suloku and contributors",
+    "version": "1.5.2",
+    "licence": "GPL-3.0",
+    "licenceFile": "gcmm/LICENCE.txt",
+    "licenceUrl": "https://raw.githubusercontent.com/suloku/gcmm/1.5.2/COPYING",
+    "home": "https://github.com/suloku/gcmm",
+    "source": "https://github.com/suloku/gcmm/tree/1.5.2",
+    "url": "https://github.com/suloku/gcmm/releases/download/1.5.2/gcmm_1.5.2.zip",
+    "sha256": "840dbfea6d4fbd5f266dcda92e69088d78fb95987685a2d65285d07b66986f5f",
+    "take": {
+      "gcmm/boot.dol": { "entry": "gcmm_1.5.2/wii/gcmm/boot.dol", "sha256": "b8fae6b27ab91011387fd2e5bef63ba75d79de71d1030d50ea8ae2df02064922" },
+      "gcmm/icon.png": { "entry": "gcmm_1.5.2/wii/gcmm/icon.png", "sha256": "fa3cf01e45aa15c0b039d5fdec6bdcd8ba27dde347653b67d991f339eae6c119" },
+      "gcmm/meta.xml": { "entry": "gcmm_1.5.2/wii/gcmm/meta.xml", "sha256": "0380543841dee62a1bf53d6abf38c6d273ca1a06007722842e39152e71f2709b" }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "gamecube.guide",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The website gamecube.guide: guides and tools for running your own software on a Nintendo GameCube.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "fetch": "node scripts/fetch.mjs",
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/serve.mjs",
+    "test": "node --test test/*.test.mjs",
+    "test:browser": "node test/browser.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.62.1"
+  }
+}
