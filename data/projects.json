@@ -20,7 +20,7 @@
   },
   {
     "id": "gcdev", "name": "gcdev", "icon": "bench", "repo": "https://github.com/LukeTowers/gcdev", "public": false,
-    "local": "../gcdev", "commit": "4e54693c65e1dd3103c68e395c259c96848291bf", "date": "2026-12-28",
+    "local": "../gcdev", "commit": "b1c4503bbe5509b896ca10ce9478ef6faec9b09d", "date": "2026-12-28",
     "note": "gcdev is an early preview, and you cannot download it yet. It needs a Mac. Everything here was checked in the Dolphin emulator. It has not yet run anything on a real GameCube.",
     "pictures": {}
   }
