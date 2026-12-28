@@ -1,7 +1,7 @@
 [
   {
     "id": "porpoise", "name": "Porpoise", "icon": "wave", "repo": "https://github.com/LukeTowers/gckit", "public": false,
-    "local": "../gckit", "commit": "e394a0dca09362ef5aa7cd98d6c579e6a69f0b64", "date": "2026-12-28",
+    "local": "../gckit", "commit": "2803393be957a5f8cb83ea6bdd191edb3842d833", "date": "2026-12-28",
     "note": "Porpoise is an early preview, and you cannot download it yet. In the code it is still called \"the kit\", with `./kit.sh` as its command. It has run in the Dolphin emulator, not yet on a real GameCube.",
     "pictures": {
       "star-catcher.png": "games/star-catcher/flows/approved/looks/later.png",

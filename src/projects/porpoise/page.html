@@ -73,6 +73,25 @@ fn menu(&mut self, menu: &mut Menu) {
 }
 </pre></div></section>
 
+<section class="split"><div>
+<pre data-lang="blade">
+<column class="p-4 bg-white/5 border border-white/20">
+    <text class="pb-2 text-sky">
+        Values that the controller changes
+    </text>
+    <toggle :value="MUSIC_ON">Music</toggle>
+    <slider :value="&mut self.volume" min="0" max="10">
+        Volume
+    </slider>
+    <pick :value="&mut self.level" :options="&LEVELS">
+        Level
+    </pick>
+</column>
+<text class="text-center text-grey">
+    Music is kept on the memory card
+</text>
+</pre></div><div><h2>Screens like Blade and Tailwind</h2><p>For more than a list, describe the screen with tags and classes, in a file of its own or right in the Rust code. The stick finds its way from button to button by itself.</p><p>Save the file, and the running game shows the new screen. A misspelled class is an error that says what you may have meant.</p><img class="tube" src="/pictures/porpoise/games/elements/flows/approved/looks/values.png" width="640" height="480" alt="The sample Elements: a box with a toggle for music, a slider for volume and a choice of level." loading="lazy"><p><a href="/porpoise/docs/views/">How views work</a></p></div></section>
+
 <h2 class="band-title">The hard parts are done for you</h2>
 <div class="cards">
 <section class="tile"><span class="badge">{{i:card}}</span><h3><a href="/porpoise/docs/saving/">Saves in one line</a></h3><p><code>save("best", 12)</code> puts it on the memory card. The game does not wait for the card, and the player is told if there is none.</p></section>
@@ -96,6 +115,6 @@ fn menu(&mut self, menu: &mut Menu) {
 <figure><a href="/porpoise/docs/samples/#music-player"><img class="tube" src="/pictures/porpoise/music-player.png" width="640" height="480" alt="A list of folders and songs on an SD card." loading="lazy"><figcaption><b>Music Player</b> Songs from an SD card</figcaption></a></figure>
 <figure><a href="/porpoise/docs/samples/#controller-tester"><img class="tube" src="/pictures/porpoise/controller-tester.png" width="640" height="480" alt="Buttons, sticks and triggers of several controllers on one screen." loading="lazy"><figcaption><b>Controller Tester</b> Every button, four players</figcaption></a></figure>
 </div>
-<p><a href="/porpoise/docs/samples/">All thirteen samples, and what to read each one for</a></p>
+<p><a href="/porpoise/docs/samples/">All the samples, and what to read each one for</a></p>
 
 <section class="today" id="today"><h2>What works today</h2><div class="split even"><div><h3>{{i:check}} Done</h3><ul><li>The samples above run in the Dolphin emulator</li><li>Tests, scripts that play a game, and checks that pictures stay the same</li><li>Building the file that a loader such as Swiss can start</li></ul></div><div><h3>{{i:flask}} Not yet</h3><ul><li>Nothing has run on a real GameCube, so its speed there is unknown</li><li>It is tried only on a Mac, and needs Rust, Docker and <a href="/gcdev/">gcdev</a></li><li>In the code it is still called “the kit”. It gets its name before the first release</li><li>There is no download and no licence yet</li></ul></div></div></section>

@@ -23,6 +23,7 @@ sections:
             pictures: "Pictures"
             words: "Words"
             menus: "Menus"
+            views: "Views"
             sound: "Sound"
             saving: "Saving"
             assets: "Assets"
@@ -38,7 +39,7 @@ sections:
             scripts: "Scripts in Dolphin"
     "Sample programs":
         pages:
-            samples: "All thirteen"
+            samples: "All of them"
             samples/star-catcher: "Star Catcher"
             samples/platformer: "Coin Run"
             samples/pinball: "Storm Harbour"
@@ -54,6 +55,7 @@ sections:
             api/scenes: "Scenes"
             api/controllers: "Controllers"
             api/menus: "Menus"
+            api/views: "Views"
             api/words: "Words"
             api/shapes: "Shapes"
             api/colours: "Colours"

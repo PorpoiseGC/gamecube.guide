@@ -9,13 +9,13 @@ import { icon } from './icons.mjs';
 const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 export const slug = (s) => s.toLowerCase().replace(/<[^>]+>|[^\p{L}\p{N}\s-]/gu, '').trim().replace(/\s+/g, '-');
 const CALLOUTS = { NOTE: ['Note', 'issue'], TIP: ['Tip', 'check'], IMPORTANT: ['Important', 'issue'], WARNING: ['Warning', 'issue'], CAUTION: ['Careful', 'shield'] };
-const LANGUAGES = { c: 'C', sh: 'Terminal', bash: 'Terminal', rust: 'Rust', python: 'Python', toml: 'TOML', yaml: 'YAML', make: 'Makefile', text: 'Text', diff: 'Changes' };
+const LANGUAGES = { c: 'C', sh: 'Terminal', bash: 'Terminal', rust: 'Rust', blade: 'View', python: 'Python', toml: 'TOML', yaml: 'YAML', make: 'Makefile', text: 'Text', diff: 'Changes' };
 const SITE = 'https://gamecube.guide';
 const out = '<svg class="out" viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1h6v6M9 1 1 9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="sr"> (opens in a new tab)</span>';
 /** Marks links in a finished page that leave the site: they open in a new tab, and say so. */
 export const outward = (html) => html.replace(/<a href="(https?:\/\/[^"]+)"([^>]*)>([\s\S]*?)<\/a>/g, (all, href, rest, text) => href.startsWith(SITE) || rest.includes('target=') ? all : `<a href="${href}"${rest} target="_blank" rel="noopener">${text}${text.includes('<svg') ? '<span class="sr"> (opens in a new tab)</span>' : out}</a>`);
 
-const colour = (code, lang) => lang && hljs.getLanguage(lang) ? hljs.highlight(code, { language: lang }).value : '';
+const colour = (code, name) => { const lang = name === 'blade' ? 'html' : name; return lang && hljs.getLanguage(lang) ? hljs.highlight(code, { language: lang }).value : ''; };
 /** A framed piece of code, for the pages that are not Markdown. */
 export const codeBlock = (lang, code) => `<div class="code"><div class="code-top"><span>${LANGUAGES[lang] || lang}</span></div><pre tabindex="0"><code>${colour(code, lang) || esc(code)}</code></pre></div>`;
 
