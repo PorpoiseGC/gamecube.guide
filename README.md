@@ -8,6 +8,10 @@ The source of [gamecube.guide](https://gamecube.guide): guides and tools for run
 
 - **[The card tool](src/card)** prepares an SD card in the browser. It can put Swiss on a card for a GameCube, or prepare a Wii card that writes a save exploit to a GameCube memory card. It shows what it will write, never deletes, keeps a copy of any file it replaces, and reads every file back to check it. Browsers that cannot write to a card get a ZIP.
 
+- **[The Guide](docs/guide)** takes someone from a console in a cupboard to their first program.
+- **[The Handbook](docs/handbook)** explains how a GameCube works and how to write for it.
+- **[The docs builder](scripts/docs.mjs)** turns folders of Markdown with a `toc.yaml` into the site's pages, with search. `data/sections.json` lists the folders.
+
 ## What has been tested
 
 | What | How |
@@ -16,6 +20,8 @@ The source of [gamecube.guide](https://gamecube.guide): guides and tools for run
 | The whole page in Chrome, writing to Chrome's private storage in place of a card | Automatic test |
 | Chrome opening the top folder of a FAT32 card | A disk image on a Mac |
 | Swiss starting from a card with these files | The Dolphin emulator |
+| Every written page, at two sizes, light and dark | Automatic test in Chrome |
+| The C samples in the Handbook | Compiled with libogc2, not all run |
 | The Melee save route from a Wii | A real Wii and GameCube, with a small test program as the boot file |
 
 **Not tested yet:** writing to a real SD card from the page, Windows and Linux, and Swiss from this card on a real GameCube.
@@ -32,7 +38,17 @@ npm start
 
 `fetch` downloads Swiss, gekkoboot and GCMM from their authors' releases, checks each against a known SHA-256, and unpacks what the cards need. None of it is kept in this repo. Then open http://localhost:8790.
 
-`npm test` runs the quick tests. `npm run test:browser` tries the page in Chrome.
+| Command | What it does |
+|---|---|
+| `npm test` | The quick tests |
+| `npm run build` | Builds the site, and stops if a link goes nowhere or a page is missing from a `toc.yaml` |
+| `node test/docs.mjs` | Opens every page in Chrome, wide and narrow, and tries the search |
+| `node test/samples.mjs` | Compiles the C samples. Needs Docker and the libogc2 image |
+| `npm run test:browser` | Tries the card tool in Chrome |
+
+## Change a page
+
+Pages are in `docs/`. One paragraph is one line. Add a new page to that folder's `toc.yaml`, and say on the page what you tried yourself.
 
 ## Change what goes on a card
 

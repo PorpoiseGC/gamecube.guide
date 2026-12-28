@@ -10,14 +10,16 @@
 <meta property="og:description" content="{{description}}">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/site.css">
+<script type="module" src="/site.js"></script>
 {{head}}
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
-<header class="top"><a class="name" href="/">gamecube<span>.guide</span></a><nav aria-label="Main"><a href="/card/">Prepare a card</a><a href="/files/">Files and credits</a></nav></header>
+<header class="top"><a class="name" href="/">gamecube<span>.guide</span></a><nav aria-label="Main"><a href="/guide/">Guide</a><a href="/handbook/">Handbook</a><a href="/card/">Prepare a card</a><a href="/files/">Files and credits</a><button type="button" id="search-open" class="find" hidden>Search</button></nav></header>
 <main id="main">
 {{body}}
 </main>
-<footer><p>Not connected with Nintendo. GameCube and Wii are Nintendo’s names. We do not host games or anything of Nintendo’s.</p><p>Early version. <a href="https://github.com/PorpoiseGC/gamecube.guide">See the code or report a problem</a>.</p></footer>
+<footer><p>Not connected with Nintendo. GameCube and Wii are Nintendo’s names. We do not host games or anything of Nintendo’s.</p><p>Early version. <a href="/about/">How this site is made</a>. <a href="https://github.com/PorpoiseGC/gamecube.guide">See the code or report a problem</a>.</p></footer>
+<dialog id="search" aria-label="Search"><form><label for="search-field">Search the site</label><div class="row"><input id="search-field" type="search" autocomplete="off"><button type="button" class="button quiet" data-close>Close</button></div><p role="status"></p><ul class="plain"></ul></form></dialog>
 </body>
 </html>

@@ -1,0 +1,17 @@
+rootPage: index
+sections:
+    "Before you start":
+        pages:
+            your-console: "What do you have?"
+            ways-in: "Choose a way in"
+    "Set it up":
+        pages:
+            sd-card: "The SD card"
+            chip: "Start from a chip"
+            game-save: "Start from a game save"
+    "Use it":
+        pages:
+            first-program: "Run your first program"
+            app-store: "Get more programs"
+            problems: "When something goes wrong"
+            next: "Where to go next"

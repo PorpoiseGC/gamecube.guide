@@ -2,6 +2,7 @@
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { docPage, readSection, render } from './docs.mjs';
 import { recipe, QUESTIONS, DEFAULTS, applies } from '../src/card/recipes.js';
 
 const root = fileURLToPath(new URL('..', import.meta.url)), dist = join(root, 'dist'), files = join(root, '.cache/files');
@@ -20,8 +21,8 @@ write('files/manifest.json', JSON.stringify({ files: manifest, sources: Object.f
 
 const layout = readFileSync(join(root, 'src/pages/layout.html'), 'utf8');
 const page = (path, name, extra = {}) => {
-  const raw = readFileSync(join(root, `src/pages/${name}.html`), 'utf8'), [, head, body] = raw.match(/^<!--([\s\S]*?)-->\n([\s\S]*)$/), meta = Object.fromEntries(head.trim().split('\n').map(l => l.trim().split(/:\s(.*)/s).slice(0, 2)));
-  const fill = { ...meta, head: '', path: path.replace(/index\.html$/, ''), ...extra, body: body.replace(/\{\{(\w+)\}\}/g, (_, k) => extra[k] ?? '') };
+  const raw = extra.raw ?? readFileSync(join(root, `src/pages/${name}.html`), 'utf8'), [, head, body] = raw.match(/^<!--([\s\S]*?)-->\n([\s\S]*)$/), meta = Object.fromEntries(head.trim().split('\n').map(l => l.trim().split(/:\s(.*)/s).slice(0, 2)));
+  const fill = { ...meta, head: '', path: path.replace(/index\.html$/, ''), ...extra, body: extra.content ?? body.replace(/\{\{(\w+)\}\}/g, (_, k) => extra[k] ?? '') };
   write(path, layout.replace(/\{\{(\w+)\}\}/g, (_, k) => k === 'title' || k === 'description' ? esc(fill[k]) : fill[k] ?? ''));
 };
 
@@ -37,6 +38,21 @@ const table = Object.values(sources).map(s => `<section class="source"><h2>${s.n
 
 page('index.html', 'home');
 page('card/index.html', 'card', { form, byHand, head: '<script type="module" src="/card/tool.js"></script>' });
+page('about/index.html', 'about');
 page('files/index.html', 'files', { table });
 page('404.html', '404', { head: '<meta name="robots" content="noindex">' });
+
+// The written parts. Each section is a folder of Markdown with a toc.yaml.
+const sections = JSON.parse(readFileSync(join(root, 'data/sections.json'))).filter(s => existsSync(join(root, s.dir, 'toc.yaml'))).map(s => readSection({ ...s, dir: join(root, s.dir) }));
+const problems = render(sections, new Set(['/', '/card/', '/files/', '/about/', ...Object.keys(manifest).map(f => '/files/' + f)])), search = [];
+for (const s of sections) for (const p of s.pages) {
+  const home = p === s.pages[0] && !p.group;
+  page(p.url.slice(1) + 'index.html', '', { raw: `<!--\ntitle: ${home ? s.name : p.title + ': ' + s.name}, gamecube.guide\ndescription: ${p.summary.replaceAll('-->', '').slice(0, 200)}\n-->\n`, doc: true, content: docPage(s, p) });
+  write(p.url.slice(1) + 'page.md', p.source); search.push({ u: p.url, t: p.h1 || p.title, s: s.name, h: p.headings.map(h => [h.text, h.anchor]), x: p.text });
+}
+search.push({ u: '/card/', t: 'Prepare an SD card', s: 'Tools', h: [], x: 'Put Swiss on an SD card for a GameCube, SD2SP2, GC2SD, SD Gecko or PicoLoader, or prepare a Wii card that writes GameCube memory cards.' });
+write('search.json', JSON.stringify(search));
+write('llms.txt', `# gamecube.guide\n\n> Guides and tools for running your own software on a Nintendo GameCube. Every page is also available as Markdown.\n\n${sections.map(s => `## ${s.name}\n\n${s.pages.map(p => `- [${p.title}](https://gamecube.guide${p.url}page.md): ${p.summary}`).join('\n')}`).join('\n\n')}\n`);
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['/', '/card/', '/files/', '/about/', ...sections.flatMap(s => s.pages.map(p => p.url))].map(u => `<url><loc>https://gamecube.guide${u}</loc></url>`).join('')}</urlset>\n`);
+if (problems.length) { console.error(problems.join('\n')); if (!process.env.DRAFT) process.exit(1); }
 console.log('Built dist/');

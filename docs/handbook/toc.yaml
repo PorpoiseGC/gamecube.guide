@@ -1,0 +1,25 @@
+rootPage: index
+sections:
+    "Making a program":
+        pages:
+            making/tools: "The tools"
+            making/first-program: "Your first program"
+            making/structure: "How a game is put together"
+            making/emulator: "Testing in Dolphin"
+            making/debugging: "Finding faults on a console"
+            making/performance: "Making it fast"
+    "The machine":
+        pages:
+            hardware/overview: "Inside the GameCube"
+            hardware/memory: "Processor and memory"
+            hardware/graphics: "Graphics"
+            hardware/textures: "Textures"
+            hardware/video: "Getting a picture on the TV"
+            hardware/audio: "Sound"
+            hardware/ports-and-storage: "Ports and storage"
+            hardware/memory-cards: "Memory cards"
+    "The people":
+        pages:
+            scene/history: "A short history"
+            scene/projects: "Projects to know"
+            scene/sharing: "Sharing your work"

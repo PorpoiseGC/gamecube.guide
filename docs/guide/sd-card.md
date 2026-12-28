@@ -1,0 +1,30 @@
+# The SD card
+
+The SD card holds Swiss and every program you add later. Swiss is a file browser for the GameCube: it shows what is on the card and starts what you pick.
+
+## The easy way
+
+Use our [card tool](/card/). It asks what you have, shows the files it will write, and puts them on the card. It works in Chrome and Edge on a computer. In other browsers it gives you a ZIP to unpack.
+
+It does not delete anything on the card. If it has to replace a file, it keeps the old one.
+
+## By hand
+
+1. Format the card as FAT32 or exFAT, if it is not already. **This erases it.** [How to do that](/card/#format).
+2. Download [ipl.dol](/files/swiss/ipl.dol). That is Swiss, under the name the starters look for. Put it at the top of the card, not in a folder.
+3. Make a folder called `swiss`, and inside it one called `patches`. Put [apploader.img](/files/swiss/apploader.img) there. It lets a game return to Swiss.
+4. Eject the card before you pull it out.
+
+## Where it plugs in
+
+| Adapter | Where | Notes |
+|---|---|---|
+| GC2SD, SD Gecko and similar | A memory card slot | Use Slot B. Many save routes need Slot A for the memory card |
+| SD2SP2 | Serial Port 2, under the console | Leaves both memory card slots free. DOL-001 only |
+| SD2SP1 | Serial Port 1, under the console | For any console. Needs a recent Swiss |
+
+Turn the console off before you add or remove an adapter. The same card works in any of them.
+
+## Keep Swiss up to date
+
+New versions fix problems with particular games and adapters. To update, run the card tool again: it replaces `ipl.dol` and keeps your settings, which Swiss stores in other files. Swiss's own news is on [its releases page](https://github.com/emukidid/swiss-gc/releases).
