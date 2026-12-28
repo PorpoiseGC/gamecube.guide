@@ -39,6 +39,7 @@ sections:
             sound: "Sound"
             saving: "Saving"
             assets: "Assets"
+            making-assets: "Assets from your code"
     "Go further":
         pages:
             motion: "Movement that feels right"

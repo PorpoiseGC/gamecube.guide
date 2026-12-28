@@ -1,7 +1,7 @@
 [
   {
-    "id": "porpoise", "name": "Porpoise", "icon": "wave", "shareAlt": "Porpoise, with a porpoise that looks out of the water", "repo": "https://github.com/PorpoiseGC/framework", "local": "../framework", "commit": "db8174b2c738ad6f3f22b602a430837a24eae3d3", "date": "2026-12-28",
-    "samples": { "repo": "https://github.com/PorpoiseGC/porpoise-samples", "local": "../porpoise-samples", "commit": "5c4cf1d914914e546d9639ea3f5ed63b2d93f219", "folder": "games/" },
+    "id": "porpoise", "name": "Porpoise", "icon": "wave", "shareAlt": "Porpoise, with a porpoise that looks out of the water", "repo": "https://github.com/PorpoiseGC/framework", "local": "../framework", "commit": "9c2920ff95228dbada05942e14a1774f3ac065d2", "date": "2026-12-28",
+    "samples": { "repo": "https://github.com/PorpoiseGC/porpoise-samples", "local": "../porpoise-samples", "commit": "7b5a5fb5a8a475bf9e8c5bdfe3558e7c6674edca", "folder": "games/" },
     "note": "Porpoise is an early preview, and it needs a Mac. It has run in the Dolphin emulator, not yet on a real GameCube.",
     "pictures": {
       "star-catcher.png": "games/star-catcher/flows/approved/looks/later.png",
