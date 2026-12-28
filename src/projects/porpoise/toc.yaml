@@ -6,6 +6,18 @@ files:
     samples/star-catcher: games/star-catcher/README.md
     samples/platformer: games/platformer/README.md
     samples/pinball: games/pinball/README.md
+    samples/block-world: games/block-world/README.md
+    samples/maze-shooter: games/maze-shooter/README.md
+    samples/comet-courier: games/comet-courier/README.md
+    samples/number-puzzles: games/picross/README.md
+    samples/cubeaway: games/console-explorer/README.md
+    samples/music-player: games/music-player/README.md
+    samples/card-manager: games/card-manager/README.md
+    samples/controller-tester: games/controller-tester/README.md
+    samples/web-panel: games/web-panel/README.md
+    samples/chip-8: games/chip-8/README.md
+    samples/elements: games/elements/README.md
+    samples/spinning-cube: games/spinning-cube/README.md
 headings: { index: Porpoise docs }
 leaveOut: [building-a-program] # instructions for whoever makes the next sample
 sections:
@@ -43,6 +55,18 @@ sections:
             samples/star-catcher: "Star Catcher"
             samples/platformer: "Coin Run"
             samples/pinball: "Storm Harbour"
+            samples/block-world: "Block World"
+            samples/maze-shooter: "Maze Shooter"
+            samples/comet-courier: "Comet Courier"
+            samples/number-puzzles: "Number puzzles"
+            samples/cubeaway: "Cubeaway"
+            samples/music-player: "Music Player"
+            samples/card-manager: "Card Manager"
+            samples/controller-tester: "Controller Tester"
+            samples/web-panel: "Web Panel"
+            samples/chip-8: "CHIP-8"
+            samples/elements: "Elements"
+            samples/spinning-cube: "Spinning Cube"
             programs: "What the samples test"
     "Behind it":
         pages:
