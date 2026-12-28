@@ -6,8 +6,8 @@ export function wantsMarkdown(accept) {
   return (q['text/markdown'] || 0) > 0 && q['text/markdown'] >= (q['text/html'] ?? 0);
 }
 
-/** /guide/ becomes /guide/index.md, and /guide/ways-in/ becomes /guide/ways-in.md. */
-export const markdownPath = (path) => { const bare = path.replace(/\/$/, ''); return /\.\w+$/.test(bare) ? null : /^\/[^/]+$/.test(bare) ? `${bare}/index.md` : `${bare}.md`; };
+/** /guide/ becomes /guide/index.md, /porpoise/docs/ becomes /porpoise/docs/index.md, and /guide/ways-in/ becomes /guide/ways-in.md. */
+export const markdownPath = (path) => { const bare = path.replace(/\/$/, ''); return /\.\w+$/.test(bare) ? null : /^\/([^/]+|(porpoise|gcdev)\/docs)$/.test(bare) ? `${bare}/index.md` : `${bare}.md`; };
 
 export default {
   async fetch(request, env) {

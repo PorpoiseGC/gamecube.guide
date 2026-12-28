@@ -21,6 +21,14 @@ async function cubeaway() {
 }
 const viewer = process.env.CUBEAWAY ? null : cubeaway();
 
+// The docs and a few pictures of our own projects, at the commit named in data/projects.json: from the folder beside this one, or from GitHub once they are public. Without either, the site is built without them.
+for (const p of JSON.parse(readFileSync(join(root, 'data/projects.json')))) {
+  const to = join(cache, 'projects', p.id), has = (dir) => { try { execFileSync('git', ['-C', dir, 'cat-file', '-e', `${p.commit}^{commit}`], { stdio: 'ignore' }); return true; } catch { return false; } }; let from = join(root, p.local);
+  if (!has(from)) { if (!p.public) { rmSync(to, { recursive: true, force: true }); console.log(`${p.name} is not public yet, and there is no copy beside this folder. The site leaves it out.`); continue; } from = join(cache, 'projects', `${p.id}.git`); if (!has(from)) { rmSync(from, { recursive: true, force: true }); execFileSync('git', ['clone', '--quiet', '--bare', p.repo, from], { stdio: 'inherit' }); } }
+  rmSync(to, { recursive: true, force: true }); mkdirSync(to, { recursive: true });
+  execFileSync('tar', ['-x', '-C', to], { input: execFileSync('git', ['-C', from, 'archive', p.commit, 'README.md', 'docs', ...Object.values(p.pictures)], { maxBuffer: 1 << 28 }) }); writeFileSync(join(to, '.commit'), p.commit); console.log(`${p.name}: docs ready at ${p.commit.slice(0, 7)}`);
+}
+
 rmSync(out, { recursive: true, force: true }); mkdirSync(cache, { recursive: true });
 for (const [id, s] of Object.entries(sources)) {
   const file = join(cache, `${s.sha256.slice(0, 12)}-${s.url.split('/').pop()}`);

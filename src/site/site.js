@@ -32,5 +32,8 @@ const marks = new Map(all('.toc li a').map(a => [document.getElementById(decodeU
 if (marks.size) { let due = 0; const look = () => { due = 0; const line = 150, heads = [...marks.keys()], end = innerHeight + scrollY >= document.documentElement.scrollHeight - 4; let now = heads.filter(h => h.getBoundingClientRect().top < line).at(-1) || heads[0]; if (end && heads.at(-1).getBoundingClientRect().top < innerHeight) now = heads.at(-1); for (const [h, a] of marks) { a.classList.toggle('here', h === now); if (h === now) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); } }; addEventListener('scroll', () => { due ||= requestAnimationFrame(look); }, { passive: true }); addEventListener('resize', look); look(); }
 const here = $('.docs .drawer [aria-current=page]'), side = $('.docs .drawer'); if (here && side.scrollHeight > side.clientHeight) side.scrollTop = here.offsetTop - side.clientHeight / 2;
 
+// ---- short films: our own button, because the browser's covers the captions ----
+for (const v of all('.film')) { const b = document.createElement('button'), say = () => { b.textContent = v.paused ? 'Play' : 'Pause'; }; b.type = 'button'; v.controls = false; b.addEventListener('click', () => { if (v.paused) v.play(); else v.pause(); }); v.addEventListener('play', say); v.addEventListener('pause', say); say(); v.after(b); }
+
 // ---- old links: Cubeaway used to be the home page ----
 if (location.pathname === '/' && /^#(explore|guide)(\/|$)/.test(location.hash)) location.replace('/explore/' + location.hash);

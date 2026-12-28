@@ -1,0 +1,62 @@
+<!--
+title: Porpoise: make GameCube games in Rust
+description: Porpoise is a small framework for making GameCube games and tools in Rust, with changes that show while the game runs, tests that take a second, and saves in one line. An early preview.
+-->
+<div class="hero"><div><h1>Make your own GameCube game.</h1><p>Porpoise is a small framework for making games and tools in Rust. Save the file, and the running game changes about a second later.</p><div class="hero-buttons"><a class="button" href="/porpoise/docs/first-game/">Your first game {{i:right}}</a><a class="button quiet" href="/porpoise/docs/">{{i:book}} Read the docs</a></div><p class="early-line">{{i:flask}} <span>An early preview. You cannot download it yet. <a href="#today">See what works today</a></span></p></div>
+<div class="tubes"><img class="tube back" src="/pictures/porpoise/block-world.png" width="640" height="480" alt=""><img class="tube front" src="/pictures/porpoise/platformer.png" width="640" height="480" alt="Coin Run, a sample game: a small figure walks through green hills, below a row of coins." fetchpriority="high"></div></div>
+
+<section class="split"><div><h2>The code reads like the game</h2><p>A game is made of scenes. <code>update</code> says what happens, 60 times a second. <code>draw</code> says what it looks like. Put <code>star.png</code> in the <code>assets</code> folder, and <code>STAR</code> is there to draw.</p><p>This is the heart of Star Catcher. The whole game is 116 lines, with a title, lives, sound and a best score on the memory card.</p><img class="tube" src="/pictures/porpoise/star-catcher.png" width="640" height="480" alt="Star Catcher: a blue ship among falling stars and rocks, with two stars caught and two lives left." loading="lazy"></div>
+<div>
+<pre data-lang="rust">
+impl Scene for Play {
+    fn update(&mut self) {
+        self.ship += stick() * 5;
+        self.ship.keep_on_screen();
+
+        if every(30) {
+            self.stars.push(point(random(20, 620), -20));
+        }
+        for star in &mut self.stars {
+            star.y += 3.0;
+        }
+
+        let caught = self.stars
+            .remove_if(|star| star.near(self.ship, 28));
+        if caught > 0 {
+            self.score += caught;
+            play(COIN);
+        }
+    }
+
+    fn draw(&self) {
+        for star in &self.stars {
+            draw(STAR, star);
+        }
+        draw(SHIP, self.ship);
+        text!(40, 30, "Stars {}", self.score);
+    }
+}
+</pre></div></section>
+
+<h2 class="band-title">The hard parts are done for you</h2>
+<div class="cards">
+<section class="tile"><span class="badge">{{i:card}}</span><h3><a href="/porpoise/docs/how-do-i/#saving">Saves in one line</a></h3><p><code>save("best", 12)</code> puts it on the memory card. The game does not wait for the card, and the player is told if there is none.</p></section>
+<section class="tile"><span class="badge">{{i:check}}</span><h3><a href="/porpoise/docs/testing/">Tests that take a second</a></h3><p>A test presses buttons and reads the screen, as a player would. It runs on your computer, without an emulator.</p></section>
+<section class="tile"><span class="badge">{{i:cube}}</span><h3><a href="/porpoise/docs/worlds/">Worlds with depth</a></h3><p>Put a 3D model in the folder and draw it. Lights, fog, shine and see-through parts are there when you want them.</p></section>
+<section class="tile"><span class="badge">{{i:menu}}</span><h3><a href="/porpoise/docs/how-do-i/#a-menu">Menus, one line for each row</a></h3><p>Buttons, switches, numbers and lists. They can remember what the player chose.</p></section>
+<section class="tile"><span class="badge">{{i:file}}</span><h3><a href="/porpoise/docs/apps/">Not only games</a></h3><p>Read an SD card, play long music files, or open a page on the console from your phone.</p></section>
+<section class="tile"><span class="badge">{{i:shield}}</span><h3><a href="/porpoise/docs/testing/#mistakes-that-dolphin-forgives">A stricter emulator</a></h3><p>One command looks for two kinds of mistakes that an emulator usually hides and a real console does not.</p></section>
+</div>
+
+<h2 class="band-title">Made with it</h2><p class="band-lead">These samples exist to find out what a framework needs. We made their art ourselves. The pictures are from the emulator.</p>
+<div class="gallery">
+<figure><img class="tube" src="/pictures/porpoise/block-world.png" width="640" height="480" alt="A world of blocks with grass, sand and trees." loading="lazy"><figcaption><b>Block World</b> Dig and build</figcaption></figure>
+<figure><img class="tube" src="/pictures/porpoise/maze-shooter.png" width="640" height="480" alt="A stone maze seen through the player's eyes." loading="lazy"><figcaption><b>Maze Shooter</b> A maze in first person</figcaption></figure>
+<figure><img class="tube" src="/pictures/porpoise/comet-courier.png" width="640" height="480" alt="A small orange ship between grey rocks, above a blue grid." loading="lazy"><figcaption><b>Comet Courier</b> Fly, dodge and collect</figcaption></figure>
+<figure><img class="tube" src="/pictures/porpoise/pinball.png" width="640" height="480" alt="A pinball table with a harbour, a lighthouse and red flippers." loading="lazy"><figcaption><b>Storm Harbour</b> Pinball with three balls at once</figcaption></figure>
+<figure><img class="tube" src="/pictures/porpoise/picross.png" width="640" height="480" alt="A number puzzle with some yellow squares filled in." loading="lazy"><figcaption><b>Picross</b> Number puzzles</figcaption></figure>
+<figure><img class="tube" src="/pictures/porpoise/controller-tester.png" width="640" height="480" alt="Buttons, sticks and triggers of several controllers on one screen." loading="lazy"><figcaption><b>Controller Tester</b> Every button, four players</figcaption></figure>
+</div>
+<p><a href="/porpoise/docs/programs/">What each sample tests</a></p>
+
+<section class="today" id="today"><h2>What works today</h2><div class="split even"><div><h3>{{i:check}} Done</h3><ul><li>The samples above run in the Dolphin emulator</li><li>Tests, scripts that play a game, and checks that pictures stay the same</li><li>Building the file that a loader such as Swiss can start</li></ul></div><div><h3>{{i:flask}} Not yet</h3><ul><li>Nothing has run on a real GameCube, so its speed there is unknown</li><li>It is tried only on a Mac, and needs Rust, Docker and <a href="/gcdev/">gcdev</a></li><li>In the code it is still called “the kit”. It gets its name before the first release</li><li>There is no download and no licence yet</li></ul></div></div></section>

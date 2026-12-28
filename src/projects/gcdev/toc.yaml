@@ -1,0 +1,14 @@
+# The order of gcdev's docs. The pages themselves come from its own repo. This moves there once that repo is public.
+rootPage: index
+files: { index: README.md }
+headings: { index: gcdev docs }
+sections:
+    "Use it":
+        pages:
+            projects: "Add it to a program"
+            flows: "Flows"
+            profiling: "Profiling"
+    "Out into the world":
+        pages:
+            console: "The console"
+            releases: "Releases"

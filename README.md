@@ -12,6 +12,7 @@ The source of [gamecube.guide](https://gamecube.guide): guides and tools for run
 - **[The Handbook](docs/handbook)** explains how a GameCube works and how to write for it.
 - **[Cubeaway](https://github.com/PorpoiseGC/cubeaway)**, the GameCube you can take apart in 3D, is shown at `/explore/`. It lives in its own repo. `data/cubeaway.json` names the version we use.
 - **[The docs builder](scripts/docs.mjs)** turns folders of Markdown with a `toc.yaml` into the site's pages, with breadcrumbs, a list of what is on the page, and search. `data/sections.json` lists the folders.
+- **Porpoise and gcdev**, our own projects, have a page each in [`src/projects`](src/projects) and docs that come from their own repos. `data/projects.json` names the version of each. Neither is public yet, so without a copy beside this folder the site is built without them.
 - **[The worker](src/worker.js)** answers with Markdown when a program asks for it.
 
 ## What has been tested

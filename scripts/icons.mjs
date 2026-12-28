@@ -20,6 +20,8 @@ const SHAPES = {
   code: '<path d="m8 7-5 5 5 5M16 7l5 5-5 5"/>',
   flask: '<path d="M10 3v6L4.500 18.500A1.700 1.700 0 0 0 6 21h12a1.700 1.700 0 0 0 1.500-2.500L14 9V3M8.500 3h7M7.500 15h9"/>',
   shield: '<path d="M12 3 5 6v5c0 4.500 3 8 7 10 4-2 7-5.500 7-10V6z"/>',
+  wave: '<path d="M3 17c2 0 2-1.500 4.500-1.500S10 17 12 17s2-1.500 4.500-1.500S19 17 21 17M5 12c1-5 5.500-8 11-7.500-1 1-1.500 2-1.500 3 2 1 3.200 2.600 3.500 4.500"/>',
+  bench: '<path d="M4 5h16v11H4zM8 20h8M12 16v4M8 9l2 2-2 2M12.500 13H16"/>',
   issue: '<circle cx="12" cy="12" r="9"/><path d="M12 7.500v5M12 16v.1"/>',
 };
 export const icon = (name, cls = '') => { if (!SHAPES[name]) throw new Error(`No icon called ${name}`); return `<svg class="i${cls && ' ' + cls}" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SHAPES[name]}</svg>`; };

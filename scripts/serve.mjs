@@ -6,9 +6,9 @@ import { fileURLToPath } from 'node:url';
 import { markdownPath, wantsMarkdown } from '../src/worker.js';
 if (!process.env.BUILT) await import('./build.mjs'); // BUILT=1 shows what is already in dist/
 const dist = fileURLToPath(new URL('../dist', import.meta.url)), port = Number(process.env.PORT) || 8790;
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.md': 'text/markdown; charset=utf-8', '.svg': 'image/svg+xml', '.txt': 'text/plain; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.xml': 'text/xml', '.webmanifest': 'application/manifest+json' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.md': 'text/markdown; charset=utf-8', '.svg': 'image/svg+xml', '.txt': 'text/plain; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.mp4': 'video/mp4', '.woff2': 'font/woff2', '.xml': 'text/xml', '.webmanifest': 'application/manifest+json' };
 const rules = (await readFile(join(dist, '_headers'), 'utf8')).split(/\n(?=\/)/).map(b => { const [path, ...lines] = b.trim().split('\n'); return { path: path.replace(/\*$/, ''), lines: lines.map(l => l.trim()).filter(Boolean) }; });
-const moved = new Map((await readFile(join(dist, '_redirects'), 'utf8')).trim().split('\n').map(l => l.split(' ').slice(0, 2))), docs = JSON.parse(await readFile(new URL('../data/sections.json', import.meta.url))).map(s => `/${s.id}/`);
+const moved = new Map((await readFile(join(dist, '_redirects'), 'utf8')).trim().split('\n').map(l => l.split(' ').slice(0, 2))), docs = JSON.parse(await readFile(new URL('../data/sections.json', import.meta.url))).map(s => `/${s.id}/`).concat(JSON.parse(await readFile(new URL('../data/projects.json', import.meta.url))).map(p => `/${p.id}/docs/`));
 createServer(async (q, r) => {
   const { pathname } = new URL(q.url, 'http://x'); let path = normalize(decodeURIComponent(pathname));
   for (const { path: at, lines } of rules) if (path.startsWith(at)) for (const l of lines) { if (l.startsWith('! ')) r.removeHeader(l.slice(2)); else { const [k, v] = l.split(/:\s(.*)/s); r.setHeader(k, v); } } r.removeHeader('Strict-Transport-Security'); r.setHeader('Cache-Control', 'no-store');

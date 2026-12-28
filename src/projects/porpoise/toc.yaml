@@ -1,0 +1,20 @@
+# The order of Porpoise's docs. The pages themselves come from its own repo. This moves there once that repo is public.
+rootPage: index
+files: { index: README.md }
+headings: { index: Porpoise docs }
+leaveOut: [building-a-program] # instructions for whoever makes the next sample
+sections:
+    "Start":
+        pages:
+            first-game: "Your first game"
+            how-do-i: "How do I…?"
+    "Go further":
+        pages:
+            worlds: "Worlds with depth"
+            apps: "Apps and tools"
+            testing: "Tests"
+    "Behind it":
+        pages:
+            programs: "The sample programs"
+            how-it-is-made: "How it is made"
+            lessons: "What we learned"
