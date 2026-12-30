@@ -7,7 +7,7 @@ import YAML from 'yaml';
 import { icon } from './icons.mjs';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-export const slug = (s) => s.toLowerCase().replace(/<[^>]+>|[^\p{L}\p{N}\s-]/gu, '').trim().replace(/\s+/g, '-');
+export const slug = (s) => s.toLowerCase().replace(/<[^>]+>|[^\p{L}\p{N}_\s-]/gu, '').trim().replace(/\s+/g, '-');
 const CALLOUTS = { NOTE: ['Note', 'issue'], TIP: ['Tip', 'check'], IMPORTANT: ['Important', 'issue'], WARNING: ['Warning', 'issue'], CAUTION: ['Careful', 'shield'] };
 const LANGUAGES = { c: 'C', sh: 'Terminal', bash: 'Terminal', rust: 'Rust', blade: 'View', python: 'Python', toml: 'TOML', yaml: 'YAML', make: 'Makefile', text: 'Text', diff: 'Changes' };
 const SITE = 'https://gamecube.guide';
@@ -37,15 +37,20 @@ export function readSection({ id, name, icon, dir, edit, project, toc: tocFile =
   return { id, name, icon, dir, groups, pages, problems, project };
 }
 
+/** The only HTML that a page may contain: a line break in a table, and an old name for a place, which keeps links to a renamed heading working. */
+const allowedHtml = (state, silent) => { const m = state.src.slice(state.pos).match(/^(?:<br>|<a id="([\w-]+)"><\/a>)/); if (!m) return false; if (!silent) { const t = state.push('html_inline', '', 0); t.content = m[0]; t.meta = { id: m[1] }; } state.pos += m[0].length; return true; };
+
 /** Renders every page of every section, following links between them. */
 export function render(sections, known) {
   const problems = sections.flatMap(s => s.problems), all = new Map(sections.flatMap(s => s.pages.map(p => [`${s.id}/${p.inRepo}`, p]))), urls = new Map([...all.values()].map(p => [p.url, p]));
   for (const p of all.values()) {
-    const md = new MarkdownIt({ html: false, linkify: false, typographer: false, highlight: colour });
-    const tokens = md.parse(p.source, {}), used = new Map(), whole = new Map(); p.headings = []; p.links = []; p.pictures = [];
+    const md = new MarkdownIt({ html: false, linkify: false, typographer: false, highlight: colour }); md.inline.ruler.before('html_inline', 'allowed_html', allowedHtml);
+    const tokens = md.parse(p.source, {}), used = new Map(), whole = new Map(); p.headings = []; p.places = []; p.links = []; p.pictures = [];
     const words = (t) => t.children.filter(c => c.type === 'text' || c.type === 'code_inline').map(c => c.content).join('');
     for (let i = 0; i < tokens.length; i++) {
       const t = tokens[i];
+      for (const c of t.children || []) if (c.meta?.id) p.places.push(c.meta.id);
+      if (t.type === 'inline' && t.children.length && t.children.every(c => c.meta?.id || c.type === 'softbreak') && tokens[i - 1].type === 'paragraph_open') tokens[i - 1].hidden = tokens[i + 1].hidden = true; // no empty paragraph around it
       if (t.type === 'heading_open') {
         const text = words(tokens[i + 1]); let anchor = slug(text); const n = used.get(anchor) || 0; used.set(anchor, n + 1); if (n) anchor += `-${n}`;
         t.attrSet('id', anchor); if (t.tag === 'h1') p.h1 = text; else p.headings.push({ text, anchor, level: +t.tag[1] });
@@ -71,10 +76,10 @@ export function render(sections, known) {
     // A film in media/, named after the page, takes the place of the page's first picture.
     const film = p.project && existsSync(join(p.project.media, `${p.path}.mp4`)); if (film) p.html = p.html.replace(/<p><img src="[^"]*" alt="([^"]*)"[^>]*><\/p>/, (_, alt) => `<div class="film-box"><video class="film" src="/pictures/${p.project.id}/${p.path}.mp4" poster="/pictures/${p.project.id}/${p.path}.webp" width="640" height="480" controls${readFileSync(join(p.project.media, `${p.path}.mp4`)).includes('smhd') ? '' : ' muted'} loop playsinline preload="metadata" aria-label="${alt}"></video></div>`);
     p.plain = p.source.split(/(```[\s\S]*?```)/).map((part, i) => i % 2 ? part : part.replace(/\[([^\]]*)\]\(([^)\s]+)\)/g, (all, text, href) => !whole.has(href) ? all : whole.get(href) ? `[${text}](${whole.get(href)})` : text)).join(''); // what a program reads: the same text, with whole addresses
-    if (p.project) { const { note, commit, date } = p.project, says = `${note} These pages describe version ${commit.slice(0, 7)}, of ${date}.`; p.plain = p.plain.replace(/^(# .*\n)/, (_, h) => `${h}\n> ${says}\n`); p.note = `<p class="early">${icon('flask')}<span>${md.renderInline(says)}</span></p>`; }
-    p.text = tokens.filter((t, i) => t.type === 'inline' && tokens[i - 1].tag !== 'h1').map(words).join(' '); p.summary = words(tokens.find((t, i) => t.type === 'inline' && tokens[i - 1]?.type === 'paragraph_open') || { children: [] });
+    if (p.project) { const { note, version, commit, date } = p.project, says = `${note} These pages describe version ${version || commit.slice(0, 7)}, of ${date}.`; p.plain = p.plain.replace(/^(# .*\n)/, (_, h) => `${h}\n> ${says}\n`); p.note = `<p class="early">${icon('flask')}<span>${md.renderInline(says)}</span></p>`; }
+    p.text = tokens.filter((t, i) => t.type === 'inline' && tokens[i - 1].tag !== 'h1').map(words).join(' '); p.summary = words(tokens.find((t, i) => t.type === 'inline' && tokens[i - 1]?.type === 'paragraph_open' && !tokens[i - 1].hidden) || { children: [] });
   }
-  for (const p of all.values()) for (const [to, hash] of p.links) { const target = urls.get(to); if (!target && !known.has(to)) problems.push(`${p.section}/${p.path}: link to ${to} goes nowhere`); if (target && hash && ![...target.headings.map(h => h.anchor), slug(target.h1 || '')].includes(hash)) problems.push(`${p.section}/${p.path}: ${to} has no heading #${hash}`); }
+  for (const p of all.values()) for (const [to, hash] of p.links) { const target = urls.get(to); if (!target && !known.has(to)) problems.push(`${p.section}/${p.path}: link to ${to} goes nowhere`); if (target && hash && ![...target.headings.map(h => h.anchor), ...target.places, slug(target.h1 || '')].includes(hash)) problems.push(`${p.section}/${p.path}: ${to} has no heading #${hash}`); }
   return problems;
 }
 
