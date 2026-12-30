@@ -22,7 +22,7 @@
     }
   },
   {
-    "id": "gcdev", "name": "gcdev", "icon": "bench", "shareAlt": "gcdev, with a small monitor that smiles", "repo": "https://github.com/PorpoiseGC/gcdev", "local": "../gcdev", "commit": "b0236a7f99cdaa1485fb3933016995ef6e9b8eb3", "date": "2026-12-28",
+    "id": "gcdev", "name": "gcdev", "icon": "bench", "shareAlt": "gcdev, with a small monitor that smiles", "repo": "https://github.com/PorpoiseGC/gcdev", "local": "../gcdev", "commit": "87cc53044c599f558e5c163a956f28ccc3b0bfd4", "date": "2026-12-28",
     "note": "gcdev is an early preview, and it needs a Mac.",
     "pictures": {}
   }
