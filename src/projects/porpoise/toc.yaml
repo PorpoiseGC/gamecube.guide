@@ -3,6 +3,7 @@ rootPage: index
 files:
     index: README.md
     api: docs/api/README.md
+    contributing: CONTRIBUTING.md
     samples/star-catcher: games/star-catcher/README.md
     samples/platformer: games/platformer/README.md
     samples/pinball: games/pinball/README.md
@@ -70,8 +71,9 @@ sections:
             samples/chip-8: "CHIP-8"
             samples/elements: "Elements"
             samples/spinning-cube: "Spinning Cube"
-    "Work on Porpoise":
+    "Contributing":
         pages:
+            contributing: "Helping with Porpoise"
             how-it-is-made: "How it is made"
             contributing/architecture: "How the code is organized"
             contributing/checks: "Check a change"
