@@ -143,7 +143,7 @@ The included file, [`gamecube_rules`](https://github.com/extremscorner/libogc2/b
 
 ## How this was tested
 
-On 28 December 2026 this exact program was built with the `ghcr.io/extremscorner/libogc2:latest` image and run in Dolphin 2612 on a Mac. The text appeared, and START ended the program. This version has not been tested on a real console.
+On 28 December 2026 this exact program was built with the `ghcr.io/extremscorner/libogc2:latest` image and run in Dolphin 2612 on a Mac. The text appeared, and START ended the program.
 
 ## Things to try
 

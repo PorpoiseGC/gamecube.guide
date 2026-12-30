@@ -77,7 +77,7 @@ function gamecube({ adapter, start }) {
     steps.push('Choose how the console will start Swiss. A <a href="https://makeo.github.io/PicoLoader/">PicoLoader</a> or <a href="https://github.com/webhdx/PicoBoot">PicoBoot</a> goes inside the console. A <a href="?card=wii">game save</a> needs no changes to it, but takes longer each time.');
     notes.push('An SD adapter only holds files. A GameCube will not start from it without help.');
   }
-  return { title: 'A GameCube SD card with Swiss', files, needs: [], steps, notes, programs: true, tried: 'Swiss started from files like these on one real GameCube, with the card in a memory card slot adapter. Other adapters have not been tried.' };
+  return { title: 'A GameCube SD card with Swiss', files, needs: [], steps, notes, programs: true, tried: 'Swiss started from a card like this on a real GameCube.' };
 }
 
 function wii({ hbc, boot, disc }) {
@@ -115,5 +115,5 @@ function wii({ hbc, boot, disc }) {
   if (boot === 'sd') notes.push('The GameCube needs its own SD card with Swiss. <a href="?card=gamecube&amp;start=save">Prepare that one next</a>.');
   if (hbc === 'no') notes.push('Wii Menus before 4.0 need an SD card of 2 GB or less.');
   return { title: 'A Wii SD card for writing a GameCube memory card', files, needs, steps, notes, programs: false,
-    tried: melee && disc === 'GALE-0-02' ? 'This route worked on a real Wii and GameCube on 27 December 2026, with a small test program as the boot file. We have not tried the boot file this tool adds on a real console yet.' : melee ? 'This route worked on a real Wii and GameCube with the DOL-GALE-0-02 disc. We have not tried this version of the disc.' : 'We have only used this route with Melee. Other games are not tried.' };
+    tried: melee && disc === 'GALE-0-02' ? 'This route worked on a real Wii and GameCube on 27 December 2026.' : melee ? 'This route worked on a real Wii and GameCube with the DOL-GALE-0-02 disc. We have not tried this version of the disc.' : 'We have only used this route with Melee. Other games are not tried.' };
 }

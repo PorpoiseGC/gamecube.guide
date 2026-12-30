@@ -23,7 +23,9 @@
 /porpoise/docs/programs.md /porpoise/docs/samples.md 301
 /porpoise/docs/lessons/ /porpoise/docs/contributing/architecture/ 301
 /porpoise/docs/lessons.md /porpoise/docs/contributing/architecture.md 301
-/porpoise/docs/art/ /porpoise/docs/how-it-is-made/ 301
-/porpoise/docs/art.md /porpoise/docs/how-it-is-made.md 301
+/porpoise/docs/art/ https://github.com/PorpoiseGC/framework/blob/main/NOTICES.md 301
+/porpoise/docs/art.md https://github.com/PorpoiseGC/framework/blob/main/NOTICES.md 301
+/porpoise/docs/how-it-is-made/ /porpoise/docs/contributing/architecture/ 301
+/porpoise/docs/how-it-is-made.md /porpoise/docs/contributing/architecture.md 301
 /porpoise/docs/api/colours/ /porpoise/docs/api/colors/ 301
 /porpoise/docs/api/colours.md /porpoise/docs/api/colors.md 301

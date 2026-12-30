@@ -1,11 +1,11 @@
 [
   {
-    "id": "porpoise", "name": "Porpoise", "icon": "wave", "version": "0.2.0", "shareAlt": "Porpoise, with a porpoise that looks out of the water", "repo": "https://github.com/PorpoiseGC/framework", "local": "../framework-merge", "commit": "e32f463d77ab2a6e52d34a9e315350a846ddbc9c", "date": "2026-12-29",
+    "id": "porpoise", "name": "Porpoise", "icon": "wave", "version": "0.2.0", "shareAlt": "Porpoise, with a porpoise that looks out of the water", "repo": "https://github.com/PorpoiseGC/framework", "local": "../framework-merge", "commit": "bbdce57cf24097a2201f5ce249373ebc21adfcfb", "date": "2026-12-29",
     "samples": [
-      { "repo": "https://github.com/PorpoiseGC/porpoise-samples", "local": "../samples-tests", "commit": "a9d23a4615eb28db0e227c6c43bd392e75ff1561", "folder": "games/" },
-      { "repo": "https://github.com/PorpoiseGC/cubeaway", "local": "../../cubeaway", "commit": "20a50bb2948ac33a55cff72ea0cc5a112546016c", "folder": "console-rust/" }
+      { "repo": "https://github.com/PorpoiseGC/porpoise-samples", "local": "../samples-tests", "commit": "ca5848f9992ba059487f7e6c09a97eca045a32d9", "folder": "games/" },
+      { "repo": "https://github.com/PorpoiseGC/cubeaway", "local": "../../cubeaway", "commit": "0a5fcdbb83ad3c9f1d3d10541fe819728aec7b85", "folder": "console-rust/" }
     ],
-    "note": "Porpoise is an early preview, and it needs a Mac. One game made with an older version has run on a real GameCube. Version 0.2.0 has run only in the Dolphin emulator.",
+    "note": "Porpoise is an early preview, and it needs a Mac.",
     "pictures": {
       "star-catcher.png": "games/star-catcher/flows/approved/looks/later.png",
       "block-world.png": "games/block-world/flows/approved/looks/in-the-world.png",
@@ -22,8 +22,8 @@
     }
   },
   {
-    "id": "gcdev", "name": "gcdev", "icon": "bench", "shareAlt": "gcdev, with a small monitor that smiles", "repo": "https://github.com/PorpoiseGC/gcdev", "local": "../gcdev", "commit": "62d88397a8d67fa44f8e323f5ed68e88f052ebc8", "date": "2026-12-28",
-    "note": "gcdev is an early preview, and it needs a Mac. Everything here was checked in the Dolphin emulator. One program built with it has run on a real GameCube.",
+    "id": "gcdev", "name": "gcdev", "icon": "bench", "shareAlt": "gcdev, with a small monitor that smiles", "repo": "https://github.com/PorpoiseGC/gcdev", "local": "../gcdev", "commit": "b0236a7f99cdaa1485fb3933016995ef6e9b8eb3", "date": "2026-12-28",
+    "note": "gcdev is an early preview, and it needs a Mac.",
     "pictures": {}
   }
 ]

@@ -20,7 +20,6 @@ files:
     samples/elements: games/elements/README.md
     samples/spinning-cube: games/spinning-cube/README.md
 headings: { index: Porpoise docs }
-leaveOut: [art] # one line that links to NOTICES.md
 sections:
     "Start":
         pages:
@@ -74,7 +73,6 @@ sections:
     "Contributing":
         pages:
             contributing: "Helping with Porpoise"
-            how-it-is-made: "How it is made"
             contributing/architecture: "How the code is organized"
             contributing/checks: "Check a change"
             contributing/testing: "Write a test for Porpoise"

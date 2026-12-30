@@ -35,7 +35,7 @@ The source of [gamecube.guide](https://gamecube.guide): guides and tools for run
 | The C samples in the Handbook | Compiled with libogc2, not all run |
 | The Melee save route from a Wii | A real Wii and GameCube, with a small test program as the boot file |
 
-**Not tested yet:** writing to a real SD card from the page, Windows and Linux, and Swiss from this card on a real GameCube.
+**Not tested yet:** writing to a real SD card from the page, and Windows and Linux.
 
 ## Run it
 

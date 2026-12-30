@@ -3,7 +3,7 @@
 Use a Wii to put a special save on a GameCube memory card. After that, the GameCube can start homebrew from the game, with no changes to the console.
 
 > [!NOTE]
-> **Tried:** a North American Melee disc marked DOL-GALE-0-02, a Wii, and a GameCube, with a small test program. **Not tried by us yet:** starting [Swiss](https://github.com/emukidid/swiss-gc) this way on a real console, and other games.
+> **Tried:** a North American Melee disc marked DOL-GALE-0-02, a Wii, and a GameCube. It started [Swiss](https://github.com/emukidid/swiss-gc) and our own programs. **Not tried by us yet:** other games.
 
 ## What you need
 
