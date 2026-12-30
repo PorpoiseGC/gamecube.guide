@@ -23,8 +23,9 @@ async function cubeaway() {
 }
 const viewer = process.env.CUBEAWAY ? null : cubeaway();
 
-// The docs and a few pictures of our own projects, at the commit named in data/projects.json: from the folder beside this one if it has that commit, or else from GitHub. Porpoise's sample programs live in other repos, listed under `samples`, and their files are put beside its docs.
-for (const p of JSON.parse(readFileSync(join(root, 'data/projects.json')))) {
+// The docs and a few pictures of our own projects, at the commit named in data/projects.json: from the folder beside this one if it has that commit, or else from GitHub. Porpoise's sample programs live in other repos, listed under `samples`, and their files are put beside its docs. The API docs of libogc and libogc2, in data/libraries.json, bring their own toc.yaml.
+const libraries = JSON.parse(readFileSync(join(root, 'data/libraries.json'))).map(p => ({ ...p, library: true, pictures: {} }));
+for (const p of [...JSON.parse(readFileSync(join(root, 'data/projects.json'))), ...libraries]) {
   const to = join(cache, 'projects', p.id); rmSync(to, { recursive: true, force: true }); mkdirSync(to, { recursive: true });
   const from = ({ repo, local, commit }) => {
     const has = (dir) => { try { execFileSync('git', ['-C', dir, 'cat-file', '-e', `${commit}^{commit}`], { stdio: 'ignore' }); return true; } catch { return false; } }; let dir = join(root, local);
@@ -32,7 +33,7 @@ for (const p of JSON.parse(readFileSync(join(root, 'data/projects.json')))) {
     return (paths) => paths.length && execFileSync('tar', ['-x', '-C', to], { input: execFileSync('git', ['-C', dir, 'archive', commit, ...paths], { maxBuffer: 1 << 28 }) });
   };
   const homes = [p, ...(p.samples || [])].map(h => ({ h, get: from(h) })), take = (paths) => { for (const { h, get } of homes) get(paths.filter(f => homeOf(p, f) === h)); };
-  const listed = YAML.parse(readFileSync(join(root, 'src/projects', p.id, 'toc.yaml'), 'utf8')).files || {}; take([...new Set(['README.md', 'docs', ...Object.values(listed).filter(f => !f.startsWith('docs/')), ...Object.values(p.pictures)])]);
+  const listed = p.library ? { toc: 'toc.yaml', library: 'library.json' } : YAML.parse(readFileSync(join(root, 'src/projects', p.id, 'toc.yaml'), 'utf8')).files || {}; take([...new Set(['README.md', 'docs', ...Object.values(listed).filter(f => !f.startsWith('docs/')), ...Object.values(p.pictures)])]);
   // Pages may show pictures from elsewhere in the repo.
   const shown = readdirSync(to, { recursive: true }).filter(f => f.endsWith('.md')).flatMap(f => [...readFileSync(join(to, f), 'utf8').matchAll(/!\[[^\]]*\]\((?!https?:)([^)\s]+)\)/g)].map(m => posix.join(posix.dirname(f), m[1]))).filter(f => !f.startsWith('..') && !existsSync(join(to, f))); if (shown.length) take([...new Set(shown)]);
   writeFileSync(join(to, '.commit'), [p.commit, ...(p.samples || []).map(s => s.commit)].join(' ')); console.log(`${p.name}: docs ready at ${p.commit.slice(0, 7)}`);

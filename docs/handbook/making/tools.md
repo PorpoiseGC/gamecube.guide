@@ -57,7 +57,12 @@ To move a Makefile from libogc to libogc2, change one line, then run `make clean
 +include $(DEVKITPRO)/libogc2/gamecube_rules
 ```
 
-Some function signatures differ too, so expect a few compiler errors in a larger program.
+Some function signatures differ too, so expect a few compiler errors in a larger program. [Coming from libogc](/libogc2/coming-from-libogc/) lists what to change, and what the compiler does not find.
+
+## Look up a function
+
+- [libogc API reference](/libogc/api/)
+- [libogc2 API reference](/libogc2/api/), which marks what is new or changed since libogc
 
 ## ELF and DOL files
 

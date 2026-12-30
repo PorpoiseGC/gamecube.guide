@@ -1,0 +1,4 @@
+[
+  { "id": "libogc", "name": "libogc", "icon": "code", "repo": "https://github.com/PorpoiseGC/docs-libogc", "local": "../docs-libogc", "commit": "b2b52d83008bc77463ceafcb4c72475c2ed25baa" },
+  { "id": "libogc2", "name": "libogc2", "icon": "code", "repo": "https://github.com/PorpoiseGC/docs-libogc2", "local": "../docs-libogc2", "commit": "c0e0e207cb8ac5e5cac13efb3ffaad1c1574cef7" }
+]
