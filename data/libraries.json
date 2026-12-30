@@ -1,4 +1,4 @@
 [
-  { "id": "libogc", "name": "libogc", "icon": "code", "repo": "https://github.com/PorpoiseGC/docs-libogc", "local": "../docs-libogc", "commit": "993ff33ca3c9fe375473474989e49109a350a3fc" },
-  { "id": "libogc2", "name": "libogc2", "icon": "code", "repo": "https://github.com/PorpoiseGC/docs-libogc2", "local": "../docs-libogc2", "commit": "f686bfc003347875277e9ea9e0883b67a046f33f" }
+  { "id": "libogc", "name": "libogc", "icon": "code", "repo": "https://github.com/PorpoiseGC/docs-libogc", "local": "../docs-libogc", "commit": "bcbac2cf8c540584d58e650eef14cf1586dd151e" },
+  { "id": "libogc2", "name": "libogc2", "icon": "code", "repo": "https://github.com/PorpoiseGC/docs-libogc2", "local": "../docs-libogc2", "commit": "512e7b5b4052b2b1bd61c30a221189a2120da5b4" }
 ]
