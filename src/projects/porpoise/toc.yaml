@@ -61,7 +61,7 @@ sections:
             samples/block-world: "Block World"
             samples/maze-shooter: "Maze Shooter"
             samples/comet-courier: "Comet Courier"
-            samples/number-puzzles: "Number puzzles"
+            samples/number-puzzles: "Number Puzzles"
             samples/cubeaway: "Cubeaway"
             samples/music-player: "Music Player"
             samples/card-manager: "Card Manager"
