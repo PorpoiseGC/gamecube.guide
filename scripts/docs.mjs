@@ -72,7 +72,7 @@ export function render(sections, known) {
       }
     }
     if (!p.h1) problems.push(`${p.section}/${p.path}: no title`);
-    findCalls(tokens); const fences = tokens.filter(t => t.type === 'fence'), names = fences.map(t => LANGUAGES[t.info.trim()] || t.info.trim() || 'Text'); let n = 0;
+    findCalls(tokens); const fences = tokens.filter(t => t.type === 'fence'), names = fences.map(t => { const language = t.info.trim().split(' ')[0]; return LANGUAGES[language] || language || 'Text'; }); let n = 0;
     p.html = outward(md.renderer.render(tokens, md.options, {})).replaceAll(`<a href="${SITE}/`, '<a href="/').replace(/<thead>\s*<tr>(?:\s*<th[^>]*><\/th>)+\s*<\/tr>\s*<\/thead>\s*/g, '').replace(/<table class="table">([\s\S]*?)<\/table>/g, '<div class="scroll" tabindex="0" role="region" aria-label="Table"><table>$1</table></div>').replace(/<pre>[\s\S]*?<\/pre>/g, (pre) => { const name = names[n], { calls } = fences[n++]; return isTree(pre.replace(/<[^>]+>/g, '')) ? tree(pre.replace(/<[^>]+>/g, '')) : `<div class="code"><div class="code-top"><span>${esc(name)}</span></div>${linkCalls(pre, calls).replace('<pre>', '<pre tabindex="0">')}</div>`; })
       .replace(/(<h[23] id="([^"]+)">)([\s\S]*?)(<\/h[23]>)/g, (_, open, id, text, close) => `${open}${text}<a class="anchor" href="#${id}" aria-label="Link to this part" tabindex="-1">#</a>${close}`);
     // A film in media/, named after the page, takes the place of the page's first picture.
