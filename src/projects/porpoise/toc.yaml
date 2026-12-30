@@ -19,21 +19,20 @@ files:
     samples/elements: games/elements/README.md
     samples/spinning-cube: games/spinning-cube/README.md
 headings: { index: Porpoise docs }
-leaveOut: [building-a-program] # instructions for whoever makes the next sample
+leaveOut: [art] # one line that links to NOTICES.md
 sections:
     "Start":
         pages:
-            features: "What is in the box"
             first-game: "Your first game"
-            how-do-i: "How do I…?"
             commands: "Commands"
-            live: "Changes while it runs"
+            troubleshooting: "Troubleshooting"
+            glossary: "Glossary"
     "The basics":
         pages:
             scenes: "Scenes"
             controllers: "Controllers"
-            pictures: "Pictures"
-            words: "Words"
+            drawing: "Drawing"
+            text: "Text"
             menus: "Menus"
             views: "Views"
             sound: "Sound"
@@ -42,14 +41,16 @@ sections:
             making-assets: "Assets from your code"
     "Go further":
         pages:
-            motion: "Movement that feels right"
-            levels: "Levels"
-            worlds: "Worlds with depth"
-            apps: "Apps and tools"
-    "Know that it works":
+            movement: "Movement"
+            tile-maps: "Tile maps"
+            3d: "3D"
+            files-and-network: "Files and network"
+            rust: "Rust on the GameCube"
+            console: "On the console"
+            upgrading: "Upgrade from 0.1.0"
+    "Test your game":
         pages:
             testing: "Tests"
-            dolphin-tests: "Tests in Dolphin"
             scripts: "Scripts in Dolphin"
     "Sample programs":
         pages:
@@ -69,12 +70,15 @@ sections:
             samples/chip-8: "CHIP-8"
             samples/elements: "Elements"
             samples/spinning-cube: "Spinning Cube"
-            programs: "What the samples test"
-    "Behind it":
+    "Work on Porpoise":
         pages:
             how-it-is-made: "How it is made"
-            lessons: "What we learned"
-            art: "Where the art comes from"
+            contributing/architecture: "How the code is organized"
+            contributing/checks: "Check a change"
+            contributing/testing: "Write a test for Porpoise"
+            contributing/samples: "Add a sample program"
+            contributing/releasing: "Release a new version"
+            writing: "Docs, comments and messages"
     "API reference":
         side: API # its own side of the switch above the menu
         pages:
@@ -83,9 +87,9 @@ sections:
             api/controllers: "Controllers"
             api/menus: "Menus"
             api/views: "Views"
-            api/words: "Words"
+            api/words: "Text"
             api/shapes: "Shapes"
-            api/colours: "Colours"
+            api/colors: "Colors"
             api/pictures: "Pictures"
             api/models: "Models"
             api/meshes: "Meshes"
