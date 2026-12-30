@@ -1,9 +1,9 @@
 [
   {
-    "id": "porpoise", "name": "Porpoise", "icon": "wave", "version": "0.2.0", "shareAlt": "Porpoise, with a porpoise that looks out of the water", "repo": "https://github.com/PorpoiseGC/framework", "local": "../combined", "commit": "82366a059c8225e73e10b44e8e2ce93564ba88b7", "date": "2026-12-29",
+    "id": "porpoise", "name": "Porpoise", "icon": "wave", "shareAlt": "Porpoise, with a porpoise that looks out of the water", "repo": "https://github.com/PorpoiseGC/framework", "local": "../framework", "commit": "975b44a8a279e0296c76ac0779d1179e7ebdafed", "date": "2026-12-29",
     "samples": [
-      { "repo": "https://github.com/PorpoiseGC/porpoise-samples", "local": "../samples-tests", "commit": "ca5848f9992ba059487f7e6c09a97eca045a32d9", "folder": "games/" },
-      { "repo": "https://github.com/PorpoiseGC/cubeaway", "local": "../../cubeaway", "commit": "0a5fcdbb83ad3c9f1d3d10541fe819728aec7b85", "folder": "console-rust/" }
+      { "repo": "https://github.com/PorpoiseGC/porpoise-samples", "local": "../porpoise-samples", "commit": "6d13fad848355a071275b351bfbe06426797a774", "folder": "games/" },
+      { "repo": "https://github.com/PorpoiseGC/cubeaway", "local": "../cubeaway", "commit": "20a50bb2948ac33a55cff72ea0cc5a112546016c", "folder": "console-rust/" }
     ],
     "note": "Porpoise is an early preview, and it needs a Mac.",
     "pictures": {
@@ -22,7 +22,7 @@
     }
   },
   {
-    "id": "gcdev", "name": "gcdev", "icon": "bench", "shareAlt": "gcdev, with a small monitor that smiles", "repo": "https://github.com/PorpoiseGC/gcdev", "local": "../gcdev", "commit": "87cc53044c599f558e5c163a956f28ccc3b0bfd4", "date": "2026-12-28",
+    "id": "gcdev", "name": "gcdev", "icon": "bench", "shareAlt": "gcdev, with a small monitor that smiles", "repo": "https://github.com/PorpoiseGC/gcdev", "local": "../gcdev", "commit": "62d88397a8d67fa44f8e323f5ed68e88f052ebc8", "date": "2026-12-28",
     "note": "gcdev is an early preview, and it needs a Mac.",
     "pictures": {}
   }
