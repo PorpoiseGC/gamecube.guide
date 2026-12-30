@@ -1,6 +1,6 @@
 // Makes links of the function calls inside an example. The line "Reference: …" below it says where each one leads, so no name is guessed.
 const START = 'Reference: ';
-const C_CALL = /(?<!\w)()()()\b([A-Za-z_]\w*)()(?=\s*\()/g; // the same groups as CALL, and only the name can match
+const C_NAME = /(?<!\w)()()()\b([A-Za-z_]\w*)()/g; // the same groups as CALL. In C also constants and types: only names in the line below the example become links
 const CALL = /(?<!\bfn )(?:(\bself\.)|(\.)|\b(\w+)::)?\b([a-z_]\w*)(!?)(?=\s*\(|::&lt;)/g;
 
 /** Finds the line below each Rust or C example. Marks its paragraph, and gives the example the names and addresses that count under its heading. */
@@ -22,7 +22,7 @@ export function linkCalls(code, calls) {
   const parts = code.split(/(<[^>]+>)/), quiet = []; let plain = '', hidden = 0;
   const pieces = parts.map((part, i) => { if (i % 2) { if (part.startsWith('</')) hidden -= quiet.pop() || 0; else { const q = /hljs-(comment|string)/.test(part) ? 1 : 0; quiet.push(q); hidden += q; } return { tag: part }; } const at = plain.length; plain += hidden ? ' '.repeat(part.length) : part; return { text: part, at }; });
   const found = [];
-  for (const m of plain.matchAll(calls.inC ? C_CALL : CALL)) {
+  for (const m of plain.matchAll(calls.inC ? C_NAME : CALL)) {
     const [all, self, dot, type, name, mark] = m; if (self) continue;
     const methods = [...calls.keys()].filter(k => k.endsWith(`::${name}`)), full = dot ? methods.length === 1 && methods[0] : type && /^[A-Z]/.test(type) ? `${type}::${name}` : name + mark, to = calls.get(full);
     if (to) found.push([m.index + all.length - name.length - mark.length, m.index + all.length, to]);
