@@ -1,17 +1,18 @@
 // Makes links of the function calls inside an example. The line "Reference: …" below it says where each one leads, so no name is guessed.
 const START = 'Reference: ';
+const C_CALL = /(?<!\w)()()()\b([A-Za-z_]\w*)()(?=\s*\()/g; // the same groups as CALL, and only the name can match
 const CALL = /(?<!\bfn )(?:(\bself\.)|(\.)|\b(\w+)::)?\b([a-z_]\w*)(!?)(?=\s*\(|::&lt;)/g;
 
-/** Finds the line below each Rust example. Marks its paragraph, and gives the example the names and addresses that count under its heading. */
+/** Finds the line below each Rust or C example. Marks its paragraph, and gives the example the names and addresses that count under its heading. */
 export function findCalls(tokens) {
   let here = new Map(); const everywhere = new Map();
   tokens.forEach((t, i) => {
     if (t.type === 'heading_open') here = new Map();
-    if (t.type !== 'fence' || !t.info.startsWith('rust')) return;
+    if (t.type !== 'fence' || !/^(rust|c\b)/.test(t.info)) return;
     const line = tokens[i + 2], links = line?.type === 'inline' && line.content.startsWith(START) ? line.children : [];
     if (links.length) tokens[i + 1].attrSet('class', 'calls');
     links.forEach((c, n) => { if (c.type === 'link_open') { const name = links[n + 1].content; here.set(name, c.attrGet('href')); everywhere.set(name, c.attrGet('href')); } });
-    t.calls = new Map([...['vec2', 'vec3'].filter(n => everywhere.has(n)).map(n => [n, everywhere.get(n)]), ...here]);
+    t.calls = new Map([...['vec2', 'vec3'].filter(n => everywhere.has(n)).map(n => [n, everywhere.get(n)]), ...here]); t.calls.inC = !t.info.startsWith('rust');
   });
 }
 
@@ -21,7 +22,7 @@ export function linkCalls(code, calls) {
   const parts = code.split(/(<[^>]+>)/), quiet = []; let plain = '', hidden = 0;
   const pieces = parts.map((part, i) => { if (i % 2) { if (part.startsWith('</')) hidden -= quiet.pop() || 0; else { const q = /hljs-(comment|string)/.test(part) ? 1 : 0; quiet.push(q); hidden += q; } return { tag: part }; } const at = plain.length; plain += hidden ? ' '.repeat(part.length) : part; return { text: part, at }; });
   const found = [];
-  for (const m of plain.matchAll(CALL)) {
+  for (const m of plain.matchAll(calls.inC ? C_CALL : CALL)) {
     const [all, self, dot, type, name, mark] = m; if (self) continue;
     const methods = [...calls.keys()].filter(k => k.endsWith(`::${name}`)), full = dot ? methods.length === 1 && methods[0] : type && /^[A-Z]/.test(type) ? `${type}::${name}` : name + mark, to = calls.get(full);
     if (to) found.push([m.index + all.length - name.length - mark.length, m.index + all.length, to]);
