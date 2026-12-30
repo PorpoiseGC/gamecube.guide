@@ -6,8 +6,8 @@ export function wantsMarkdown(accept) {
   return (q['text/markdown'] || 0) > 0 && q['text/markdown'] >= (q['text/html'] ?? 0);
 }
 
-/** /guide/ becomes /guide/index.md, /porpoise/docs/ becomes /porpoise/docs/index.md, and /guide/ways-in/ becomes /guide/ways-in.md. */
-export const markdownPath = (path) => { const bare = path.replace(/\/$/, ''); return /\.\w+$/.test(bare) ? null : /^\/([^/]+|(porpoise|gcdev)\/docs)$/.test(bare) ? `${bare}/index.md` : `${bare}.md`; };
+/** /guide/ becomes /guide/index.md, /porpoise/docs/ becomes /porpoise/docs/index.md, and /guide/ways-in/ becomes /guide/ways-in.md. The end of /libogc/releases/v3.2.0/ is no file type. */
+export const markdownPath = (path) => { const bare = path.replace(/\/$/, ''); return /\.[a-z]\w*$/i.test(bare) ? null : /^\/([^/]+|(porpoise|gcdev)\/docs)$/.test(bare) ? `${bare}/index.md` : `${bare}.md`; };
 
 export default {
   async fetch(request, env) {
