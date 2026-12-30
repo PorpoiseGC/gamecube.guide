@@ -47,7 +47,7 @@ export function render(sections, known) {
   const problems = sections.flatMap(s => s.problems), all = new Map(sections.flatMap(s => s.pages.map(p => [`${s.id}/${p.inRepo}`, p]))), urls = new Map([...all.values()].map(p => [p.url, p]));
   for (const p of all.values()) {
     const md = new MarkdownIt({ html: false, linkify: false, typographer: false, highlight: colour }); md.inline.ruler.before('html_inline', 'allowed_html', allowedHtml);
-    const tokens = md.parse(p.source, {}), used = new Map(), whole = new Map(); p.headings = []; p.places = []; p.links = []; p.pictures = [];
+    const tokens = md.parse(p.source, {}), used = new Map(), whole = new Map(); p.h1 = ''; p.headings = []; p.places = []; p.links = []; p.pictures = [];
     const words = (t) => t.children.filter(c => c.type === 'text' || c.type === 'code_inline').map(c => c.content).join('');
     for (let i = 0; i < tokens.length; i++) {
       const t = tokens[i];
@@ -55,6 +55,7 @@ export function render(sections, known) {
       if (t.type === 'inline' && t.children.length && t.children.every(c => c.meta?.id || c.type === 'softbreak') && tokens[i - 1].type === 'paragraph_open') tokens[i - 1].hidden = tokens[i + 1].hidden = true; // no empty paragraph around it
       if (t.type === 'heading_open') {
         const text = words(tokens[i + 1]); let anchor = slug(text); const n = used.get(anchor) || 0; used.set(anchor, n + 1); if (n) anchor += `-${n}`;
+        if (t.tag === 'h1' && p.h1) t.tag = tokens[i + 2].tag = 'h2'; // a page has one title
         t.attrSet('id', anchor); if (t.tag === 'h1') p.h1 = text; else p.headings.push({ text, anchor, level: +t.tag[1] });
       }
       if (t.type === 'blockquote_open') { const m = tokens[i + 2]?.content?.match(/^\[!(\w+)\]\n?/); if (m && CALLOUTS[m[1]]) { t.attrSet('class', `callout ${m[1].toLowerCase()}`); const inline = tokens[i + 2]; inline.children.splice(0, inline.children[1]?.type === 'softbreak' ? 2 : 1, Object.assign(new t.constructor('html_inline', '', 0), { content: `${icon(CALLOUTS[m[1]][1])}<b class="kind">${CALLOUTS[m[1]][0]}</b> ` })); } }
