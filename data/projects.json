@@ -1,11 +1,11 @@
 [
   {
-    "id": "porpoise", "name": "Porpoise", "icon": "wave", "shareAlt": "Porpoise, with a porpoise that looks out of the water", "repo": "https://github.com/PorpoiseGC/framework", "local": "../framework", "commit": "95153058d41bd6b65092348caaa2cfd80eec35b2", "date": "2026-12-28",
+    "id": "porpoise", "name": "Porpoise", "icon": "wave", "version": "0.2.0", "shareAlt": "Porpoise, with a porpoise that looks out of the water", "repo": "https://github.com/PorpoiseGC/framework", "local": "../framework-merge", "commit": "e32f463d77ab2a6e52d34a9e315350a846ddbc9c", "date": "2026-12-29",
     "samples": [
-      { "repo": "https://github.com/PorpoiseGC/porpoise-samples", "local": "../porpoise-samples", "commit": "9312c13dc310545c825afd095819cfe2d200eb63", "folder": "games/" },
-      { "repo": "https://github.com/PorpoiseGC/cubeaway", "local": "../cubeaway", "commit": "20a50bb2948ac33a55cff72ea0cc5a112546016c", "folder": "console-rust/" }
+      { "repo": "https://github.com/PorpoiseGC/porpoise-samples", "local": "../samples-tests", "commit": "a9d23a4615eb28db0e227c6c43bd392e75ff1561", "folder": "games/" },
+      { "repo": "https://github.com/PorpoiseGC/cubeaway", "local": "../../cubeaway", "commit": "20a50bb2948ac33a55cff72ea0cc5a112546016c", "folder": "console-rust/" }
     ],
-    "note": "Porpoise is an early preview, and it needs a Mac. It has run in the Dolphin emulator, not yet on a real GameCube.",
+    "note": "Porpoise is an early preview, and it needs a Mac. One game made with an older version has run on a real GameCube. Version 0.2.0 has run only in the Dolphin emulator.",
     "pictures": {
       "star-catcher.png": "games/star-catcher/flows/approved/looks/later.png",
       "block-world.png": "games/block-world/flows/approved/looks/in-the-world.png",
