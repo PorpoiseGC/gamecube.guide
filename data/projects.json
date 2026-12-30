@@ -23,7 +23,7 @@
   },
   {
     "id": "gcdev", "name": "gcdev", "icon": "bench", "shareAlt": "gcdev, with a small monitor that smiles", "repo": "https://github.com/PorpoiseGC/gcdev", "local": "../gcdev", "commit": "62d88397a8d67fa44f8e323f5ed68e88f052ebc8", "date": "2026-12-28",
-    "note": "gcdev is an early preview, and it needs a Mac. Everything here was checked in the Dolphin emulator. It has not yet run anything on a real GameCube.",
+    "note": "gcdev is an early preview, and it needs a Mac. Everything here was checked in the Dolphin emulator. One program built with it has run on a real GameCube.",
     "pictures": {}
   }
 ]

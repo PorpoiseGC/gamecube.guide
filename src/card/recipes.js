@@ -77,7 +77,7 @@ function gamecube({ adapter, start }) {
     steps.push('Choose how the console will start Swiss. A <a href="https://makeo.github.io/PicoLoader/">PicoLoader</a> or <a href="https://github.com/webhdx/PicoBoot">PicoBoot</a> goes inside the console. A <a href="?card=wii">game save</a> needs no changes to it, but takes longer each time.');
     notes.push('An SD adapter only holds files. A GameCube will not start from it without help.');
   }
-  return { title: 'A GameCube SD card with Swiss', files, needs: [], steps, notes, programs: true, tried: 'Swiss starts from a card like this in the Dolphin emulator. We have not tried it on a real GameCube yet.' };
+  return { title: 'A GameCube SD card with Swiss', files, needs: [], steps, notes, programs: true, tried: 'Swiss started from files like these on one real GameCube, with the card in a memory card slot adapter. Other adapters have not been tried.' };
 }
 
 function wii({ hbc, boot, disc }) {

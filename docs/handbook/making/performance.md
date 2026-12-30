@@ -96,7 +96,7 @@ Group objects that share a texture and settings, and do not set what is already 
 
 ## Spend less processor time
 
-- Avoid `sqrtf` in code that runs often. The processor has no square root instruction. To compare distances, compare their squares.
+- Avoid `sqrtf` in code that runs often. The processor has no instruction for a square root, only one for a rough estimate of 1/√x (`frsqrte`). To compare distances, compare their squares.
 - Use the [matrix functions that come with the library](https://github.com/extremscorner/libogc2/blob/master/include/ogc/gu.h). On this processor they use instructions that work on two floats at once.
 - Let the chips overlap. Call [`GX_SetDrawDone`](https://github.com/extremscorner/libogc2/blob/dfcb7e49de75c9dd3dd25a3d59a50e86ef437f9c/include/ogc/gx.h#L1670), work on the next frame, then call [`GX_WaitDrawDone`](https://github.com/extremscorner/libogc2/blob/dfcb7e49de75c9dd3dd25a3d59a50e86ef437f9c/include/ogc/gx.h#L1686) before you show the picture. This adds a frame of delay, and you must not change data the graphics chip is still reading.
 
