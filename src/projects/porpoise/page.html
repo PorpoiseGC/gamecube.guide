@@ -2,7 +2,7 @@
 title: Porpoise: make GameCube games in Rust
 description: Porpoise is a small framework for making GameCube games and tools in Rust, with changes that show while the game runs, tests that take a second, and saves in one line. An early preview.
 -->
-<div class="hero"><div><p class="own-name"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="40" height="40" aria-hidden="true"><clipPath id="porpoise-c"><rect width="256" height="256" rx="58"/></clipPath><g clip-path="url(#porpoise-c)"><rect width="256" height="256" fill="#5243bd"/><path d="M100 86C104 58 120 38 154 30C147 48 150 66 162 86Z" fill="#b3a9ff"/><path d="M34 256V178C34 108 74 64 128 64S222 108 222 178V256Z" fill="#b3a9ff"/><path d="M58 256C58 192 88 162 128 162S198 192 198 256Z" fill="#f3f1ff"/><ellipse cx="80" cy="146" rx="12.6" ry="17.0" fill="#17122f"/><circle cx="83.3" cy="139.2" r="5.1" fill="#fff"/><ellipse cx="176" cy="146" rx="12.6" ry="17.0" fill="#17122f"/><circle cx="179.3" cy="139.2" r="5.1" fill="#fff"/><path d="M100 180Q128 204 156 180" fill="none" stroke="#17122f" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="66" cy="180" rx="13" ry="8.500" fill="#ff9a86"/><ellipse cx="190" cy="180" rx="13" ry="8.500" fill="#ff9a86"/><path d="M0 214Q32 198 64 214T128 214T192 214T256 214V256H0Z" fill="#32278a"/><path d="M22 238Q38 230 54 238M178 240Q194 232 210 240" fill="none" stroke="#b3a9ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></svg><span>Porpoise</span></p><h1>Make your own GameCube game.</h1><p>Porpoise is a small framework for making games and tools in Rust. Save the file, and the running game changes about a second later.</p><div class="hero-buttons"><a class="button" href="/porpoise/docs/first-game/">Your first game {{i:right}}</a><a class="button quiet" href="/porpoise/docs/">{{i:book}} Read the docs</a></div><p class="early-line">{{i:flask}} <span>An early preview. <a href="https://github.com/PorpoiseGC/framework">Get it on GitHub</a>, or <a href="#today">see what works today</a></span></p></div>
+<div class="hero"><div><p class="own-name"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="40" height="40" aria-hidden="true"><clipPath id="porpoise-c"><rect width="256" height="256" rx="58"/></clipPath><g clip-path="url(#porpoise-c)"><rect width="256" height="256" fill="#5243bd"/><path d="M100 86C104 58 120 38 154 30C147 48 150 66 162 86Z" fill="#b3a9ff"/><path d="M34 256V178C34 108 74 64 128 64S222 108 222 178V256Z" fill="#b3a9ff"/><path d="M58 256C58 192 88 162 128 162S198 192 198 256Z" fill="#f3f1ff"/><ellipse cx="80" cy="146" rx="12.6" ry="17.0" fill="#17122f"/><circle cx="83.3" cy="139.2" r="5.1" fill="#fff"/><ellipse cx="176" cy="146" rx="12.6" ry="17.0" fill="#17122f"/><circle cx="179.3" cy="139.2" r="5.1" fill="#fff"/><path d="M100 180Q128 204 156 180" fill="none" stroke="#17122f" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="66" cy="180" rx="13" ry="8.500" fill="#ff9a86"/><ellipse cx="190" cy="180" rx="13" ry="8.500" fill="#ff9a86"/><path d="M0 214Q32 198 64 214T128 214T192 214T256 214V256H0Z" fill="#32278a"/><path d="M22 238Q38 230 54 238M178 240Q194 232 210 240" fill="none" stroke="#b3a9ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></svg><span>Porpoise</span></p><h1>Make your own GameCube game.</h1><p>Porpoise is a small framework for making games and tools in Rust. Save the file, and the game running in the Dolphin emulator changes about a second later.</p><div class="hero-buttons"><a class="button" href="/porpoise/docs/first-game/">Your first game {{i:right}}</a><a class="button quiet" href="/porpoise/docs/">{{i:book}} Read the docs</a></div><p class="early-line">{{i:flask}} <span>An early preview. <a href="https://github.com/PorpoiseGC/framework">Get it on GitHub</a>, or <a href="#today">see what works today</a></span></p></div>
 <div class="tubes"><img class="tube back" src="/pictures/porpoise/block-world.png" width="640" height="480" alt=""><img class="tube front" src="/pictures/porpoise/platformer.png" width="640" height="480" alt="Coin Run, a sample game: a small figure walks through green hills, below a row of coins." fetchpriority="high"></div></div>
 
 <!-- video: porpoise -->
@@ -15,7 +15,7 @@ impl Scene for Play {
         self.ship.keep_on_screen();
 
         if every(30) {
-            self.stars.push(point(random(20, 620), -20));
+            self.stars.push(vec2(random(20, 620), -20));
         }
         for star in &mut self.stars {
             star.y += 3.0;
@@ -59,14 +59,14 @@ it!("ends without lives and keeps the best score", {
 });
 </pre></div><div><h2>Tests that read like the game</h2><p>Put a rock where the ship is, let one update go by, and read the screen. Press A. Switch the console off and on. All of it runs on your computer in about a second, without an emulator.</p><p>Take out the memory card, unplug a controller or fill the card, each with one line. When a test fails, it shows what was on the screen.</p><p><a href="/porpoise/docs/testing/">How to write one</a></p></div></section>
 
-<section class="split"><div><h2>A menu is a list of lines</h2><p>One line is one row. It draws itself, moves with the stick, repeats and scrolls, and returns true when it is chosen. An option can keep itself on the memory card.</p><img class="tube" src="/pictures/porpoise/docs/pictures/options.png" width="640" height="480" alt="A menu with the rows Music On, Level Normal, Speed 0, a grey Continue and Back." loading="lazy"><p><a href="/porpoise/docs/menus/">All kinds of rows</a></p></div><div>
+<section class="split"><div><h2>A menu is a list of lines</h2><p>One line is one row. It draws itself, moves with the stick, repeats and scrolls, and returns true when it is chosen. An option can keep itself on the memory card.</p><img class="tube" src="/pictures/porpoise/docs/pictures/options.png" width="640" height="480" alt="A menu with the rows Music On, Level Normal, Speed 0, a gray Continue and Back." loading="lazy"><p><a href="/porpoise/docs/menus/">All kinds of rows</a></p></div><div>
 <pre data-lang="rust">
 fn menu(&mut self, menu: &mut Menu) {
     if menu.toggle("Music", MUSIC) {
         music_volume(if MUSIC.load() { 1.0 } else { 0.0 });
     }
-    menu.pick("Level", LEVEL, &["Easy", "Normal", "Hard"]);
-    menu.slide("Speed", &mut self.speed, 0, 10);
+    menu.select("Level", LEVEL, &["Easy", "Normal", "Hard"]);
+    menu.slider("Speed", &mut self.speed, 0, 10);
     menu.button_if(false, "Continue");
     if menu.button("Back") {
         close();
@@ -84,11 +84,11 @@ fn menu(&mut self, menu: &mut Menu) {
     <slider :value="&mut self.volume" min="0" max="10">
         Volume
     </slider>
-    <pick :value="&mut self.level" :options="&LEVELS">
+    <select :value="&mut self.level" :options="&LEVELS">
         Level
-    </pick>
+    </select>
 </column>
-<text class="text-center text-grey">
+<text class="text-center text-gray">
     Music is kept on the memory card
 </text>
 </pre></div><div><h2>Screens like Blade and Tailwind</h2><p>For more than a list, describe the screen with tags and classes, in a file of its own or right in the Rust code. The stick finds its way from button to button by itself.</p><p>Save the file, and the running game shows the new screen. A misspelled class is an error that says what you may have meant.</p><img class="tube" src="/pictures/porpoise/elements.png" width="640" height="480" alt="The sample Elements: a box with a toggle for music, a slider for volume and a choice of level." loading="lazy"><p><a href="/porpoise/docs/views/">How views work</a></p></div></section>
@@ -96,15 +96,15 @@ fn menu(&mut self, menu: &mut Menu) {
 <h2 class="band-title">The hard parts are done for you</h2>
 <div class="cards">
 <section class="tile"><span class="badge">{{i:card}}</span><h3><a href="/porpoise/docs/saving/">Saves in one line</a></h3><p><code>save("best", 12)</code> puts it on the memory card. The game does not wait for the card, and the player is told if there is none.</p></section>
-<section class="tile"><span class="badge">{{i:cube}}</span><h3><a href="/porpoise/docs/worlds/">Worlds with depth</a></h3><p>Put a 3D model in the folder and draw it. Lights, fog, shine and see-through parts are there when you want them.</p></section>
-<section class="tile"><span class="badge">{{i:code}}</span><h3><a href="/porpoise/docs/live/">Mistakes do not stop you</a></h3><p>When your code breaks, the TV shows the file and the line. Repair it, save, and the game goes on.</p></section>
-<section class="tile"><span class="badge">{{i:compass}}</span><h3><a href="/porpoise/docs/levels/">Levels you can type</a></h3><p>A level is a text file. One call moves the hero through it and stops at walls.</p></section>
-<section class="tile"><span class="badge">{{i:file}}</span><h3><a href="/porpoise/docs/apps/">Not only games</a></h3><p>Read an SD card, play long music files, or open a page on the console from your phone.</p></section>
+<section class="tile"><span class="badge">{{i:cube}}</span><h3><a href="/porpoise/docs/3d/">3D models and worlds</a></h3><p>Put a 3D model in the folder and draw it. Lights, fog, shine and see-through parts are there when you want them.</p></section>
+<section class="tile"><span class="badge">{{i:code}}</span><h3><a href="/porpoise/docs/commands/#change-the-game-while-it-runs">Mistakes do not stop you</a></h3><p>When your code breaks, the screen shows the file and the line. Repair it, save, and the game goes on.</p></section>
+<section class="tile"><span class="badge">{{i:compass}}</span><h3><a href="/porpoise/docs/tile-maps/">Levels you can type</a></h3><p>A level is a text file. One call moves the hero through it and stops at walls.</p></section>
+<section class="tile"><span class="badge">{{i:file}}</span><h3><a href="/porpoise/docs/files-and-network/">Not only games</a></h3><p>Read an SD card, play long music files, or open a page on the console from your phone.</p></section>
 <section class="tile"><span class="badge">{{i:shield}}</span><h3><a href="/porpoise/docs/scripts/#mistakes-that-dolphin-forgives">A stricter emulator</a></h3><p>One command looks for two kinds of mistakes that an emulator usually hides and a real console does not.</p></section>
 </div>
-<p class="more"><a href="/porpoise/docs/features/">Everything that is in the box</a> · <a href="/porpoise/docs/api/">API reference</a></p>
+<p class="more"><a href="/porpoise/docs/">All the docs</a> · <a href="/porpoise/docs/api/">API reference</a></p>
 
-<h2 class="band-title">Made with it</h2><p class="band-lead">These samples exist to find out what a framework needs. We made their art ourselves. The pictures are from the emulator.</p>
+<h2 class="band-title">Made with it</h2><p class="band-lead">These samples exist to find out what a framework needs. Their code and art were made for Porpoise with AI, and a person directed the work. The pictures are from the emulator.</p>
 <div class="gallery">
 <figure><a href="/porpoise/docs/samples/star-catcher/"><img class="tube" src="/pictures/porpoise/star-catcher.png" width="640" height="480" alt="A blue ship among falling stars and rocks." loading="lazy"><figcaption><b>Star Catcher</b> A whole game in 116 lines</figcaption></a></figure>
 <figure><a href="/porpoise/docs/samples/platformer/"><img class="tube" src="/pictures/porpoise/platformer.png" width="640" height="480" alt="A small figure walks through green hills, below a row of coins." loading="lazy"><figcaption><b>Coin Run</b> Run, jump and take coins</figcaption></a></figure>
@@ -121,4 +121,4 @@ fn menu(&mut self, menu: &mut Menu) {
 </div>
 <p><a href="/porpoise/docs/samples/">All the samples, and what to read each one for</a>. <a href="https://github.com/PorpoiseGC/porpoise-samples">Their code is on GitHub</a>, and Cubeaway's is in <a href="https://github.com/PorpoiseGC/cubeaway/tree/main/console-rust">its own repo</a>.</p>
 
-<section class="today" id="today"><h2>What works today</h2><div class="split even"><div><h3>{{i:check}} Done</h3><ul><li>The samples above run in the Dolphin emulator</li><li>Tests, scripts that play a game, and checks that pictures stay the same</li><li>Building the file that a loader such as Swiss can start</li></ul></div><div><h3>{{i:flask}} Not yet</h3><ul><li>Nothing has run on a real GameCube, so its speed there is unknown</li><li>It is tried only on a Mac, and needs Rust, Docker and <a href="/gcdev/">gcdev</a></li></ul></div></div></section>
+<section class="today" id="today"><h2>What works today</h2><div class="split even"><div><h3>{{i:check}} Done</h3><ul><li>The samples above run in the Dolphin emulator</li><li>Tests, scripts that play a game, and checks that pictures stay the same</li><li>A <code>.dol</code> file that a loader such as <a href="https://github.com/emukidid/swiss-gc">Swiss</a> can start. One game, Cubeaway, built with an older version of Porpoise, ran on a real GameCube on 29 December 2026</li></ul></div><div><h3>{{i:flask}} Not yet</h3><ul><li>Version 0.2.0 has not run on a real GameCube. <a href="/porpoise/docs/console/">What can differ there</a></li><li>It does not work on Windows or Linux. On a Mac it needs Rust, Docker, Dolphin and <a href="/gcdev/">gcdev</a></li></ul></div></div><p>Porpoise stands on the work of others: the library <a href="https://github.com/extremscorner/libogc2">libogc2</a>, the compiler of <a href="https://devkitpro.org">devkitPro</a>, and the emulator <a href="https://dolphin-emu.org">Dolphin</a>. They are not connected with Porpoise. <a href="https://github.com/PorpoiseGC/framework/blob/main/NOTICES.md">All notices</a></p></section>
