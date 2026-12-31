@@ -27,10 +27,10 @@ const viewer = process.env.CUBEAWAY ? null : cubeaway();
 const libraries = JSON.parse(readFileSync(join(root, 'data/libraries.json'))).map(p => ({ ...p, library: true, pictures: {} }));
 for (const p of [...JSON.parse(readFileSync(join(root, 'data/projects.json'))), ...libraries]) {
   const to = join(cache, 'projects', p.id); rmSync(to, { recursive: true, force: true }); mkdirSync(to, { recursive: true });
-  const from = ({ repo, local, commit }) => {
+  const from = ({ repo, local, commit, folder, whole }) => {
     const has = (dir) => { try { execFileSync('git', ['-C', dir, 'cat-file', '-e', `${commit}^{commit}`], { stdio: 'ignore' }); return true; } catch { return false; } }; let dir = join(root, local);
     if (!has(dir)) { dir = join(cache, 'projects', `${repo.split('/').pop()}.git`); if (!has(dir)) { rmSync(dir, { recursive: true, force: true }); execFileSync('git', ['clone', '--quiet', '--bare', repo, dir], { stdio: 'inherit' }); } }
-    return (paths) => paths.length && execFileSync('tar', ['-x', '-C', to], { input: execFileSync('git', ['-C', dir, 'archive', commit, ...paths], { maxBuffer: 1 << 28 }) });
+    return (paths) => paths.length && execFileSync('tar', ['-x', '-C', to], { input: execFileSync('git', ['-C', dir, 'archive', ...(whole ? [`--prefix=${folder}`] : []), commit, ...paths.map(f => whole ? f.slice(folder.length) : f)], { maxBuffer: 1 << 28 }) });
   };
   const homes = [p, ...(p.samples || [])].map(h => ({ h, get: from(h) })), take = (paths) => { for (const { h, get } of homes) get(paths.filter(f => homeOf(p, f) === h)); };
   const listed = p.library ? { toc: 'toc.yaml', library: 'library.json' } : YAML.parse(readFileSync(join(root, 'src/projects', p.id, 'toc.yaml'), 'utf8')).files || {}; take([...new Set(['README.md', 'docs', ...Object.values(listed).filter(f => !f.startsWith('docs/')), ...Object.values(p.pictures)])]);

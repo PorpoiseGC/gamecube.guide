@@ -4,6 +4,7 @@ files:
     index: README.md
     api: docs/api/README.md
     contributing: CONTRIBUTING.md
+    samples/sunfold: sunfold/README.md
     samples/star-catcher: games/star-catcher/README.md
     samples/platformer: games/platformer/README.md
     samples/pinball: games/pinball/README.md
@@ -57,6 +58,7 @@ sections:
     "Sample programs":
         pages:
             samples: "All of them"
+            samples/sunfold: "Sunfold"
             samples/star-catcher: "Star Catcher"
             samples/platformer: "Coin Run"
             samples/pinball: "Storm Harbour"
