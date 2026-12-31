@@ -84,7 +84,7 @@ Keep the ELF of every build you give to someone. When the program crashes on the
 | A small game library | [raylib for GameCube](https://github.com/raylib4Consoles/raylib4Gamecube) |
 | Files on an SD card | `fat.h`, linked with `-lfat` |
 | Simple sound effects | [ASND](https://github.com/extremscorner/libogc2/blob/master/include/asndlib.h) or [AESND](https://github.com/extremscorner/libogc2/blob/master/include/aesndlib.h), part of both libogc and libogc2 |
-| Compressed sound and many voices | [libansnd](https://github.com/extremscorner/libansnd) |
+| Many voices, with plain or compressed samples | [libansnd](https://github.com/Oaisus/libansnd) |
 
 The sound libraries each load their own program into the audio chip, so use only one of them at a time.
 

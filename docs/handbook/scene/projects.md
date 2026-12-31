@@ -52,7 +52,7 @@ Hardware and software that get a console from power-on to your program.
 | [devkitPro](https://devkitpro.org) | The compiler and packages that most GameCube homebrew is built with |
 | [Dolphin](https://github.com/dolphin-emu/dolphin) | An emulator for GameCube and Wii |
 | [GRRLIB](https://github.com/GRRLIB/GRRLIB) | A library for 2D and simple 3D drawing |
-| [libansnd](https://github.com/extremscorner/libansnd) | A sound library that plays compressed audio |
+| [libansnd](https://github.com/Oaisus/libansnd) | A sound library by Oaisus, for plain and compressed samples |
 | [libogc](https://github.com/devkitPro/libogc) | The hardware library maintained by devkitPro |
 | [libogc2](https://github.com/extremscorner/libogc2) | The hardware library maintained by Extrems |
 | [Octave](https://github.com/mholtkamp/octave) | A 3D game engine for GameCube and other systems |

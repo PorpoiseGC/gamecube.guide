@@ -18,9 +18,9 @@ A small extra processor, the **DSP** (digital signal processor), can do the mixi
 | [ASND](https://github.com/extremscorner/libogc2/blob/master/include/asndlib.h) | 16 | Simple use, with a little more delay. Part of libogc |
 | MODPlay | n/a | Tracker music (`.mod`), which makes very small files |
 | MP3Player | n/a | Playing an MP3 file, decoded by the CPU |
-| libansnd | 48 | Many short samples. Uses compressed samples that the hardware decodes. Installed separately |
+| [libansnd](https://github.com/Oaisus/libansnd) | 48 | More voices, better pitch changes, and compressed samples that the hardware decodes. Plays plain samples too, so it can take the place of AESND. Its samples go in the sound memory. Installed separately |
 
-A **voice** is one sound playing at a time. The number is what the library allows, not what it can always manage. [libansnd's author measured](https://github.com/extremscorner/libansnd) about 18 voices when changing their pitch upwards, and about 39 without.
+A **voice** is one sound playing at a time. The number is what the library allows, not what it can always manage. [libansnd's author measured](https://github.com/Oaisus/libansnd#performance-characteristics) about 18 voices when changing their pitch upwards, and about 39 without.
 
 Only one library can control the sound output. Do not link AESND and ASND in the same program, and use the version of MODPlay made for the one you chose.
 
@@ -116,7 +116,7 @@ The disc drive can play a compressed track by itself, and [some games use this f
 ## Sources
 
 - libogc2: [audio.c](https://github.com/extremscorner/libogc2/blob/master/libogc/audio.c), [AESND](https://github.com/extremscorner/libogc2/blob/master/include/aesndlib.h), [ASND](https://github.com/extremscorner/libogc2/blob/master/include/asndlib.h)
-- [libansnd](https://github.com/extremscorner/libansnd)
+- [libansnd](https://github.com/Oaisus/libansnd)
 - Dolphin: [audio interface](https://github.com/dolphin-emu/dolphin/blob/master/Source/Core/Core/HW/AudioInterface.cpp), [audio DMA](https://github.com/dolphin-emu/dolphin/blob/master/Source/Core/Core/HW/DSP.cpp), [mixer](https://github.com/dolphin-emu/dolphin/blob/master/Source/Core/AudioCommon/Mixer.cpp)
 - [GCVideo firmware manual](https://github.com/ikorb/gcvideo/blob/main/Firmware/README.md)
 - GC-Forever wiki: [Audio quality tests](https://www.gc-forever.com/wiki/index.php?title=Audio_quality_tests) and [Audio Streaming](https://www.gc-forever.com/wiki/index.php?title=Audio_Streaming)
