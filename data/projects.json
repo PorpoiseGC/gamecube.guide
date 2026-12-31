@@ -4,7 +4,7 @@
     "samples": [
       { "repo": "https://github.com/PorpoiseGC/porpoise-samples", "local": "../porpoise-samples", "commit": "e8d587626b143cceaec0786f2d2b0b6bd3f6070f", "folder": "games/" },
       { "repo": "https://github.com/PorpoiseGC/cubeaway", "local": "../cubeaway", "commit": "28ae660525c70ffd0397c685cf9cb3e81c4a97a8", "folder": "console-rust/" },
-      { "repo": "https://github.com/PorpoiseGC/demo-sunfold", "local": "../demo-sunfold", "commit": "ba9f2c29bca12577f2ff0a015775c4b4ff436ee1", "folder": "sunfold/", "whole": true }
+      { "repo": "https://github.com/PorpoiseGC/demo-sunfold", "local": "../demo-sunfold", "commit": "9653a39dfbae09e837e2fcdbcf05be02097984ea", "folder": "sunfold/", "whole": true }
     ],
     "note": "Porpoise is an early preview, and it needs a Mac.",
     "pictures": {
