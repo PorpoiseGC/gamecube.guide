@@ -5,6 +5,8 @@ files:
     api: docs/api/README.md
     contributing: CONTRIBUTING.md
     samples/sunfold: sunfold/README.md
+    samples/cubeaway: console-rust/README.md
+    samples/keepers-glass: keepers-glass/README.md
     samples/star-catcher: games/star-catcher/README.md
     samples/platformer: games/platformer/README.md
     samples/pinball: games/pinball/README.md
@@ -12,7 +14,6 @@ files:
     samples/maze-shooter: games/maze-shooter/README.md
     samples/comet-courier: games/comet-courier/README.md
     samples/number-puzzles: games/number-puzzles/README.md
-    samples/cubeaway: console-rust/README.md
     samples/music-player: games/music-player/README.md
     samples/card-manager: games/card-manager/README.md
     samples/controller-tester: games/controller-tester/README.md
@@ -59,6 +60,8 @@ sections:
         pages:
             samples: "All of them"
             samples/sunfold: "Sunfold"
+            samples/cubeaway: "Cubeaway"
+            samples/keepers-glass: "The Keeper's Glass"
             samples/star-catcher: "Star Catcher"
             samples/platformer: "Coin Run"
             samples/pinball: "Storm Harbour"
@@ -66,7 +69,6 @@ sections:
             samples/maze-shooter: "Maze Shooter"
             samples/comet-courier: "Comet Courier"
             samples/number-puzzles: "Number Puzzles"
-            samples/cubeaway: "Cubeaway"
             samples/music-player: "Music Player"
             samples/card-manager: "Card Manager"
             samples/controller-tester: "Controller Tester"

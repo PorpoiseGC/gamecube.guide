@@ -1,14 +1,16 @@
 [
   {
-    "id": "porpoise", "name": "Porpoise", "icon": "wave", "shareAlt": "Porpoise, with a porpoise that looks out of the water", "repo": "https://github.com/PorpoiseGC/framework", "local": "../framework", "commit": "030f72039f577b4aecc97367a6a50198b0c5f847", "date": "2026-12-31",
+    "id": "porpoise", "name": "Porpoise", "icon": "wave", "shareAlt": "Porpoise, with a porpoise that looks out of the water", "repo": "https://github.com/PorpoiseGC/framework", "local": "../framework", "commit": "0033efb8a572d9317239313a3de4feaf5c3c2b11", "date": "2026-12-31",
     "samples": [
       { "repo": "https://github.com/PorpoiseGC/porpoise-samples", "local": "../porpoise-samples", "commit": "e8d587626b143cceaec0786f2d2b0b6bd3f6070f", "folder": "games/" },
       { "repo": "https://github.com/PorpoiseGC/cubeaway", "local": "../cubeaway", "commit": "28ae660525c70ffd0397c685cf9cb3e81c4a97a8", "folder": "console-rust/" },
-      { "repo": "https://github.com/PorpoiseGC/demo-sunfold", "local": "../demo-sunfold", "commit": "d421b01fe20d5996685308ff0831ae33c578391e", "folder": "sunfold/", "whole": true }
+      { "repo": "https://github.com/PorpoiseGC/demo-sunfold", "local": "../demo-sunfold", "commit": "a8e02f875e3f42e420784045bb5a2eb109ef907b", "folder": "sunfold/", "whole": true },
+      { "repo": "https://github.com/PorpoiseGC/demo-keepers-glass", "local": "../demo-keepers-glass", "commit": "a16f758c9965141eb682655787d9f7795e43fff2", "folder": "keepers-glass/", "whole": true }
     ],
     "note": "Porpoise is an early preview, and it needs a Mac.",
     "pictures": {
       "sunfold.webp": "sunfold/docs/pictures/rolled-up.webp",
+      "keepers-glass.webp": "keepers-glass/docs/pictures/glass.webp",
       "star-catcher.png": "games/star-catcher/flows/approved/looks/later.png",
       "block-world.png": "games/block-world/flows/approved/looks/in-the-world.png",
       "maze-shooter.png": "games/maze-shooter/flows/approved/looks/start.png",
