@@ -17,4 +17,4 @@ export const inPage = (html) => html.replace(/<!-- video: (\w+) -->(?:\n|((?!\n)
 /** In Markdown the same mark becomes a link, which is what programs read. */
 export const inMarkdown = (text) => text.replace(/^<!-- video: (\w+) -->\n+/gm, (_, name) => find(name).youtube ? `[Watch: ${find(name).name} (${length(find(name))})](${watch(find(name))})\n\n` : '');
 /** And that link becomes a video on the page made from it. */
-export const fromLinks = (html) => ready.reduce((h, name) => h.replace(new RegExp(`<p><a href="https://www\\.youtube\\.com/watch\\?v=${all[name].youtube}"[^>]*>Watch: ${all[name].name} [\\s\\S]*?</a></p>`), () => block(all[name], name)), html);
+export const fromLinks = (html) => ready.reduce((h, name) => h.replace(new RegExp(`<p><a href="https://www\\.youtube\\.com/watch\\?v=${all[name].youtube}"[^>]*>Watch: ${all[name].name.replaceAll('’', "['’]")} [\\s\\S]*?</a></p>`), () => block(all[name], name)), html);
