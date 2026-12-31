@@ -1,6 +1,6 @@
 [
   {
-    "id": "porpoise", "name": "Porpoise", "icon": "wave", "shareAlt": "Porpoise, with a porpoise that looks out of the water", "repo": "https://github.com/PorpoiseGC/framework", "local": "../framework", "commit": "dcbbaded8cc1d866f2cd3c8b3cb64ee0d3bc2f83", "date": "2026-12-30",
+    "id": "porpoise", "name": "Porpoise", "icon": "wave", "shareAlt": "Porpoise, with a porpoise that looks out of the water", "repo": "https://github.com/PorpoiseGC/framework", "local": "../framework", "commit": "fc965080311c6bd5e555d6ae52887a449fd5403d", "date": "2026-12-31",
     "samples": [
       { "repo": "https://github.com/PorpoiseGC/porpoise-samples", "local": "../porpoise-samples", "commit": "e8d587626b143cceaec0786f2d2b0b6bd3f6070f", "folder": "games/" },
       { "repo": "https://github.com/PorpoiseGC/cubeaway", "local": "../cubeaway", "commit": "28ae660525c70ffd0397c685cf9cb3e81c4a97a8", "folder": "console-rust/" }

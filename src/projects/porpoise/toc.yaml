@@ -78,6 +78,7 @@ sections:
             contributing/architecture: "How the code is organized"
             contributing/checks: "Check a change"
             contributing/testing: "Write a test for Porpoise"
+            contributing/sound-chip: "The sound chip"
             contributing/samples: "Add a sample program"
             contributing/releasing: "Release a new version"
             writing: "Docs, comments and messages"
