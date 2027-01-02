@@ -8,7 +8,7 @@ A GameCube needs help to start anything that is not a Nintendo disc. This page c
 |---|---|
 | To try it without opening the console, and you own a Wii and the right game | [A game save](game-save.md) |
 | To turn it on and have it work every time | [A chip](chip.md) |
-| A chip with no soldering | A ready-made [PicoLoader](https://github.com/makeo/PicoLoader), or a [PicoBoot](https://github.com/webhdx/PicoBoot) with a flexible cable |
+| A chip with no soldering | A ready-made [PicoLoader](https://github.com/makeo/PicoLoader) ([where to buy one](chip.md#where-to-buy-one)), or a [PicoBoot](https://github.com/webhdx/PicoBoot) with a flexible cable |
 | To replace a broken disc drive | A drive replacement |
 
 If you are not sure, start with a game save. It costs little and leaves the console as it was. You can add a chip later and use the same SD card.

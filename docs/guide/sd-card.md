@@ -25,6 +25,8 @@ It does not delete anything on the card. If it has to replace a file, it keeps t
 | [SD2SP2](https://github.com/Extrems/SD2SP2) | Serial Port 2, under the console | Leaves both memory card slots free. DOL-001 only |
 | [SD2SP1](https://github.com/silverstee1/SD2SP1) | Serial Port 1, under the console | For any console. Needs a recent Swiss |
 
+Laser Bear sells a [ready-made SD2SP2](https://www.laserbear.net/discount/LUKETOWERS?dt_id=3888474&redirect=/products/gamecube-sd2sp2-v2-0-sd-card-adapter-for-serial-port-2). That link takes 5% off your order and pays Luke, who makes this site, a commission. [See how to fit it in 3D](/explore/install/sd2sp2/).
+
 Turn the console off before you add or remove an adapter. The same card works in any of them.
 
 ## Keep Swiss up to date

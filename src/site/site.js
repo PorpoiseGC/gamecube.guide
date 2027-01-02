@@ -1,6 +1,14 @@
 // Small additions to every page. Everything written on the site can be read without them.
 const $ = (s, from = document) => from.querySelector(s), all = (s, from = document) => [...from.querySelectorAll(s)];
 
+// ---- counting what people do, with Fathom, by name only. The name says which product and which part of the site, because Fathom cannot split an event by page. Cubeaway and the card tool use window.count too ----
+window.count = (what) => { const send = () => window.fathom?.trackEvent?.(what); if (document.readyState === 'complete') send(); else addEventListener('load', send, { once: true }); };
+const PLACES = [['/explore/install/', 'an install link'], ['/explore/', 'Cubeaway'], ['/guide/', 'the Guide']], GOODS = { picoloader: 'PicoLoaderLB', sd2sp2: 'SD2SP2', eth2sp1: 'ETH2SP1' };
+const pressed = (e) => { const a = e.target.closest?.('a[href]'); if (!a) return; const shop = a.hostname === 'www.laserbear.net' && a.pathname.startsWith('/discount/'), good = a.dataset.good || (shop && (Object.entries(GOODS).find(([k]) => a.search.includes(k)) || [, 'something'])[1]); if (good) window.count(`${shop ? 'Buy' : 'Visit'} ${good} from ${(PLACES.find(([p]) => location.pathname.startsWith(p)) || [, 'another page'])[1]}`); };
+addEventListener('click', pressed, true); addEventListener('auxclick', e => { if (e.button === 1) pressed(e); }, true);
+// People who come from Laser Bear: by the tag on the links we gave them, or by the address they came from.
+{ let from = ''; try { from = new URL(document.referrer).hostname; } catch { /* typed in, or the browser does not say */ } if (/(^|\.)laserbear\.net$/.test(from) || new URLSearchParams(location.search).get('utm_source') === 'laserbear') window.count(`Laser Bear visitor on ${GOODS[document.documentElement.dataset.guide] ? `${GOODS[document.documentElement.dataset.guide]} guide` : location.pathname.startsWith('/explore/') ? 'Cubeaway' : 'another page'}`); }
+
 // ---- light, dark, or whatever the system says ----
 const chosen = () => document.documentElement.dataset.theme || 'system', paint = () => all('[data-set-theme]').forEach(b => b.setAttribute('aria-pressed', b.dataset.setTheme === chosen()));
 const setTheme = (t) => { if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme; paint(); };

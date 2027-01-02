@@ -10,10 +10,14 @@ A chip inside the console starts Swiss as soon as you press the power button. Th
 - **[PicoLoader](https://github.com/makeo/PicoLoader):** [installation guide](https://makeo.github.io/PicoLoader/) and [wiki](https://github.com/makeo/PicoLoader/wiki)
 - **[PicoBoot](https://github.com/webhdx/PicoBoot):** its project page has the instructions
 
-To see the work before you pick up a screwdriver, follow the [Laser Bear PicoLoader install in 3D](/explore/#guide/laserbear/1), one step at a time. It is our own model and does not replace the maker's guide.
+To see the work before you pick up a screwdriver, follow the [Laser Bear PicoLoader install](/explore/install/picoloader/) in 3D, one step at a time. It is our own model and does not replace the maker's guide.
 
 > [!IMPORTANT]
 > The two are not interchangeable. A file made for one will not start on the other, even though both end in `.uf2`.
+
+## Where to buy one
+
+Laser Bear sells a [PicoLoader kit that needs no soldering](https://www.laserbear.net/discount/LUKETOWERS?dt_id=3888474&redirect=/products/picoloader-rev-1-4), with Swiss already on it. That link takes 5% off your whole order, or use the code `LUKETOWERS` at checkout. Luke, who makes this site, earns a commission when you buy through it. You can [see the kit and the add-ons that go with it in 3D](/explore/#mods).
 
 ## Tools
 

@@ -34,6 +34,7 @@ async function contents() {
 }
 
 function say(text, bad = false) { $('#status').textContent = text; $('#status').className = bad ? 'box warn' : ''; }
+const counted = (what) => window.count?.(`${what} ${answers.card === 'wii' ? 'Wii' : 'GameCube'} card`);
 const clash = (e) => e.name === 'NotAllowedError' ? 'The browser was not given permission to change the card. Choose the card again and allow it.' : e.name === 'QuotaExceededError' ? 'The card is full. Free some space on it, then try again.' : e.name === 'NoModificationAllowedError' ? 'The card is locked, or another program is using it. Check the small switch on its side.' : e.name === 'NotFoundError' ? 'The card is no longer there. Put it back and choose it again.' : e.message;
 
 const WORDS = { add: 'new', same: 'already there', replace: 'replaces yours' };
@@ -86,8 +87,8 @@ $('#write').addEventListener('click', async () => {
   try {
     const done = await write(card, files, (path, n) => { at = n; say(`Writing ${path} (${n + 1} of ${files.length}). Leave the card in.`); }), kept = done.filter(d => d.kept);
     rows(done.map(d => ({ path: d.path, state: 'same' }))); $('#write').hidden = true;
-    say(`Done. ${count(done.filter(d => d.state !== 'same').length, 'file')} written and read back to check.${kept.length ? ` Your old ${kept.length === 1 ? 'file is' : 'files are'} still there as ${kept.map(d => d.kept).join(', ')}.` : ''}`); finish(); $('#next').focus();
-  } catch (e) { say(`${clash(e)} ${at ? `${count(at, 'file')} went through before this.` : 'Nothing was changed.'} It is safe to try again.`, true); }
+    say(`Done. ${count(done.filter(d => d.state !== 'same').length, 'file')} written and read back to check.${kept.length ? ` Your old ${kept.length === 1 ? 'file is' : 'files are'} still there as ${kept.map(d => d.kept).join(', ')}.` : ''}`); finish(); $('#next').focus(); counted('Write');
+  } catch (e) { counted('Fail to write'); say(`${clash(e)} ${at ? `${count(at, 'file')} went through before this.` : 'Nothing was changed.'} It is safe to try again.`, true); }
   finally { lock(false); }
 });
 
@@ -97,7 +98,7 @@ $('#zip').addEventListener('click', async () => {
     const files = await contents(), m = await manifest, used = [...new Set(wanted().files.filter(f => f.file).map(f => m.files[f.file].source))].map(id => m.sources[id]);
     const note = `Made by ${location.origin}/card/\r\n\r\nUnpack everything onto the top of the SD card. This text file is not needed there.\r\n\r\n${used.map(s => `${s.name} ${s.version}\r\nLicence: ${s.licence}, ${location.origin}/files/${s.licenceFile}\r\nSource code: ${s.source}\r\n`).join('\r\n')}`;
     const url = URL.createObjectURL(makeZip([...files, { path: 'ABOUT-THESE-FILES.txt', data: new TextEncoder().encode(note) }])), a = el('a', { href: url, download: answers.card === 'wii' ? 'wii-sd-card.zip' : 'gamecube-sd-card.zip' });
-    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000); say('The ZIP is in your downloads.'); finish(true); $('#next').focus();
+    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000); say('The ZIP is in your downloads.'); finish(true); $('#next').focus(); counted('Download ZIP for');
   } catch (e) { say(clash(e), true); } finally { lock(false); }
 });
 

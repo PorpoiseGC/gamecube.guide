@@ -27,6 +27,10 @@ for (const name of ready) { mkdirSync(join(dist, 'pictures/videos'), { recursive
 
 // What the tool may fetch, with the checksum it must have.
 const manifest = {}; for (const [id, s] of Object.entries(sources)) for (const [path, t] of Object.entries(s.take)) manifest[path] = { source: id, sha256: t.sha256, size: statSync(join(files, path)).size };
+const viewer = process.env.CUBEAWAY || join(root, '.cache/cubeaway'), guideData = join(viewer, 'web/data/install.json');
+if (!existsSync(guideData)) { console.error('Cubeaway is missing. Run "npm run fetch", or set CUBEAWAY to a copy with its packages installed.'); process.exit(1); }
+// Each product with a guide in Cubeaway has an address that opens it.
+const guides = Object.entries(JSON.parse(readFileSync(guideData)).guides || {}).filter(([, g]) => g.product).map(([id, g]) => ({ url: `/explore/install/${id}/`, title: `Install the ${g.name} in 3D`, about: `An interactive 3D guide to fitting the ${g.name} to a GameCube, one step at a time.` }));
 write('files/manifest.json', JSON.stringify({ files: manifest, sources: Object.fromEntries(Object.entries(sources).map(([id, { name, version, licence, licenceFile, source }]) => [id, { name, version, licence, licenceFile, source }])) }));
 
 // Porpoise and gcdev. Their docs come from their own repos, at a fixed version. Without a copy of a project the site is built as if it did not exist.
@@ -45,7 +49,8 @@ const SEARCH = `<dialog id="search" aria-label="Search"><form><div class="search
 // Visits are counted by Fathom, and by Cloudflare, which adds its own script to the pages. The local server takes Fathom out, so that looking at your own copy is not a visit.
 const FATHOM = '<!-- Fathom - beautiful, simple website analytics -->\n<script src="https://cdn.usefathom.com/script.js" data-site="HZVQPWKR" defer></script>\n<!-- / Fathom -->';
 const COUNTING = readFileSync(join(root, 'src/pages/counting.html'), 'utf8').trim().replace('{{videos}}', ready.length ? ', unless you play a video: those come from YouTube, which then learns about your visit' : '');
-const HEAD = `<script src="${assets}/theme.js"></script>\n<link rel="preload" href="${assets}/geist.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="${assets}/bar.css">\n<script type="module" src="${assets}/site.js"></script>\n${FATHOM}`;
+// The fade between pages has to be asked for before anything else loads, or Chrome sometimes drops it and reports an error.
+const FADE = '@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}', HEAD = `<style>${FADE}</style>\n<script src="${assets}/theme.js"></script>\n<link rel="preload" href="${assets}/geist.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="${assets}/bar.css">\n<script type="module" src="${assets}/site.js"></script>\n${FATHOM}`;
 const FOOT = `<p>Not connected with Nintendo. GameCube and Wii are Nintendo’s names. We do not host games or anything of Nintendo’s.</p>`, FOOTER = `<footer class="foot"><div class="wide">${FOOT}<nav aria-label="More"><a href="/about/">How this site is made</a><a href="/files/">Files and credits</a><a href="${CODE}">Source code</a></nav></div></footer>`;
 
 const layout = readFileSync(join(root, 'src/pages/layout.html'), 'utf8');
@@ -79,7 +84,7 @@ page('404.html', '404', { links: [['/guide/', 'compass', 'Get started', 'From a 
 // The written parts. Each section is a folder of Markdown with a toc.yaml.
 const sections = JSON.parse(readFileSync(join(root, 'data/sections.json'))).filter(s => existsSync(join(root, s.dir, 'toc.yaml'))).map(s => readSection({ ...s, dir: join(root, s.dir) })).concat(projects.map(p => readSection({ id: `${p.id}/docs`, name: p.name, icon: p.icon, dir: p.dir, toc: join(root, 'src/projects', p.id, 'toc.yaml'), project: p, edit: `${p.repo}/edit/main` })), libraries.map(p => readSection({ id: p.id, name: p.name, icon: p.icon, dir: p.dir, toc: join(p.dir, 'toc.yaml'), project: p, edit: `${p.repo}/edit/main` })));
 for (const p of sections.flatMap(s => s.pages)) p.source = inMarkdown(p.source);
-const problems = render(sections, new Set(['/', '/explore/', '/card/', '/files/', '/about/', ...projects.map(p => `/${p.id}/`), ...Object.keys(manifest).map(f => '/files/' + f)])), search = [];
+const problems = render(sections, new Set(['/', '/explore/', ...guides.map(g => g.url), '/card/', '/files/', '/about/', ...projects.map(p => `/${p.id}/`), ...Object.keys(manifest).map(f => '/files/' + f)])), search = [];
 for (const p of sections.flatMap(s => s.pages)) p.html = fromLinks(p.html);
 for (const s of sections) for (const p of s.pages) for (const [from, to] of p.pictures) { mkdirSync(dirname(join(dist, to)), { recursive: true }); cpSync(from, join(dist, to)); }
 for (const s of sections) for (const p of s.pages) {
@@ -90,19 +95,20 @@ for (const s of sections) for (const p of s.pages) {
 }
 for (const p of projects) { const text = readFileSync(join(root, `src/projects/${p.id}/page.html`), 'utf8'); search.push({ u: `/${p.id}/`, t: `About ${p.name}`, s: 'Tools', h: [], x: text.match(/description: (.*)/)[1] }); }
 search.push({ u: '/explore/', t: 'Cubeaway: take a GameCube apart in 3D', s: 'Tools', h: [], x: 'A 3D GameCube in your browser. Undo the screws, lift out the parts, look at the motherboard, disc drive, controllers and memory cards, and follow a PicoLoader install step by step.' });
+for (const g of guides) search.push({ u: g.url, t: g.title, s: 'Install guides', h: [], x: g.about });
 search.push({ u: '/card/', t: 'Prepare an SD card', s: 'Tools', h: [], x: 'Put Swiss on an SD card for a GameCube, SD2SP2, GC2SD, SD Gecko or PicoLoader, or prepare a Wii card that writes GameCube memory cards.' });
 write('search.json', JSON.stringify(search));
 write('llms.txt', `# gamecube.guide\n\n> Guides and tools for running your own software on a Nintendo GameCube. Every page of the Guide, the Handbook and the docs is also Markdown: ask for it with the header Accept: text/markdown, or use the addresses below.\n\n${sections.map(s => `## ${s.name}${s.project ? ' docs' : ''}\n\n${s.pages.map(p => `- [${p.title}](https://gamecube.guide${p.markdown}): ${p.summary}`).join('\n')}`).join('\n\n')}\n`);
 write('robots.txt', 'User-agent: *\nAllow: /\n\nSitemap: https://gamecube.guide/sitemap.xml\n');
-write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['/', '/explore/', '/explore/credits/', '/card/', '/files/', '/about/', ...projects.map(p => `/${p.id}/`), ...sections.flatMap(s => s.pages.map(p => p.url))].map(u => `<url><loc>https://gamecube.guide${u}</loc></url>`).join('')}</urlset>\n`);
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['/', '/explore/', '/explore/credits/', ...guides.map(g => g.url), '/card/', '/files/', '/about/', ...projects.map(p => `/${p.id}/`), ...sections.flatMap(s => s.pages.map(p => p.url))].map(u => `<url><loc>https://gamecube.guide${u}</loc></url>`).join('')}</urlset>\n`);
 // Cubeaway, under the same bar. It comes from its own repo and is built for this address.
-const viewer = process.env.CUBEAWAY || join(root, '.cache/cubeaway'), explore = join(dist, 'explore'), frame = join(root, '.cache/frame.json');
+const explore = join(dist, 'explore'), frame = join(root, '.cache/frame.json');
 if (!existsSync(join(viewer, 'web/node_modules/three'))) { console.error('Cubeaway is missing. Run "npm run fetch", or set CUBEAWAY to a copy with its packages installed.'); process.exit(1); }
 writeFileSync(frame, JSON.stringify({ counting: outward(COUNTING), head: `\n${HEAD}\n<link rel="stylesheet" href="${assets}/explore.css">`, top: `${bar('/explore/')}\n${drawer('/explore/')}\n${SEARCH}`, keep: ['/favicon-96.png', '/search.json', ...Object.keys(shared).filter(f => f !== 'site.css').map(f => `${assets}/${f}`)] }));
 execFileSync(process.execPath, [join(viewer, 'web/tools/build-site.mjs'), '--out', explore, '--base', '/explore/', '--frame', frame], { stdio: ['ignore', 'ignore', 'inherit'] });
 cpSync(join(root, 'src/explore'), explore, { recursive: true });
 const { script } = JSON.parse(readFileSync(join(explore, 'viewer.json'))); rmSync(join(explore, 'viewer.json'));
-writeFileSync(join(dist, '_headers'), readFileSync(join(dist, '_headers'), 'utf8').trimEnd().replace("; form-action", ready.length ? '; frame-src https://www.youtube-nocookie.com; form-action' : '; form-action') + `
+writeFileSync(join(dist, '_headers'), readFileSync(join(dist, '_headers'), 'utf8').trimEnd().replace("style-src 'self'", `style-src 'self' 'sha256-${createHash('sha256').update(FADE).digest('base64')}'`).replace("; form-action", ready.length ? '; frame-src https://www.youtube-nocookie.com; form-action' : '; form-action') + `
   Cache-Control: public, max-age=0, must-revalidate
 
 /explore/*
