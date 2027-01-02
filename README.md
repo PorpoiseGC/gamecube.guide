@@ -55,7 +55,7 @@ To work on Cubeaway at the same time, install its packages (`npm install` in its
 |---|---|
 | `npm test` | The quick tests |
 | `npm run build` | Builds the site, and stops if a link goes nowhere or a page is missing from a `toc.yaml` |
-| `node test/docs.mjs` | Opens every page in Chrome, wide and narrow, and tries the search, the colours, the Markdown copies and Cubeaway |
+| `node test/docs.mjs` | Opens every page in Chrome, wide and narrow, fails on any console message or failed request, and tries the search, the colours, the Markdown copies and Cubeaway |
 | `node scripts/pictures.mjs` | Takes the pictures of the model again, after a build. Needs `cwebp` |
 | `node test/samples.mjs` | Compiles the C samples. Needs Docker and the libogc2 image |
 | `npm run test:browser` | Tries the card tool in Chrome |
@@ -77,6 +77,16 @@ curl -H "Accept: text/markdown" https://gamecube.guide/guide/chip/
 ```
 
 The same text is at `/guide/chip.md`, and `/llms.txt` lists every page. This works on the live site once this code is there.
+
+## Install guides
+
+`/explore/install/<product>/` opens that product's interactive guide in Cubeaway. The list comes from `guides` in Cubeaway's `data/install.json`, and shop links and discounts from its `data/shop.json`. Both have room for more makers.
+
+Makers link to these addresses, so keep them. Give each maker links with `utm_source`, `utm_medium` and `utm_campaign`, and Fathom shows their visits apart.
+
+## Count what people do
+
+`window.count('Name')` in `src/site/site.js` sends an event to Fathom. Put the product or place in the name, never anything about the person, and use plain words without symbols.
 
 ## Change what goes on a card
 

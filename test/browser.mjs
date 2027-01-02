@@ -1,5 +1,5 @@
 // Tries the real page in Chrome: every route, the ZIP, and writing to a card. MELEE and CONTENTBOMB are paths to those two downloads, for the Wii route. CARD=/Volumes/NAME also checks that Chrome can open a real card.
-import { chromium } from 'playwright-core';
+import { chromium } from 'playwright-core'; import { watch } from './watch.mjs';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync } from 'node:fs';
@@ -9,7 +9,7 @@ process.env.PORT ||= '8791'; await import('../scripts/serve.mjs');
 const base = `http://localhost:${process.env.PORT}`, shots = new URL('shots/', import.meta.url).pathname; mkdirSync(shots, { recursive: true });
 const profile = mkdtempSync(join(tmpdir(), 'chrome-'));
 const context = await chromium.launchPersistentContext(profile, { channel: 'chrome', headless: !process.env.SHOW, acceptDownloads: true, viewport: { width: 1280, height: 900 } });
-const problems = [], page = await context.newPage(); page.on('pageerror', e => problems.push(e.message)); page.on('console', m => m.type() === 'error' && problems.push(m.text()));
+const problems = [], page = await context.newPage(); watch(context, problems);
 const zip = async (name) => { const [d] = await Promise.all([page.waitForEvent('download'), page.click('#zip')]), to = join(mkdtempSync(join(tmpdir(), 'got-')), name); await d.saveAs(to); return execFileSync('unzip', ['-Z1', to]).toString().trim().split('\n'); };
 
 await page.goto(base + '/card/'); await page.waitForSelector('#plan li'); await page.screenshot({ path: shots + 'gamecube.png', fullPage: true });
@@ -46,4 +46,4 @@ const plain = await context.newPage(); await plain.addInitScript(() => { delete 
 
 await page.setViewportSize({ width: 375, height: 800 }); for (const p of ['/', '/card/', '/files/', '/nowhere']) { await page.goto(base + p); assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${p} is too wide on a phone`); await page.screenshot({ path: `${shots}phone${p.replaceAll('/', '-')}.png`, fullPage: true }); }
 await page.emulateMedia({ colorScheme: 'dark' }); await page.setViewportSize({ width: 1280, height: 900 }); await page.goto(base + '/card/'); await page.screenshot({ path: shots + 'dark.png' });
-assert.deepEqual(problems.filter(p => !/404/.test(p)), []); await context.close(); console.log('All good'); process.exit(0);
+assert.deepEqual(problems.filter(p => !p.startsWith('/nowhere: ')), []); await context.close(); console.log('All good'); process.exit(0);
